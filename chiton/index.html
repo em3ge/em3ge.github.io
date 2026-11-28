@@ -96,7 +96,7 @@
     <li>Deja esta página abierta. El sonido saldrá por aquí, ya suavizado.</li>
   </ol>
   <p class="cafe">¿Te ayuda a dormir? ChitON es gratis y sin anuncios.
-    <a href="https://ko-fi.com/em3ge" target="_blank" rel="noopener">Invítame a un café ☕</a></p>
+    <a href="https://paypal.me/em3ge89" target="_blank" rel="noopener">Invítame a un café ☕</a></p>
   <pre id="prueba" hidden></pre>
 </main>
 
@@ -106,7 +106,9 @@
 /* ------------------------------------------------------------------ el motor
    Las mismas cuentas que el motor anticipado de la aplicación de Android
    (ServicioCalma.java) y que pruebas/simular.py. Si se cambian en un sitio,
-   hay que cambiarlas en los tres.
+   hay que cambiarlas en los tres. Puesto al día con la 3.22. Lo que la web no
+   tiene: el reconocedor de aplausos (y con él el perdón a la voz y el reaprender
+   cuando solo se oye hablar), el temporizador y el horario.
 
    Recibe el sonido muestra a muestra, lo retiene «ventaja» tramos de 20 ms y lo
    devuelve con la ganancia ya decidida, mirando lo que viene. */
@@ -117,6 +119,9 @@ class Motor {
     // Por fuerza: margen del nivel sostenido, proporción, decibelios de más, tope de los golpes.
     this.NIVELES = [[6, 3, 0, 12], [5, 8, 3, 9], [4, 20, 6, 7]];
     this.TOPE = 18;
+    this.PAUSA_CAMBIO = 100;                        // dos segundos de silencio: otro vídeo
+    this.OBJETIVO = -21; this.SUBIDA = 12; this.REBAJA = 9;     // volumen constante
+    this.usarConstante = true;
     this.nivel = 1;
     this.ventaja = 15;                              // tramos de ventaja
     this.LARGO = 104 * this.B;                      // la cola: algo más de dos segundos
@@ -129,9 +134,29 @@ class Motor {
     this.c = 0;                                     // tramos capturados
     this.cuentas = new Int32Array(101); this.recuerdo = new Uint8Array(3000);
     this.recordados = 0; this.sitio = 0; this.conSonido = 0; this.puesto = false;
-    this.habitual = -24;
-    this.g = 0; this.desde = 1; this.hasta = 1;
+    this.habitual = -24; this.aprendeDeprisa = 0; this.callados = 0;
+    // Ponderación K (ITU-R BS.1770): el volumen como lo nota el oído.
+    this.k = Motor.ponderacionK(ritmo);
+    this.kx1 = 0; this.kx2 = 0; this.ky1 = 0; this.ky2 = 0;
+    this.k2x1 = 0; this.k2x2 = 0; this.k2y1 = 0; this.k2y2 = 0;
+    this.sumaOido = 0; this.potenciaOido = 0; this.oido = -120;
+    this.vozOido = -120; this.vozOidoPuesta = false; this.conVoz = 0; this.sube = 0;
+    this.g = 0; this.desde = 1; this.hasta = 1; this.fPrevio = -1;
     this.eventos = [];
+  }
+
+  /** Coeficientes de los dos filtros de la ponderación K para cualquier ritmo. */
+  static ponderacionK(ritmo) {
+    let K = Math.tan(Math.PI * 1681.974450955533 / ritmo);
+    const Q = 0.7071752369554196, Vh = Math.pow(10, 3.999843853973347 / 20);
+    const Vb = Math.pow(Vh, 0.4996667741545416);
+    let a0 = 1 + K / Q + K * K;
+    const s = [(Vh + Vb * K / Q + K * K) / a0, 2 * (K * K - Vh) / a0, (Vh - Vb * K / Q + K * K) / a0,
+      2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0];
+    K = Math.tan(Math.PI * 38.13547087602444 / ritmo);
+    const Q2 = 0.5003270373238773;
+    a0 = 1 + K / Q2 + K * K;
+    return { s, a1: 2 * (K * K - 1) / a0, a2: (1 - K / Q2 + K * K) / a0 };
   }
 
   /** La voz normal: el nivel que se supera la mitad del tiempo en el último minuto. */
@@ -147,13 +172,21 @@ class Motor {
     const mitad = Math.max(1, Math.floor(this.recordados / 2));
     let vistos = 0, voz = -100;
     for (let i = 100; i >= 0; i--) { vistos += this.cuentas[i]; if (vistos >= mitad) { voz = i - 100; break; } }
-    if (!this.puesto || this.conSonido < 1) { this.habitual = voz; this.puesto = true; }
-    else this.habitual += (voz - this.habitual) * (1 - Math.exp(-0.02 / 0.5));
+    if (!this.puesto || this.conSonido < 1) { this.habitual = voz; this.puesto = true; return; }
+    let paso = (voz - this.habitual) * (1 - Math.exp(-0.02 / 0.5));
+    if (this.aprendeDeprisa > 0) {
+      // Recién olvidado: hacia abajo sin freno; hacia arriba, como mucho 2 dB por segundo.
+      this.aprendeDeprisa--;
+      paso = Math.min(paso, 2 * 0.02);
+    }
+    this.habitual += paso;
   }
 
   tramoCapturado() {
     const potencia = this.suma / this.B;
     const db = potencia > 1e-12 ? 10 * Math.log10(potencia) : -120;
+    this.potenciaOido += (this.sumaOido / this.B - this.potenciaOido) * 0.05;
+    this.oido = this.potenciaOido > 1e-12 ? 10 * Math.log10(this.potenciaOido) - 0.691 : -120;
     const s = this.c % this.ventana.length;
     this.sumaVentana += potencia - this.ventana[s];
     this.ventana[s] = potencia;
@@ -163,15 +196,27 @@ class Motor {
     const nv = this.NIVELES[this.nivel];
     let d = 0;
     if (db > -85) {
+      if (this.callados >= this.PAUSA_CAMBIO && this.puesto) {
+        // Tras una pausa suele venir otro vídeo: se aprende su nivel en unos segundos.
+        this.cuentas.fill(0); this.recordados = 0; this.sitio = 0; this.aprendeDeprisa = 1500;
+      }
+      this.callados = 0;
       this.aprender(sostenido);
-      const sobra = sostenido - (this.habitual + nv[0]);
+      const umbral = Math.max(-90, Math.min(-3, this.habitual + nv[0]));
+      const sobra = sostenido - umbral;
       if (sobra > 0) d = sobra * (1 - 1 / nv[1]) + nv[2] * Math.min(1, sobra / 4);
       d = Math.min(this.TOPE, Math.max(d, db - (this.habitual + nv[3])));
-    }
+      // La voz, para el volumen constante: lo que no es pico ni casi silencio.
+      if (d < 1 && this.oido > -60 && (!this.vozOidoPuesta || this.oido > this.vozOido - 20)) {
+        this.conVoz++;
+        if (!this.vozOidoPuesta && this.conVoz > 100) { this.vozOidoPuesta = true; this.vozOido = this.oido; }
+        else if (this.vozOidoPuesta) this.vozOido += (this.oido - this.vozOido) * 0.0013;
+      }
+    } else this.callados++;
     this.deseada[this.c % this.deseada.length] = d;
     this.eventos.push([0, this.c, db, d, this.habitual, this.habitual + nv[0]]);
     this.c++;
-    this.suma = 0;
+    this.suma = 0; this.sumaOido = 0;
   }
 
   /** Empieza a sonar el tramo p: se mira lo que viene y se decide la ganancia. */
@@ -179,16 +224,31 @@ class Motor {
     const mira = Math.min(25, this.ventaja);          // más de medio segundo no mejora nada
     let objetivo = 0;
     for (let k = 0; k <= mira; k++) objetivo = Math.max(objetivo, this.deseada[(p + k) % this.deseada.length]);
-    const antes = this.g;
     const prisa = 1 - Math.pow(0.05, 1 / Math.max(4, mira - 10));
-    this.g += (objetivo - this.g) * (objetivo > this.g ? prisa : 0.04);
-    this.desde = Math.pow(10, -antes / 20);
-    this.hasta = Math.pow(10, -this.g / 20);
+    // Al subir: deprisa si ya no viene nada que bajar; despacio si aún queda algo fuerte.
+    const suelta = objetivo < 1 ? 0.12 : 0.04;
+    this.g += (objetivo - this.g) * (objetivo > this.g ? prisa : suelta);
+    // Volumen constante: lo flojo se sube y lo muy alto se baja, medio decibelio por segundo.
+    let quiere = 0;
+    if (this.usarConstante && this.vozOidoPuesta) quiere = Math.max(-this.REBAJA, Math.min(this.SUBIDA, this.OBJETIVO - this.vozOido));
+    if (this.callados === 0) this.sube += Math.max(-0.01, Math.min(0.01, quiere - this.sube));
+    // Limitador: lo que sale nunca pasa del tope (se mira este tramo y el siguiente).
+    let maximo = 1e-9;
+    const L = this.LARGO;
+    for (let i = p * this.B, fin = (p + 2) * this.B; i < fin; i++) {
+      const r = i % L;
+      maximo = Math.max(maximo, Math.abs(this.colaI[r]), Math.abs(this.colaD[r]));
+    }
+    const techo = 0.885 / maximo;
+    const hasta = Math.min(Math.pow(10, (this.sube - this.g) / 20), techo);
+    this.desde = this.fPrevio < 0 ? hasta : Math.min(this.fPrevio, techo);
+    this.hasta = hasta;
+    this.fPrevio = hasta;
     this.eventos.push([1, p, this.g]);
   }
 
   procesa(entraI, entraD, saleI, saleD, cuantas) {
-    const B = this.B, L = this.LARGO;
+    const B = this.B, L = this.LARGO, q = this.k, s = q.s;
     for (let i = 0; i < cuantas; i++) {
       // 1. Lo que sale: la muestra de hace (ventaja + 1) tramos.
       const atras = this.n - (this.ventaja + 1) * B;
@@ -208,6 +268,11 @@ class Motor {
       this.fs = this.filtro * (this.fs + x - this.fe);
       this.fe = x;
       this.suma += this.fs * this.fs;
+      const y = s[0] * x + s[1] * this.kx1 + s[2] * this.kx2 - s[3] * this.ky1 - s[4] * this.ky2;
+      this.kx2 = this.kx1; this.kx1 = x; this.ky2 = this.ky1; this.ky1 = y;
+      const z = y - 2 * this.k2x1 + this.k2x2 - q.a1 * this.k2y1 - q.a2 * this.k2y2;
+      this.k2x2 = this.k2x1; this.k2x1 = y; this.k2y2 = this.k2y1; this.k2y1 = z;
+      this.sumaOido += z * z;
       this.n++;
       if (++this.enTramo === B) { this.enTramo = 0; this.tramoCapturado(); }
     }
@@ -432,7 +497,9 @@ if (location.hash === "#prueba") {
   const vozAntes = db(eficaz(senal, 8 * R, 14 * R));
   const lineas = ["Sin ChitON: risas " + (nivelRisas(senal, 0) - vozAntes).toFixed(1) + " dB respecto a la voz, golpes " + (nivelGolpes(senal, 0) - vozAntes).toFixed(1) + " dB"];
   ["Suave", "Media", "Fuerte"].forEach((nombre, nivel) => {
-    const m = new Motor(R); m.nivel = nivel; m.ventaja = 15;
+    // El volumen constante se deja quieto, como en las pruebas de la app: si no, la voz
+    // de la medida y las risas de después salen con distinta subida y no se comparan.
+    const m = new Motor(R); m.nivel = nivel; m.ventaja = 15; m.usarConstante = false;
     const sale = new Float32Array(largo), sobra = new Float32Array(largo);
     m.procesa(senal, senal, sale, sobra, largo);
     const d = (m.ventaja + 1) * B;      // lo que sale va ese tanto por detrás
@@ -440,6 +507,14 @@ if (location.hash === "#prueba") {
     lineas.push(nombre + ": risas " + (nivelRisas(sale, d) - vozDespues).toFixed(1) + " dB, golpes " + (nivelGolpes(sale, d) - vozDespues).toFixed(1)
       + " dB | la voz baja " + (vozAntes - vozDespues).toFixed(1) + " dB");
   });
+  {
+    // Volumen constante: la voz de la prueba (−24) se lleva hacia −21 al oído.
+    const m = new Motor(R); m.nivel = 1; m.ventaja = 15;
+    const sale = new Float32Array(largo), sobra = new Float32Array(largo);
+    m.procesa(senal, senal, sale, sobra, largo);
+    const d = (m.ventaja + 1) * B, fin = largo - d;
+    lineas.push("Volumen constante: la voz del final sube " + (db(eficaz(sale, fin - 3 * R, fin)) - db(eficaz(senal, fin - 3 * R - d, fin - d))).toFixed(1) + " dB");
+  }
   $("prueba").hidden = false; $("prueba").textContent = lineas.join("\n");
 }
 </script>

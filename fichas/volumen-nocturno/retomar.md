@@ -23,7 +23,7 @@ La clave de firma se crea sola la primera vez en la carpeta `firma`, que no se s
 
 ## Cómo está hecho
 
-Cuatro archivos Java en `src`, sin dependencias, para Android 9 o posterior (el modo anticipado pide Android 10).
+Nueve archivos Java en `src`, para Android 9 o posterior (el modo anticipado pide Android 10). La única biblioteca añadida es LiteRT, para el clasificador de sonidos. Las reglas para trabajar en el proyecto están en `CLAUDE.md`.
 
 - `ServicioCalma.java`: el motor. Un servicio en primer plano con los dos modos.
   - Directo: un efecto `DynamicsProcessing` (compresor de una banda y limitador) sobre la sesión de audio 0, que es la salida general. Un `Visualizer` mide el nivel diez veces por segundo.
@@ -40,6 +40,20 @@ El volumen en el modo anticipado tiene dos maneras:
 - De reserva, si falta ese permiso. Se silencia el canal de música entero, sin mover su paso, y se emite por el de alarma. ChitON sigue las teclas escuchando los cambios de volumen de los dos canales (con un vídeo sonando van a música; sin él, este móvil las manda a la alarma) y sujeta la alarma un paso por debajo del máximo.
 
 ## Dónde está ahora
+
+Versión 3.22 (código 38), del 28 de noviembre de 2026, compilada y SIN probar en el móvil. En el móvil del dueño está la 3.21. La 3.22 trae los arreglos de una revisión de código hecha con la extensión Everything Claude Code (revisores de seguridad, de fallos callados y de Android):
+
+- La música ya no se queda silenciada si el encendido falla a medias, si el motor anticipado o el clasificador se caen (sus hilos van envueltos y pasan al modo directo), ni si Android rearranca el servicio por su cuenta: ahora solo devuelve el volumen y se para.
+- No se cierra el modelo del clasificador mientras su hilo lo usa; no se abren dos sesiones de volumen.
+- Volumen natural: las reparaciones con prioridad alta, comprobadas, y las que fallan se quedan apuntadas; la sesión se apunta en disco antes de callarla; un solo manejador de fallos.
+- Auriculares: el volumen de llamada de antes ya no se pierde al quitarlos.
+- Con la ventaja de 0,1 s no se usa el clasificador (llegaba tarde) y el menú lo dice.
+- Las órdenes de prueba solo las acepta quien tenga el permiso DUMP (el ordenador por cable), y `construir.ps1` falla si DUMP se cuela en el paquete de Google Play.
+- La web y `pruebas/simular.py` tienen otra vez las cuentas de la aplicación, salvo el clasificador.
+
+De la 3.9 a la 3.21 (27 y 28 de noviembre): auriculares probados, pruebas de oído con un micrófono en el ordenador (`pruebas/escuchar.py`, `pruebas/voz.py`, `pruebas/video.py`), reaprender al cambiar de vídeo, pantalla rehecha, cinco idiomas (`Idioma.java`, `textos/`, `pruebas/textos.py`), registro de la noche (`Diario.java`) y todo lo de Google Play en la carpeta `play` (guía en `subir-y-prueba-cerrada.md`).
+
+Lo que sigue es la historia de versiones anteriores.
 
 Versión 3.2, instalada en el móvil del dueño (Android 16) y probada por cable el 26 de noviembre de 2026. La aplicación se llama ahora ChitON (la carpeta, el paquete y el archivo .aab conservan sus nombres).
 
@@ -86,12 +100,13 @@ Versión 3.8 (27 de noviembre de 2026), compilada y SIN probar en el móvil. En 
 
 ## Qué falta
 
-1. La prueba de oído del dueño con el botón «Comparar», y afinar con eso los tres niveles de fuerza.
-2. Los diez primeros segundos de un vídeo: mientras se asienta la voz normal, baja de más.
-2. Medir el retraso propio del móvil y, si es grande, descontarlo de la ventaja.
-3. Botón en los ajustes rápidos.
-4. Decidir qué hacer con auriculares: el canal de alarma suena también por el altavoz.
-5. Apagado automático a una hora.
+1. Instalar y probar la 3.22 en el móvil.
+2. Grabar el vídeo de los servicios en primer plano (`bash pruebas/video-servicio.sh`).
+3. Subir a la prueba cerrada de Google Play y mantener 12 probadores 14 días (`play/probadores.md`).
+4. Pedir el acceso a producción (`play/solicitar-produccion.md`).
+5. Probar en otros móviles, y el puente con una aplicación que bloquee la captura.
+6. Partir `ServicioCalma.java` y `MainActivity.java` y sacar las cuentas a una pieza que se pueda probar en el ordenador.
+7. Botón en los ajustes rápidos.
 
 ## Idea pendiente: bajar por lo que es
 
@@ -101,7 +116,7 @@ Investigado el 26 de noviembre de 2026. Para distinguir voz y música de aplauso
 
 Con el móvil enchufado:
 
-- `adb logcat -s Chiton:I`: el registro propio. Cada cinco segundos dice el nivel capturado, el habitual, lo que baja y, de esos cinco segundos, lo más que se pasó del umbral y la mayor bajada; y apunta cada tecla de volumen y el volumen resultante.
+- `adb logcat -d -t 4000`, filtrando por « Chiton »: el registro propio (con `-s Chiton:I` a veces sale vacío en este móvil). Cada cinco segundos dice el nivel capturado, el habitual, lo que baja y, de esos cinco segundos, lo más que se pasó del umbral y la mayor bajada; y apunta cada tecla de volumen y el volumen resultante.
 - `python pruebas/simular.py`, en el ordenador: repite las cuentas del motor con una señal fabricada de voz y aplausos. Las cuentas están copiadas a mano de `ServicioCalma.java`: si se cambian allí, hay que cambiarlas en el guion.
 - `adb shell dumpsys audio`: el estado de cada canal de volumen (silenciado o no, y su paso) y qué aplicaciones están sonando.
 - `adb shell input keyevent 24` y `25`: simulan subir y bajar volumen.

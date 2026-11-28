@@ -3,11 +3,25 @@
  "lema": "Una aplicación de Android que suaviza los picos de volumen de lo que suena en el móvil, para dormirse con un programa puesto sin que los aplausos te despierten.",
  "estado": "activo",
  "inicio": "2026-11-25",
- "ultima_actividad": "2026-11-26",
- "avance": 55,
- "avance_nota": "Estimación. Los dos modos están escritos y el anticipado se ha visto funcionar en el móvil real (captura, gráfica y teclas de volumen); pero en la primera prueba de oído el dueño no notó la bajada. Se encontró la causa con una simulación, se rehízo el cálculo y se midió en el móvil con una charla real; falta que el dueño lo confirme de oído con sus programas.",
- "etapa_actual": "Etapa 4: probar de oído y afinar, y preparar la publicación en Google Play",
- "tecnologias": ["Android", "Java", "LiteRT", "YAMNet", "MediaProjection", "AudioRecord", "AudioTrack", "DynamicsProcessing", "JavaScript", "Web Audio", "bundletool", "adb", "PowerShell"],
+ "ultima_actividad": "2026-11-28",
+ "avance": 80,
+ "avance_nota": "Estimación. La aplicación funciona en el móvil del dueño con altavoz y con auriculares, y se ha medido con un micrófono en el ordenador que los aplausos, las risas y los gritos bajan y la voz no. El paquete para Google Play está hecho, con la ficha, las capturas y la política de privacidad en cinco idiomas. Falta la prueba cerrada de Google (12 personas durante 14 días) y probarla en otros móviles.",
+ "etapa_actual": "Etapa 5: publicar en Google Play (prueba cerrada)",
+ "tecnologias": [
+  "Android",
+  "Java",
+  "LiteRT",
+  "YAMNet",
+  "MediaProjection",
+  "AudioRecord",
+  "AudioTrack",
+  "DynamicsProcessing",
+  "JavaScript",
+  "Web Audio",
+  "bundletool",
+  "adb",
+  "PowerShell"
+ ],
  "color": "#c4b5fd",
  "repositorio": "volumen-nocturno",
  "codigo_privado": true,
@@ -15,15 +29,40 @@
   "En un programa de humor la voz suena a un nivel y los aplausos, las risas y la música bastante más alto. ChitON vigila lo que suena en el móvil, sea YouTube u otra aplicación, aprende cuál es el nivel habitual de la voz y recorta lo que lo supera.",
   "Tiene dos modos. El directo coloca un compresor y un limitador de Android sobre la salida general de sonido: recorta el pico en el instante en que suena, sin retraso. El anticipado captura el sonido de las otras aplicaciones, lo retiene entre una décima y un segundo, y lo vuelve a emitir ya corregido: como conoce lo que viene, empieza a bajar antes de que el pico suene.",
   "Una gráfica en vivo enseña el volumen de lo que suena, la parte que se recorta y, en el modo anticipado, lo que ya está capturado y todavía no ha salido por el altavoz. Fuera de la aplicación, el aviso de las notificaciones dice cuándo viene un pico y cuánto se baja.",
-  "Está hecha en Java sin ninguna biblioteca añadida y se fabrica con un guion propio, sin Gradle ni Android Studio. Con el clasificador de sonidos, el paquete ocupa unos 7 megas."
+  "Está hecha en Java y se fabrica con un guion propio, sin Gradle ni Android Studio. La única biblioteca añadida es LiteRT, que mueve el clasificador de sonidos dentro del móvil. El paquete para Google Play ocupa unos 6,5 megas y la aplicación está en español, inglés, portugués, francés y alemán."
  ],
- "siguiente_paso": "Que el dueño diga de oído, con el botón de comparar y con sus programas, si ahora los aplausos y la música alta bajan de verdad; con eso, afinar los tres niveles de fuerza.",
+ "siguiente_paso": "Instalar y probar en el móvil la versión 3.22, que trae los arreglos de la revisión de código, y subirla a la prueba cerrada de Google Play con al menos 12 probadores durante 14 días.",
  "etapas": [
-  {"nombre": "Etapa 1: modo directo", "estado": "hecha", "detalle": "Compresor y limitador sobre la salida general, servicio en primer plano, tres niveles de fuerza y pitido de prueba. Instalado y abre sin fallos; que se note de oído en el móvil está sin confirmar."},
-  {"nombre": "Etapa 2: que se vea", "estado": "hecha", "detalle": "Medidor del nivel de salida, umbral que se adapta a lo que suena, aviso, rótulo sobre la pantalla, gráfica, nombre, logotipo e interfaz."},
-  {"nombre": "Etapa 3: modo anticipado", "estado": "hecha", "detalle": "Captura, retraso ajustable, bajada antes del pico y volumen con las teclas del móvil. Visto funcionar en el móvil real con capturas de pantalla, el registro del teléfono y pulsaciones simuladas por cable."},
-  {"nombre": "Etapa 4: probar de oído y afinar", "estado": "en curso", "detalle": "Primera prueba de oído: no se notaba la bajada. Rehecho el cálculo en la versión 1.7, instalada y medida en el móvil con una charla real: la voz queda sin tocar y las risas del público bajan entre 4 y 7 decibelios. Falta que el dueño confirme cómo suena y ajustar a su gusto."},
-  {"nombre": "Etapa 5: comodidades", "estado": "pendiente", "detalle": "Botón en los ajustes rápidos, medir el retraso real del móvil, apagado automático a una hora y lista de aplicaciones que no dejan capturar."}
+  {
+   "nombre": "Etapa 1: modo directo",
+   "estado": "hecha",
+   "detalle": "Compresor y limitador sobre la salida general, servicio en primer plano, tres niveles de fuerza y pitido de prueba. Instalado y abre sin fallos; que se note de oído en el móvil está sin confirmar."
+  },
+  {
+   "nombre": "Etapa 2: que se vea",
+   "estado": "hecha",
+   "detalle": "Medidor del nivel de salida, umbral que se adapta a lo que suena, aviso, rótulo sobre la pantalla, gráfica, nombre, logotipo e interfaz."
+  },
+  {
+   "nombre": "Etapa 3: modo anticipado",
+   "estado": "hecha",
+   "detalle": "Captura, retraso ajustable, bajada antes del pico y volumen con las teclas del móvil. Visto funcionar en el móvil real con capturas de pantalla, el registro del teléfono y pulsaciones simuladas por cable."
+  },
+  {
+   "nombre": "Etapa 4: probar de oído y afinar",
+   "estado": "hecha",
+   "detalle": "Medido en el móvil con charlas y programas reales, y con un micrófono en el ordenador pegado al altavoz: un aplauso que sonaba 15 decibelios por encima de la voz queda 3 por debajo, un grito de +10 queda en −2 y la voz normal casi no se toca. Al cambiar de vídeo vuelve a aprender el nivel en 10 a 15 segundos."
+  },
+  {
+   "nombre": "Etapa 5: publicar en Google Play",
+   "estado": "en curso",
+   "detalle": "Paquete .aab firmado, ficha de la tienda, capturas y política de privacidad en cinco idiomas, respuestas para la revisión y guía de la prueba cerrada. Falta subirla, la prueba de 14 días y la revisión de Google."
+  },
+  {
+   "nombre": "Etapa 6: comodidades",
+   "estado": "pendiente",
+   "detalle": "Botón en los ajustes rápidos, medir el retraso real de cada móvil y probar en móviles de otras marcas."
+  }
  ],
  "hecho": [
   "Modo directo: compresor y limitador de Android sobre la salida general del móvil, mantenidos por un servicio en primer plano.",
@@ -47,30 +86,50 @@
   "Animación del logotipo al arrancar, ayuda en tres pasos con dibujos y casilla de no volver a mostrar, buzón de sugerencias y pantalla «Acerca de».",
   "Pantalla de «Permisos y privacidad»: explica en palabras llanas qué puede hacer la aplicación y qué no (no tiene permiso de Internet y no guarda el sonido) y para qué es cada permiso, antes de pedir ninguno.",
   "Versión para el ordenador: una página web, sin instalar nada, para Chrome o Edge. Captura el sonido de una pestaña, la calla y lo emite corregido con el mismo motor, escrito en JavaScript. Está publicada en em3ge.github.io/chiton.",
-  "Guion que fabrica el paquete paso a paso con las herramientas de Android, sin Gradle, y otro que descarga esas herramientas."
+  "Guion que fabrica el paquete paso a paso con las herramientas de Android, sin Gradle, y otro que descarga esas herramientas.",
+  "Auriculares de cable y Bluetooth: lo corregido sale como voz y solo por ellos, con su propio paso de volumen. Probado en el teléfono.",
+  "Volumen constante: la voz de cada vídeo se mide como la mide el oído y se lleva siempre al mismo nivel, despacio y con un limitador.",
+  "Pruebas de oído medidas: el ordenador pone sonidos de prueba y frases con voz sintética, y graba con un micrófono pegado al altavoz del móvil cuánto baja cada cosa.",
+  "Cambio de vídeo: tras una pausa, o si solo se oye hablar y está bajando mucho, vuelve a aprender el nivel de la voz en unos segundos.",
+  "Pantalla rehecha: estado con halo, cifras, tarjeta «Para esta noche», temporizador para dormir, explicación antes del permiso de captura y ayuda con «No volver a mostrar».",
+  "Cinco idiomas: español, inglés, portugués, francés y alemán, con un guion que saca los textos y avisa de lo que falte por traducir.",
+  "Registro de una noche entera, opcional, para ver después qué bajó y cuándo.",
+  "Revisión del código con revisores automáticos de seguridad, de fallos callados y de Android (versión 3.22): la música ya no se puede quedar silenciada si algo falla al encender, si el motor se cae o si Android cierra la aplicación; las órdenes de prueba solo las acepta el ordenador por cable; y el guion de construcción comprueba que el paquete de la tienda no lleva el permiso de desarrollo.",
+  "La versión web y la simulación del ordenador tienen otra vez las mismas cuentas que la aplicación (volumen constante, subida rápida tras un susto y aprender de nuevo tras una pausa)."
  ],
  "pendiente": [
-  "Confirmar de oído, con programas reales, que los aplausos y la música alta bajan y la voz no.",
-  "Al empezar un vídeo tarda unos diez segundos en asentarse y en ese rato baja de más.",
-  "Confirmar de oído en el móvil que el modo anticipado suena limpio, sin doble sonido ni cortes.",
-  "Confirmar de oído que el modo directo recorta de verdad en este móvil.",
-  "Afinar los tres niveles de fuerza con programas reales.",
-  "Medir el retraso propio de capturar y volver a emitir, que se suma a la ventaja elegida.",
-  "Decidir cómo darle confianza a quien la instale: ahora es una aplicación hecha en casa y el móvil avisa de riesgo. Opciones vistas: Google Play, registro de desarrollador de Android, análisis en VirusTotal.",
-  "Probar la versión web con un vídeo de verdad: la captura de la pestaña solo se ha comprobado que carga y que sus cuentas coinciden con la simulación.",
+  "Instalar y probar en el móvil la versión 3.22.",
+  "Grabar el vídeo que pide Google para los servicios en primer plano.",
+  "Subir el paquete a la prueba cerrada y conseguir 12 probadores o más durante 14 días seguidos.",
+  "Pedir el acceso a producción y pasar la revisión de Google.",
+  "Probar en móviles de otras marcas: solo se ha probado en uno.",
   "Probar el puente con una aplicación que de verdad bloquee la captura de su sonido; en el teléfono de pruebas no se encontró ninguna.",
-  "Afinar de oído el clasificador de sonidos y probar la aplicación en otros móviles.",
-  "Buscar el nombre ChitON en el registro de marcas y hacer las capturas de la ficha con un vídeo propio.",
-  "Para publicar en Google Play: cuenta de desarrollador, correo de contacto, clave de subida, capturas, vídeos de los permisos y la prueba cerrada de 12 personas durante 14 días.",
+  "Probar la versión web con un vídeo de verdad: solo se ha comprobado que carga y que sus cuentas coinciden con la simulación.",
+  "Separar en archivos más pequeños el motor y la pantalla, que pasan de dos mil líneas cada uno, y sacar las cuentas a una pieza que se pueda probar en el ordenador.",
   "Botón en los ajustes rápidos para encender y apagar sin abrir la aplicación.",
-  "Confirmar de oído que con el volumen natural no se oye doble ni se cuela el original al empezar un vídeo.",
-  "Probar con auriculares la versión 3.7, que es la que los arregla: está escrita sin probar en el teléfono."
+  "Buscar el nombre ChitON en el registro de marcas."
  ],
  "diario": [
-  {"fecha": "2026-11-25", "texto": "Nace el proyecto y en una tarde y una noche pasa por veinte versiones. Primero el modo directo, con un guion propio para fabricar el paquete sin Gradle. Después el indicador de bajadas y el umbral que aprende el nivel habitual. Nombre, logotipo e interfaz. Luego el modo anticipado, que captura y retrasa el sonido para bajar antes del pico, y la gráfica que enseña lo que viene; se ve funcionar en el móvil real. Se arregla un aviso falso de «no deja capturar», se hace ajustable la ventaja para reducir el desfase con la imagen y se rehace el manejo del volumen tras medir en el teléfono adónde van las teclas. Al final del día el dueño lo prueba de oído y no nota que baje. Una simulación en el ordenador enseña por qué: se estaba bajando la voz, sílaba a sílaba, tanto como los aplausos. Se rehace el cálculo (versión 1.7); en la simulación los aplausos pasan de sonar 4 decibelios por encima de la voz a quedar 2 y medio por debajo con la fuerza media, sin tocar la voz. Al medirlo en el móvil con una charla real sale otro fallo: si el vídeo empieza flojo, se toma por voz normal un nivel demasiado bajo y se le quitan unos 20 decibelios a la propia voz. Se cambia a tomar la voz normal del último minuto de sonido; medido de nuevo, se asienta en unos diez segundos, deja la voz sin tocar y baja las risas del público entre 4 y 7 decibelios. Queda una queja: las teclas de volumen hacían cosas raras, porque ChitON silenciaba el canal de música y emitía por el de alarma. Versión 1.8: con un permiso dado por cable, calla solo a las aplicaciones que suenan y emite por el canal de música. Probado en el móvil: las teclas mueven el volumen normal, la alarma no se toca y a ChitON le sigue llegando el sonido. Ya de madrugada, el dueño dice que va mejor pero quedan picos: versión 1.9, con tope para los golpes secos y una voz normal que aguanta un público ruidoso. Y versión 2.0, con la pantalla rehecha para que sea sencilla y sin el pitido de prueba."},
-  {"fecha": "2026-11-26", "texto": "Se investiga si hay algo para separar la voz y la música de los ruidos. Lo que encaja es un clasificador de sonidos que distingue voz, aplausos, risas y música; queda propuesto como paso siguiente, sin hacer. La pantalla pasa a tener los ajustes en un engranaje con menú y cinco temas de colores (versión 2.1), y nace la versión para el ordenador: una página web que hace lo mismo con el sonido de una pestaña del navegador. Medido con un programa de humor real y la fuerza al máximo: ningún instante salió más de 7 decibelios por encima de la voz, que es el tope de ese nivel. Se añade la pantalla de permisos y privacidad (versión 2.2). Se quita el rótulo flotante, que es lo que más alarmaba al antivirus del móvil, y se publica la versión web. Una simulación responde a si más ventaja ayudaría: por encima de 0,3 segundos no cambia nada; lo que faltaba era bajar más deprisa (2.4). Se monta el clasificador de sonidos (3.0) y se prepara todo lo que pide Google Play (3.1): y las dos se prueban en el teléfono: el clasificador reconoce aplausos de un programa real. La aplicación pasa a llamarse ChitON. Al ver el dueño que el nombre ya lo usa una marca de otro sector, se prueba «Chit_ON» (versión 3.5) y se vuelve atrás el mismo día (3.6): se queda ChitON de momento. Se pule el volumen para quien no tenga el permiso dado por cable, que es lo que pasará en la tienda (3.2), y se escriben los informes para la revisión de Google. Versión 3.3: horario, puente para las aplicaciones que no dejan capturar su sonido, buzón con dirección, y una revisión de derechos y permisos que cambia los nombres de los temas, quita marcas ajenas de la ficha y añade las licencias dentro de la aplicación. Probándolo aparece un fallo serio: al matar la aplicación con el «volumen natural» puesto, los silencios sobre otras aplicaciones se quedaban, y una aplicación de cámaras se quedó sin sonido. Versión 3.4: ese modo pasa a ser experimental y apagado de fábrica, y al abrirse la aplicación repasa y quita lo que hubiera quedado. El horario se prueba en el teléfono: se apaga solo a su hora."},
-  {"fecha": "2026-11-27", "texto": "El dueño avisa de que con auriculares no funciona. La causa: sin el permiso dado por cable, el sonido corregido salía como si fuera una alarma, y Android hace dos cosas con las alarmas cuando hay auriculares: las suena también por el altavoz y, si hay música en marcha, las deja en los auriculares casi sin volumen para no asustar. Versión 3.7: con auriculares el sonido sale como voz, solo por los auriculares y con un volumen propio que se ajusta al de la música; al ponerlos o quitarlos se cambia la salida sobre la marcha, y al quitarlos se calla lo que quedaba por sonar para que no salga por el altavoz. Escrita sin el teléfono enchufado: falta probarla."},
-  {"fecha": "2026-11-27", "texto": "Versión 3.8, también sin probar en el teléfono. Volumen constante: la voz de cada vídeo se mide como la mide el oído (la ponderación de la norma que usan radios y plataformas) y se lleva siempre al mismo nivel, subiendo lo que suena flojo como mucho 12 decibelios, despacio y con un limitador para que no se rompa. Aprende de las teclas: si se baja el volumen justo después de algo fuerte, se vuelve más sensible; si se sube tras una bajada grande, más suave; lo guarda de una noche para otra. Temporizador para dormir, que en los últimos minutos baja poco a poco y apaga. Tutorial nuevo por páginas, más cercano. Y un botón para invitar a un café en Ko-fi, solo en el paquete por cable y en la web, porque Google Play no permite donaciones por fuera de su sistema de pagos."}
+  {
+   "fecha": "2026-11-25",
+   "texto": "Nace el proyecto y en una tarde y una noche pasa por veinte versiones. Primero el modo directo, con un guion propio para fabricar el paquete sin Gradle. Después el indicador de bajadas y el umbral que aprende el nivel habitual. Nombre, logotipo e interfaz. Luego el modo anticipado, que captura y retrasa el sonido para bajar antes del pico, y la gráfica que enseña lo que viene; se ve funcionar en el móvil real. Se arregla un aviso falso de «no deja capturar», se hace ajustable la ventaja para reducir el desfase con la imagen y se rehace el manejo del volumen tras medir en el teléfono adónde van las teclas. Al final del día el dueño lo prueba de oído y no nota que baje. Una simulación en el ordenador enseña por qué: se estaba bajando la voz, sílaba a sílaba, tanto como los aplausos. Se rehace el cálculo (versión 1.7); en la simulación los aplausos pasan de sonar 4 decibelios por encima de la voz a quedar 2 y medio por debajo con la fuerza media, sin tocar la voz. Al medirlo en el móvil con una charla real sale otro fallo: si el vídeo empieza flojo, se toma por voz normal un nivel demasiado bajo y se le quitan unos 20 decibelios a la propia voz. Se cambia a tomar la voz normal del último minuto de sonido; medido de nuevo, se asienta en unos diez segundos, deja la voz sin tocar y baja las risas del público entre 4 y 7 decibelios. Queda una queja: las teclas de volumen hacían cosas raras, porque ChitON silenciaba el canal de música y emitía por el de alarma. Versión 1.8: con un permiso dado por cable, calla solo a las aplicaciones que suenan y emite por el canal de música. Probado en el móvil: las teclas mueven el volumen normal, la alarma no se toca y a ChitON le sigue llegando el sonido. Ya de madrugada, el dueño dice que va mejor pero quedan picos: versión 1.9, con tope para los golpes secos y una voz normal que aguanta un público ruidoso. Y versión 2.0, con la pantalla rehecha para que sea sencilla y sin el pitido de prueba."
+  },
+  {
+   "fecha": "2026-11-26",
+   "texto": "Se investiga si hay algo para separar la voz y la música de los ruidos. Lo que encaja es un clasificador de sonidos que distingue voz, aplausos, risas y música; queda propuesto como paso siguiente, sin hacer. La pantalla pasa a tener los ajustes en un engranaje con menú y cinco temas de colores (versión 2.1), y nace la versión para el ordenador: una página web que hace lo mismo con el sonido de una pestaña del navegador. Medido con un programa de humor real y la fuerza al máximo: ningún instante salió más de 7 decibelios por encima de la voz, que es el tope de ese nivel. Se añade la pantalla de permisos y privacidad (versión 2.2). Se quita el rótulo flotante, que es lo que más alarmaba al antivirus del móvil, y se publica la versión web. Una simulación responde a si más ventaja ayudaría: por encima de 0,3 segundos no cambia nada; lo que faltaba era bajar más deprisa (2.4). Se monta el clasificador de sonidos (3.0) y se prepara todo lo que pide Google Play (3.1): y las dos se prueban en el teléfono: el clasificador reconoce aplausos de un programa real. La aplicación pasa a llamarse ChitON. Al ver el dueño que el nombre ya lo usa una marca de otro sector, se prueba «Chit_ON» (versión 3.5) y se vuelve atrás el mismo día (3.6): se queda ChitON de momento. Se pule el volumen para quien no tenga el permiso dado por cable, que es lo que pasará en la tienda (3.2), y se escriben los informes para la revisión de Google. Versión 3.3: horario, puente para las aplicaciones que no dejan capturar su sonido, buzón con dirección, y una revisión de derechos y permisos que cambia los nombres de los temas, quita marcas ajenas de la ficha y añade las licencias dentro de la aplicación. Probándolo aparece un fallo serio: al matar la aplicación con el «volumen natural» puesto, los silencios sobre otras aplicaciones se quedaban, y una aplicación de cámaras se quedó sin sonido. Versión 3.4: ese modo pasa a ser experimental y apagado de fábrica, y al abrirse la aplicación repasa y quita lo que hubiera quedado. El horario se prueba en el teléfono: se apaga solo a su hora."
+  },
+  {
+   "fecha": "2026-11-27",
+   "texto": "El dueño avisa de que con auriculares no funciona. La causa: sin el permiso dado por cable, el sonido corregido salía como si fuera una alarma, y Android hace dos cosas con las alarmas cuando hay auriculares: las suena también por el altavoz y, si hay música en marcha, las deja en los auriculares casi sin volumen para no asustar. Versión 3.7: con auriculares el sonido sale como voz, solo por los auriculares y con un volumen propio que se ajusta al de la música; al ponerlos o quitarlos se cambia la salida sobre la marcha, y al quitarlos se calla lo que quedaba por sonar para que no salga por el altavoz. Escrita sin el teléfono enchufado: falta probarla."
+  },
+  {
+   "fecha": "2026-11-27",
+   "texto": "Versión 3.8, también sin probar en el teléfono. Volumen constante: la voz de cada vídeo se mide como la mide el oído (la ponderación de la norma que usan radios y plataformas) y se lleva siempre al mismo nivel, subiendo lo que suena flojo como mucho 12 decibelios, despacio y con un limitador para que no se rompa. Aprende de las teclas: si se baja el volumen justo después de algo fuerte, se vuelve más sensible; si se sube tras una bajada grande, más suave; lo guarda de una noche para otra. Temporizador para dormir, que en los últimos minutos baja poco a poco y apaga. Tutorial nuevo por páginas, más cercano. Y un botón para invitar a un café en Ko-fi, solo en el paquete por cable y en la web, porque Google Play no permite donaciones por fuera de su sistema de pagos."
+  },
+  {
+   "fecha": "2026-11-28",
+   "texto": "Día de pruebas de oído con un micrófono en el ordenador pegado al altavoz del móvil: se afina la subida tras un susto, que también bajen los gritos y que al cambiar de vídeo aprenda enseguida el nivel nuevo. Pantalla rehecha y cinco idiomas. Queda listo todo lo de Google Play: paquete, ficha, capturas y política en cinco idiomas, y la guía de la prueba cerrada. Por la noche, una revisión del código con revisores automáticos encuentra varios caminos por los que la música del móvil podía quedarse silenciada si algo fallaba; se arreglan en la 3.22, que queda compilada y sin probar en el teléfono."
+  }
  ],
  "lecciones": [
   "Que la gráfica enseñe recortes no quiere decir que se oiga la diferencia. Se bajaba la voz tanto como los aplausos y el oído no notaba nada; hasta que no se midió la diferencia entre una cosa y otra con una señal de prueba no se vio.",
@@ -85,83 +144,274 @@
   "Dar por bloqueada la captura tras unos segundos de silencio fue un error: otra aplicación reproducía silencio y el aviso saltaba con el vídeo en pausa. Mejor avisar y no cambiar de modo solo.",
   "Una aplicación de Android sin bibliotecas se puede fabricar sin Gradle: compilar recursos, compilar el código, convertirlo, empaquetar, alinear y firmar, cada paso con su herramienta.",
   "Con el móvil enchufado por cable se puede instalar, pulsar, sacar capturas y leer el registro: así se prueba de verdad en vez de suponer.",
-  "Android trata cada sonido según para qué dice que es. Una «alarma» tiene reglas pensadas para despertar: suena también por el altavoz y se baja en los auriculares si hay música. Elegir el tipo de sonido es elegir esas reglas."
+  "Android trata cada sonido según para qué dice que es. Una «alarma» tiene reglas pensadas para despertar: suena también por el altavoz y se baja en los auriculares si hay música. Elegir el tipo de sonido es elegir esas reglas.",
+  "Lo que más daño hace no es que la aplicación falle, sino que falle a medias y deje el móvil cambiado. Una revisión que busca a propósito los errores que se tragan sin avisar encontró cuatro caminos así que las pruebas no habían enseñado."
  ],
  "relacionados": [],
- "texto_para_claude": "Vamos a retomar el proyecto volumen-nocturno, una aplicación de Android que se llama ChitON y suaviza los picos de volumen de lo que suena en el móvil. Antes de tocar nada, lee LEEME.md del proyecto y la memoria para retomar de su ficha en la web de proyectos. El código son cuatro archivos Java en src; el motor está en ServicioCalma.java. Se fabrica con construir.ps1 y se instala con adb. Si el móvil está enchufado, pruébalo de verdad: instala, mira el registro con «adb logcat -s Chiton:I» y saca capturas. Dime en pocas líneas en qué punto estamos y cuál es el siguiente paso, y espera mi visto bueno. Normas: no dar por bueno lo que no se haya probado en el móvil; al reinstalar con el modo anticipado encendido, comprobar que el volumen de música y el de alarma quedan como estaban.",
+ "texto_para_claude": "Vamos a retomar el proyecto volumen-nocturno, una aplicación de Android que se llama ChitON y suaviza los picos de volumen de lo que suena en el móvil. Antes de tocar nada, lee CLAUDE.md y LEEME.md del proyecto y la memoria para retomar de su ficha en la web de proyectos. El motor está en src, en ServicioCalma.java, y la pantalla en MainActivity.java. Se fabrica con construir.ps1 y se instala con adb. Lo de Google Play está en la carpeta play. Si el móvil está enchufado, pruébalo de verdad: instala, mira el registro con «adb logcat -d -t 4000» filtrando por Chiton, y saca capturas. Dime en pocas líneas en qué punto estamos y cuál es el siguiente paso, y espera mi visto bueno. Normas: no dar por bueno lo que no se haya probado en el móvil; apagar ChitON con la luna antes de reinstalar y comprobar después que el volumen de música y el de alarma quedan como estaban.",
  "esquema": {
   "titulo": "Cómo está hecho",
   "texto": "El sonido de la aplicación que suena sigue uno de dos caminos. En el modo directo, Android lo pasa por un compresor antes del altavoz. En el modo anticipado, ChitON lo captura, lo retiene un momento, mira lo que viene y lo emite ya corregido.",
   "grupos": [
-   {"nombre": "Lo que suena", "columna": 1, "elementos": [
-    {"id": "app", "nombre": "YouTube u otra", "detalle": "El sonido original"}
-   ]},
-   {"nombre": "Modo anticipado", "columna": 2, "elementos": [
-    {"id": "captura", "nombre": "Captura", "detalle": "Oye a las otras apps"},
-    {"id": "cola", "nombre": "Retraso", "detalle": "De 0,1 a 1 segundo"},
-    {"id": "mira", "nombre": "Mirar adelante", "detalle": "Baja antes del pico", "destacado": true}
-   ]},
-   {"nombre": "Modo directo", "columna": 2, "elementos": [
-    {"id": "compresor", "nombre": "Compresor y limitador", "detalle": "En la salida general"},
-    {"id": "medidor", "nombre": "Medidor", "detalle": "Nivel, diez veces por s"}
-   ]},
-   {"nombre": "Salida y pantalla", "columna": 3, "elementos": [
-    {"id": "emite", "nombre": "Emisión", "detalle": "Por el canal de música"},
-    {"id": "grafica", "nombre": "Gráfica", "detalle": "Lo que suena y viene"},
-    {"id": "aviso", "nombre": "Aviso", "detalle": "«Viene un pico»"}
-   ]},
-   {"nombre": "Tú", "columna": 4, "elementos": [
-    {"id": "altavoz", "nombre": "El altavoz", "detalle": "Sin sobresaltos"},
-    {"id": "teclas", "nombre": "Teclas de volumen", "detalle": "Mandan como siempre"}
-   ]}
+   {
+    "nombre": "Lo que suena",
+    "columna": 1,
+    "elementos": [
+     {
+      "id": "app",
+      "nombre": "YouTube u otra",
+      "detalle": "El sonido original"
+     }
+    ]
+   },
+   {
+    "nombre": "Modo anticipado",
+    "columna": 2,
+    "elementos": [
+     {
+      "id": "captura",
+      "nombre": "Captura",
+      "detalle": "Oye a las otras apps"
+     },
+     {
+      "id": "cola",
+      "nombre": "Retraso",
+      "detalle": "De 0,1 a 2 segundos"
+     },
+     {
+      "id": "mira",
+      "nombre": "Mirar adelante",
+      "detalle": "Baja antes del pico",
+      "destacado": true
+     }
+    ]
+   },
+   {
+    "nombre": "Modo directo",
+    "columna": 2,
+    "elementos": [
+     {
+      "id": "compresor",
+      "nombre": "Compresor y limitador",
+      "detalle": "En la salida general"
+     },
+     {
+      "id": "medidor",
+      "nombre": "Medidor",
+      "detalle": "Nivel, diez veces por s"
+     }
+    ]
+   },
+   {
+    "nombre": "Salida y pantalla",
+    "columna": 3,
+    "elementos": [
+     {
+      "id": "emite",
+      "nombre": "Emisión",
+      "detalle": "Por el canal de música"
+     },
+     {
+      "id": "grafica",
+      "nombre": "Gráfica",
+      "detalle": "Lo que suena y viene"
+     },
+     {
+      "id": "aviso",
+      "nombre": "Aviso",
+      "detalle": "«Viene un pico»"
+     }
+    ]
+   },
+   {
+    "nombre": "Tú",
+    "columna": 4,
+    "elementos": [
+     {
+      "id": "altavoz",
+      "nombre": "El altavoz",
+      "detalle": "Sin sobresaltos"
+     },
+     {
+      "id": "teclas",
+      "nombre": "Teclas de volumen",
+      "detalle": "Mandan como siempre"
+     }
+    ]
+   }
   ],
   "conexiones": [
-   {"de": "app", "a": "captura", "texto": "sonido", "fuerte": true},
-   {"de": "app", "a": "compresor"},
-   {"de": "mira", "a": "emite", "texto": "corregido", "fuerte": true},
-   {"de": "mira", "a": "grafica", "texto": "lo que viene"},
-   {"de": "medidor", "a": "aviso"},
-   {"de": "emite", "a": "altavoz", "fuerte": true},
-   {"de": "teclas", "a": "emite", "texto": "volumen"}
+   {
+    "de": "app",
+    "a": "captura",
+    "texto": "sonido",
+    "fuerte": true
+   },
+   {
+    "de": "app",
+    "a": "compresor"
+   },
+   {
+    "de": "mira",
+    "a": "emite",
+    "texto": "corregido",
+    "fuerte": true
+   },
+   {
+    "de": "mira",
+    "a": "grafica",
+    "texto": "lo que viene"
+   },
+   {
+    "de": "medidor",
+    "a": "aviso"
+   },
+   {
+    "de": "emite",
+    "a": "altavoz",
+    "fuerte": true
+   },
+   {
+    "de": "teclas",
+    "a": "emite",
+    "texto": "volumen"
+   }
   ]
  },
  "muestra": {
   "nota": "Prueba real en el móvil del dueño, el 25 de noviembre de 2026, con la versión 1.6 y el modo anticipado encendido. Las pulsaciones de las teclas de volumen se simularon por cable desde el ordenador; lo de «por dentro» son líneas del registro que la propia aplicación escribió en el teléfono.",
-  "papeles": {"tu": "Tecla", "programa": "ChitON", "dentro": "Por dentro"},
+  "papeles": {
+   "tu": "Tecla",
+   "programa": "ChitON",
+   "dentro": "Por dentro"
+  },
   "escenas": [
-   {"titulo": "Con el vídeo parado, las teclas llegan por el canal de alarma", "lineas": [
-    {"de": "nota", "texto": "ChitON encendido con el volumen en el paso 5 de 16. No suena ningún vídeo."},
-    {"de": "tu", "texto": "Bajar volumen"},
-    {"de": "dentro", "texto": "tecla en alarma: de 15 a 14"},
-    {"de": "programa", "texto": "volumen 4 de 16"},
-    {"de": "tu", "texto": "Bajar volumen"},
-    {"de": "dentro", "texto": "tecla en alarma: de 15 a 14"},
-    {"de": "programa", "texto": "volumen 3 de 16"},
-    {"de": "tu", "texto": "Subir volumen"},
-    {"de": "dentro", "texto": "tecla en alarma: de 15 a 16"},
-    {"de": "programa", "texto": "volumen 4 de 16"},
-    {"de": "tu", "texto": "Subir volumen"},
-    {"de": "dentro", "texto": "tecla en alarma: de 15 a 16"},
-    {"de": "programa", "texto": "volumen 5 de 16"},
-    {"de": "tu", "texto": "Subir volumen"},
-    {"de": "dentro", "texto": "tecla en alarma: de 15 a 16"},
-    {"de": "programa", "texto": "volumen 6 de 16"},
-    {"de": "nota", "texto": "Tras cada pulsación, ChitON devuelve la alarma al paso 15, donde la sujeta mientras está encendido."}
-   ]},
-   {"titulo": "Con un vídeo sonando, llegan por el canal de música", "lineas": [
-    {"de": "nota", "texto": "Se abre un vídeo en YouTube. El canal de música está silenciado y el sonido sale por ChitON."},
-    {"de": "dentro", "texto": "capturado -21 dB, habitual -22, bajando 0"},
-    {"de": "tu", "texto": "Bajar volumen"},
-    {"de": "dentro", "texto": "tecla en música: de 5 a 4"},
-    {"de": "programa", "texto": "volumen 5 de 16"},
-    {"de": "tu", "texto": "Bajar volumen"},
-    {"de": "dentro", "texto": "tecla en música: de 4 a 3"},
-    {"de": "programa", "texto": "volumen 4 de 16"},
-    {"de": "tu", "texto": "Subir volumen"},
-    {"de": "programa", "texto": "volumen 5 de 16"},
-    {"de": "tu", "texto": "Subir volumen"},
-    {"de": "programa", "texto": "volumen 6 de 16"}
-   ]}
+   {
+    "titulo": "Con el vídeo parado, las teclas llegan por el canal de alarma",
+    "lineas": [
+     {
+      "de": "nota",
+      "texto": "ChitON encendido con el volumen en el paso 5 de 16. No suena ningún vídeo."
+     },
+     {
+      "de": "tu",
+      "texto": "Bajar volumen"
+     },
+     {
+      "de": "dentro",
+      "texto": "tecla en alarma: de 15 a 14"
+     },
+     {
+      "de": "programa",
+      "texto": "volumen 4 de 16"
+     },
+     {
+      "de": "tu",
+      "texto": "Bajar volumen"
+     },
+     {
+      "de": "dentro",
+      "texto": "tecla en alarma: de 15 a 14"
+     },
+     {
+      "de": "programa",
+      "texto": "volumen 3 de 16"
+     },
+     {
+      "de": "tu",
+      "texto": "Subir volumen"
+     },
+     {
+      "de": "dentro",
+      "texto": "tecla en alarma: de 15 a 16"
+     },
+     {
+      "de": "programa",
+      "texto": "volumen 4 de 16"
+     },
+     {
+      "de": "tu",
+      "texto": "Subir volumen"
+     },
+     {
+      "de": "dentro",
+      "texto": "tecla en alarma: de 15 a 16"
+     },
+     {
+      "de": "programa",
+      "texto": "volumen 5 de 16"
+     },
+     {
+      "de": "tu",
+      "texto": "Subir volumen"
+     },
+     {
+      "de": "dentro",
+      "texto": "tecla en alarma: de 15 a 16"
+     },
+     {
+      "de": "programa",
+      "texto": "volumen 6 de 16"
+     },
+     {
+      "de": "nota",
+      "texto": "Tras cada pulsación, ChitON devuelve la alarma al paso 15, donde la sujeta mientras está encendido."
+     }
+    ]
+   },
+   {
+    "titulo": "Con un vídeo sonando, llegan por el canal de música",
+    "lineas": [
+     {
+      "de": "nota",
+      "texto": "Se abre un vídeo en YouTube. El canal de música está silenciado y el sonido sale por ChitON."
+     },
+     {
+      "de": "dentro",
+      "texto": "capturado -21 dB, habitual -22, bajando 0"
+     },
+     {
+      "de": "tu",
+      "texto": "Bajar volumen"
+     },
+     {
+      "de": "dentro",
+      "texto": "tecla en música: de 5 a 4"
+     },
+     {
+      "de": "programa",
+      "texto": "volumen 5 de 16"
+     },
+     {
+      "de": "tu",
+      "texto": "Bajar volumen"
+     },
+     {
+      "de": "dentro",
+      "texto": "tecla en música: de 4 a 3"
+     },
+     {
+      "de": "programa",
+      "texto": "volumen 4 de 16"
+     },
+     {
+      "de": "tu",
+      "texto": "Subir volumen"
+     },
+     {
+      "de": "programa",
+      "texto": "volumen 5 de 16"
+     },
+     {
+      "de": "tu",
+      "texto": "Subir volumen"
+     },
+     {
+      "de": "programa",
+      "texto": "volumen 6 de 16"
+     }
+    ]
+   }
   ]
  }
 }
