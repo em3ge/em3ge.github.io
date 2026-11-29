@@ -5,8 +5,8 @@
  "inicio": "2026-11-29",
  "ultima_actividad": "2026-11-29",
  "avance": 60,
- "avance_nota": "Estimación. La aplicación web está publicada y probada en el ordenador, con IAs de mentira y con IAs reales. Falta probarla en un móvil de verdad, darle dirección propia y empaquetarla para Google Play.",
- "etapa_actual": "Etapa 3: probarla en el móvil y darle dirección propia",
+ "avance_nota": "Estimación. La aplicación web está publicada y probada en el ordenador, con IAs de mentira y con IAs reales. Falta probarla en un móvil de verdad y empaquetarla para Google Play.",
+ "etapa_actual": "Etapa 3: probarla en el móvil",
  "tecnologias": [
   "JavaScript",
   "Aplicación web instalable",
@@ -22,9 +22,9 @@
   "Hay muchos servicios de inteligencia artificial con plan gratuito, cada uno con sus modelos, sus puntos fuertes y su cupo diario. OrchestrIA los junta: escribes lo que necesitas y la aplicación decide a quién preguntar. Para programar elige una IA buena programando, para una foto una que vea imágenes, y para una duda sencilla una rápida.",
   "Cuando el tema es delicado (salud, leyes, dinero) o la tarea es difícil, pregunta a tres IAs de servicios distintos a la vez y otra hace de juez: da una respuesta final y explica en qué coinciden y en qué discrepan. Si escribes una lista de encargos, los reparte y se hacen a la vez.",
   "Mientras trabaja se ve todo: un núcleo con anillos girando y un haz por cada IA, que conecta, escribe, termina o falla. Si una falla, otra toma el relevo y se dice; si tarda, se pregunta también a otra y gana la primera que conteste.",
-  "No tiene servidor propio ni cuentas. Cada persona pone sus propias claves gratuitas, que se quedan en su navegador, de modo que cada una gasta su propio cupo. Sin ninguna clave ya funciona, con una IA de arranque. Está publicada en em3ge.github.io/orchestria."
+  "No tiene servidor propio ni cuentas. Cada persona pone sus propias claves gratuitas, que se quedan en su navegador, de modo que cada una gasta su propio cupo. Sin ninguna clave ya funciona, con una IA de arranque. Está publicada en orchestria-app.github.io."
  ],
- "siguiente_paso": "Probarla en un móvil real con las claves puestas, mudarla a una dirección propia y, con esa dirección ya fija, empaquetarla para Google Play.",
+ "siguiente_paso": "Probarla en un móvil real con las claves puestas y empaquetarla para Google Play.",
  "etapas": [
   {
    "nombre": "Etapa 1: el motor",
@@ -37,14 +37,14 @@
    "detalle": "Conversación, animación de consulta, estantería de archivos, historial, cinco idiomas y vista previa de páginas en una jaula. Recorrida sola en Chrome sin ventana, en tamaño de ordenador y de móvil. Publicada como página instalable."
   },
   {
-   "nombre": "Etapa 3: probarla en el móvil y darle dirección propia",
+   "nombre": "Etapa 3: probarla en el móvil",
    "estado": "en curso",
-   "detalle": "Instalarla en un móvil, adjuntar fotos y documentos de verdad, abrir los Word y Excel generados y mudarla a una dirección que no comparta con otras páginas."
+   "detalle": "Instalarla en un móvil, adjuntar fotos y documentos de verdad y abrir los Word y Excel generados."
   },
   {
    "nombre": "Etapa 4: Google Play",
    "estado": "pendiente",
-   "detalle": "Empaquetarla como aplicación de Android cuando la dirección sea definitiva, porque el paquete queda atado a ella."
+   "detalle": "Empaquetarla como aplicación de Android ahora que tiene dirección propia y definitiva, porque el paquete queda atado a ella."
   }
  ],
  "hecho": [
@@ -64,7 +64,6 @@
  "pendiente": [
   "Probarla en un móvil real e instalarla.",
   "Adjuntar una foto y un PDF de verdad, y abrir en Word y Excel los archivos generados.",
-  "Dirección propia: ahora comparte sitio con las otras páginas de esta web.",
   "Revisión de las traducciones por hablantes nativos.",
   "Empaquetarla para Google Play."
  ],

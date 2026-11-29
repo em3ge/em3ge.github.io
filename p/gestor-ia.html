@@ -34,7 +34,7 @@
 </div>
 <p class="presentacion">Todas las IAs gratuitas en un solo sitio: la aplicación elige la más capaz para cada consulta, pregunta a varias cuando conviene contrastar y enseña en vivo a quién consulta.</p>
 <div class="avance"><div class="avance-riel" role="img" aria-label="Avance: 60 por ciento"><div class="avance-lleno" style="width:60%"></div></div><span class="avance-num" aria-hidden="true">60 %</span></div>
-<p class="nota">Estimación. La aplicación web está publicada y probada en el ordenador, con IAs de mentira y con IAs reales. Falta probarla en un móvil de verdad, darle dirección propia y empaquetarla para Google Play.</p>
+<p class="nota">Estimación. La aplicación web está publicada y probada en el ordenador, con IAs de mentira y con IAs reales. Falta probarla en un móvil de verdad y empaquetarla para Google Play.</p>
 <ul class="tecnologias" aria-label="Tecnologías"><li>JavaScript</li><li>Aplicación web instalable</li><li>Modelos de lenguaje</li><li>IndexedDB</li><li>Node.js</li><li>Puppeteer</li></ul>
 <div class="botones"><a class="boton" href="vscode://vscode.git/clone?url=https%3A%2F%2Fgithub.com%2Fem3ge%2Fgestor-ia.git">Abrir en VS Code</a><a class="boton boton-claro" href="https://vscode.dev/github/em3ge/gestor-ia">Editar en el navegador</a><a class="boton boton-claro" href="https://github.com/em3ge/gestor-ia">Ver el código</a><a class="boton boton-claro" href="https://github.com/em3ge/gestor-ia/archive/refs/heads/main.zip">Descargar en zip</a></div><p class="nota">«Abrir en VS Code» abre el programa, pregunta en qué carpeta guardarlo y lo trae de GitHub. Si ya lo tienes en ese ordenador, ábrelo desde VS Code y pulsa sincronizar. «Editar en el navegador» lo abre al día, sin instalar nada, pero no puede ejecutarlo.</p><p class="nota">El código es privado: GitHub pedirá iniciar sesión con una cuenta que tenga permiso.</p>
 </div>
@@ -43,16 +43,16 @@
 </section>
 <div class="ancho">
 <dl class="datos datos-ficha">
-<div><dt>Etapa</dt><dd>Etapa 3: probarla en el móvil y darle dirección propia</dd></div>
+<div><dt>Etapa</dt><dd>Etapa 3: probarla en el móvil</dd></div>
 <div><dt>Empezó</dt><dd>29 de noviembre de 2026</dd></div>
 <div><dt>Último movimiento</dt><dd>29 de noviembre de 2026</dd></div>
-<div><dt>Tamaño</dt><dd>5.211 líneas en 21 archivos de código</dd></div>
+<div><dt>Tamaño</dt><dd>5.216 líneas en 21 archivos de código</dd></div>
 <div><dt>Cambios guardados en git</dt><dd>2</dd></div>
 </dl>
 <nav class="indice" aria-label="Apartados de esta página"><ul><li><a href="#corto">En corto</a></li><li><a href="#esquema">Cómo está hecho</a></li><li><a href="#muestra">Una muestra de ejecución</a></li><li><a href="#siguiente">Siguiente paso</a></li><li><a href="#etapas">Etapas</a></li><li><a href="#hecho">Qué hay hecho</a></li><li><a href="#pendiente">Qué falta</a></li><li><a href="#lecciones">Lecciones aprendidas</a></li><li><a href="#diario">Diario</a></li><li><a href="#retomar">Memoria para retomar</a></li><li><a href="#relacionados">Proyectos relacionados</a></li><li><a href="#claude">Texto para retomarlo con Claude</a></li></ul></nav>
 <section id="corto" aria-labelledby="t-corto" class="texto">
 <h2 id="t-corto">En corto</h2>
-<p>Hay muchos servicios de inteligencia artificial con plan gratuito, cada uno con sus modelos, sus puntos fuertes y su cupo diario. OrchestrIA los junta: escribes lo que necesitas y la aplicación decide a quién preguntar. Para programar elige una IA buena programando, para una foto una que vea imágenes, y para una duda sencilla una rápida.</p><p>Cuando el tema es delicado (salud, leyes, dinero) o la tarea es difícil, pregunta a tres IAs de servicios distintos a la vez y otra hace de juez: da una respuesta final y explica en qué coinciden y en qué discrepan. Si escribes una lista de encargos, los reparte y se hacen a la vez.</p><p>Mientras trabaja se ve todo: un núcleo con anillos girando y un haz por cada IA, que conecta, escribe, termina o falla. Si una falla, otra toma el relevo y se dice; si tarda, se pregunta también a otra y gana la primera que conteste.</p><p>No tiene servidor propio ni cuentas. Cada persona pone sus propias claves gratuitas, que se quedan en su navegador, de modo que cada una gasta su propio cupo. Sin ninguna clave ya funciona, con una IA de arranque. Está publicada en em3ge.github.io/orchestria.</p>
+<p>Hay muchos servicios de inteligencia artificial con plan gratuito, cada uno con sus modelos, sus puntos fuertes y su cupo diario. OrchestrIA los junta: escribes lo que necesitas y la aplicación decide a quién preguntar. Para programar elige una IA buena programando, para una foto una que vea imágenes, y para una duda sencilla una rápida.</p><p>Cuando el tema es delicado (salud, leyes, dinero) o la tarea es difícil, pregunta a tres IAs de servicios distintos a la vez y otra hace de juez: da una respuesta final y explica en qué coinciden y en qué discrepan. Si escribes una lista de encargos, los reparte y se hacen a la vez.</p><p>Mientras trabaja se ve todo: un núcleo con anillos girando y un haz por cada IA, que conecta, escribe, termina o falla. Si una falla, otra toma el relevo y se dice; si tarda, se pregunta también a otra y gana la primera que conteste.</p><p>No tiene servidor propio ni cuentas. Cada persona pone sus propias claves gratuitas, que se quedan en su navegador, de modo que cada una gasta su propio cupo. Sin ninguna clave ya funciona, con una IA de arranque. Está publicada en orchestria-app.github.io.</p>
 </section>
 <section id="esquema" aria-labelledby="t-esquema">
 <h2 id="t-esquema">Cómo está hecho</h2>
@@ -87,11 +87,11 @@
 </section>
 <section id="siguiente" aria-labelledby="t-siguiente" class="texto">
 <h2 id="t-siguiente">Siguiente paso</h2>
-<p class="destacado">Probarla en un móvil real con las claves puestas, mudarla a una dirección propia y, con esa dirección ya fija, empaquetarla para Google Play.</p>
+<p class="destacado">Probarla en un móvil real con las claves puestas y empaquetarla para Google Play.</p>
 </section>
 <section id="etapas" aria-labelledby="t-etapas">
 <h2 id="t-etapas">Etapas</h2>
-<ol class="etapas"><li class="etapa etapa-hecha"><span class="etapa-estado">Hecha</span><div><strong>Etapa 1: el motor</strong><p>Catálogo que pregunta a cada servicio qué modelos tiene, selector que clasifica la consulta con reglas y puntúa cada IA, contador de cupos que aprende de los avisos de los servicios, y director que coordina las llamadas con relevo. Probado en el ordenador sin Internet y, una vez, con las IAs reales.</p></div></li><li class="etapa etapa-hecha"><span class="etapa-estado">Hecha</span><div><strong>Etapa 2: la pantalla y la publicación</strong><p>Conversación, animación de consulta, estantería de archivos, historial, cinco idiomas y vista previa de páginas en una jaula. Recorrida sola en Chrome sin ventana, en tamaño de ordenador y de móvil. Publicada como página instalable.</p></div></li><li class="etapa etapa-en-curso"><span class="etapa-estado">En curso</span><div><strong>Etapa 3: probarla en el móvil y darle dirección propia</strong><p>Instalarla en un móvil, adjuntar fotos y documentos de verdad, abrir los Word y Excel generados y mudarla a una dirección que no comparta con otras páginas.</p></div></li><li class="etapa etapa-pendiente"><span class="etapa-estado">Pendiente</span><div><strong>Etapa 4: Google Play</strong><p>Empaquetarla como aplicación de Android cuando la dirección sea definitiva, porque el paquete queda atado a ella.</p></div></li></ol>
+<ol class="etapas"><li class="etapa etapa-hecha"><span class="etapa-estado">Hecha</span><div><strong>Etapa 1: el motor</strong><p>Catálogo que pregunta a cada servicio qué modelos tiene, selector que clasifica la consulta con reglas y puntúa cada IA, contador de cupos que aprende de los avisos de los servicios, y director que coordina las llamadas con relevo. Probado en el ordenador sin Internet y, una vez, con las IAs reales.</p></div></li><li class="etapa etapa-hecha"><span class="etapa-estado">Hecha</span><div><strong>Etapa 2: la pantalla y la publicación</strong><p>Conversación, animación de consulta, estantería de archivos, historial, cinco idiomas y vista previa de páginas en una jaula. Recorrida sola en Chrome sin ventana, en tamaño de ordenador y de móvil. Publicada como página instalable.</p></div></li><li class="etapa etapa-en-curso"><span class="etapa-estado">En curso</span><div><strong>Etapa 3: probarla en el móvil</strong><p>Instalarla en un móvil, adjuntar fotos y documentos de verdad y abrir los Word y Excel generados.</p></div></li><li class="etapa etapa-pendiente"><span class="etapa-estado">Pendiente</span><div><strong>Etapa 4: Google Play</strong><p>Empaquetarla como aplicación de Android ahora que tiene dirección propia y definitiva, porque el paquete queda atado a ella.</p></div></li></ol>
 </section>
 <section id="hecho" aria-labelledby="t-hecho">
 <h2 id="t-hecho">Qué hay hecho</h2>
@@ -99,7 +99,7 @@
 </section>
 <section id="pendiente" aria-labelledby="t-pendiente">
 <h2 id="t-pendiente">Qué falta</h2>
-<ul class="marcas faltan"><li>Probarla en un móvil real e instalarla.</li><li>Adjuntar una foto y un PDF de verdad, y abrir en Word y Excel los archivos generados.</li><li>Dirección propia: ahora comparte sitio con las otras páginas de esta web.</li><li>Revisión de las traducciones por hablantes nativos.</li><li>Empaquetarla para Google Play.</li></ul>
+<ul class="marcas faltan"><li>Probarla en un móvil real e instalarla.</li><li>Adjuntar una foto y un PDF de verdad, y abrir en Word y Excel los archivos generados.</li><li>Revisión de las traducciones por hablantes nativos.</li><li>Empaquetarla para Google Play.</li></ul>
 </section>
 <section id="lecciones" aria-labelledby="t-lecciones">
 <h2 id="t-lecciones">Lecciones aprendidas</h2>
@@ -129,12 +129,11 @@
 <li>Publicar: <code>.\publicar.ps1</code> copia <code>web/</code> a la carpeta <code>orchestria</code> de esta web y la sube.</li>
 </ol>
 <h3 id="r-estado-al-acabar-el-29-de-noviembre-de-2026">Estado al acabar el 29 de noviembre de 2026</h3>
-<p>Publicada en <code>https://em3ge.github.io/orchestria/</code>. Probado en el ordenador: 26 pruebas del motor, 31 comprobaciones de la pantalla y, con IAs reales, una consulta sencilla, un contraste con relevos y un reparto de dos encargos. <strong>No se ha abierto en ningún móvil</strong>, no se ha adjuntado una foto ni un PDF de verdad y no se han abierto en Word y Excel los archivos generados.</p>
+<p>Publicada en <code>https://orchestria-app.github.io/</code>, con dirección propia en una organización de GitHub (las direcciones viejas de esta web redirigen allí). Probado en el ordenador: 26 pruebas del motor, 31 comprobaciones de la pantalla y, con IAs reales, una consulta sencilla, un contraste con relevos y un reparto de dos encargos. <strong>No se ha abierto en ningún móvil</strong>, no se ha adjuntado una foto ni un PDF de verdad y no se han abierto en Word y Excel los archivos generados.</p>
 <h3 id="r-lo-siguiente">Lo siguiente</h3>
 <ol>
 <li>Que el dueño la pruebe en su móvil con sus claves.</li>
-<li>Dirección propia. Ahora comparte sitio con las demás páginas de esta web, y eso es un riesgo para las claves guardadas si alguna de ellas tuviera un fallo. La salida gratuita es una organización de GitHub, que tiene que crear el dueño desde la web de GitHub.</li>
-<li>Google Play, cuando la dirección sea definitiva: el paquete queda atado a ella.</li>
+<li>Google Play: el paquete queda atado a la dirección, que ya es definitiva.</li>
 </ol></details>
 </section>
 <section id="relacionados" aria-labelledby="t-relacionados" class="texto">

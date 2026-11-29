@@ -20,10 +20,9 @@ El dueño la quiere gratis para él, pública, y que cada persona tenga su propi
 
 ## Estado al acabar el 29 de noviembre de 2026
 
-Publicada en `https://em3ge.github.io/orchestria/`. Probado en el ordenador: 26 pruebas del motor, 31 comprobaciones de la pantalla y, con IAs reales, una consulta sencilla, un contraste con relevos y un reparto de dos encargos. **No se ha abierto en ningún móvil**, no se ha adjuntado una foto ni un PDF de verdad y no se han abierto en Word y Excel los archivos generados.
+Publicada en `https://orchestria-app.github.io/`, con dirección propia en una organización de GitHub (las direcciones viejas de esta web redirigen allí). Probado en el ordenador: 26 pruebas del motor, 31 comprobaciones de la pantalla y, con IAs reales, una consulta sencilla, un contraste con relevos y un reparto de dos encargos. **No se ha abierto en ningún móvil**, no se ha adjuntado una foto ni un PDF de verdad y no se han abierto en Word y Excel los archivos generados.
 
 ## Lo siguiente
 
 1. Que el dueño la pruebe en su móvil con sus claves.
-2. Dirección propia. Ahora comparte sitio con las demás páginas de esta web, y eso es un riesgo para las claves guardadas si alguna de ellas tuviera un fallo. La salida gratuita es una organización de GitHub, que tiene que crear el dueño desde la web de GitHub.
-3. Google Play, cuando la dirección sea definitiva: el paquete queda atado a ella.
+2. Google Play: el paquete queda atado a la dirección, que ya es definitiva.
