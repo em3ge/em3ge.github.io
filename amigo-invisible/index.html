@@ -45,6 +45,8 @@
   }
   button.principal, a.boton.principal { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
   button:disabled { opacity: .55; cursor: wait; }
+  .cantidades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+  .cantidades a.boton { margin-top: 0; padding: 14px 6px; }
   .aviso { min-height: 1.5em; margin-top: 10px; }
   .aviso.mal { color: var(--mal); }
   .aviso.bien { color: var(--bien); }
@@ -156,7 +158,24 @@ var SERVIDOR = 'https://script.google.com/macros/s/AKfycbz6ClrdF3CnW03j3M8hYJgRz
 var APK = 'https://em3ge.github.io/amigo-invisible/misteryfriend.apk';
 var PAQUETE = 'io.github.em3ge.amigoinvisible';
 // Donaciones: fuera de la app de Google Play (sus normas no dejan enlazar pagos de fuera).
-var DONAR = 'https://paypal.me/em3ge89';
+// Con {cantidad} el importe va ya puesto en PayPal (desde 0,25 €, como en ChitON); «Otra» abre sin importe.
+var DONAR = 'https://paypal.me/em3ge89/{cantidad}EUR';
+var CANTIDADES = ['0.25', '0.50', '1', '2', '5'];
+function euros(c) {
+  try { return new Intl.NumberFormat(idioma, {style: 'currency', currency: 'EUR', minimumFractionDigits: c.indexOf('.') < 0 ? 0 : 2}).format(+c); }
+  catch (e) { return c.replace('.', ',') + ' €'; }
+}
+function botonesDonar() {
+  var rejilla = el('div', {class: 'cantidades'});
+  CANTIDADES.concat([null]).forEach(function (c) {
+    var a = el('a', {class: 'boton' + (c === '2' ? ' principal' : ''), target: '_blank', rel: 'noopener',
+      href: c ? DONAR.replace('{cantidad}', c) : DONAR.replace('/{cantidad}EUR', ''),
+      texto: c ? euros(c) : tr('Otra')});
+    a.setAttribute('aria-label', c ? tr('Donar {0} con PayPal', euros(c)) : tr('Donar otra cantidad con PayPal'));
+    rejilla.appendChild(a);
+  });
+  return rejilla;
+}
 
 var vista = document.getElementById('vista');
 // Los mismos colores de monigote que en el panel de quien organiza (por orden de llegada).
@@ -499,8 +518,8 @@ function mioVista(r, mia) {
     if (DONAR) {
       partes.push(el('div', {class: 'tarjeta donar'}, [
         el('h2', {texto: tr('¿Te ha gustado MisteryFriend?')}),
-        el('p', {class: 'tenue', texto: tr('Es gratis y sin anuncios. Si quieres, puedes invitarme a un café.')}),
-        el('a', {class: 'boton', href: DONAR, target: '_blank', rel: 'noopener', texto: tr('☕ Invitar a un café')})
+        el('p', {class: 'tenue', texto: tr('Es gratis y sin anuncios. Si quieres apoyarlo, dona lo que quieras con PayPal, desde {0}.', euros('0.25'))}),
+        botonesDonar()
       ]));
     }
   } else if (s.estado === 'sorteada') {
