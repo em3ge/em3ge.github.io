@@ -80,6 +80,18 @@
     70% { opacity: 1; }
     100% { transform: translate(calc(-50% + var(--x)), var(--y)) rotate(var(--giro)); opacity: 0; } }
   .regalo .nombre { font-size: 34px; font-weight: 700; color: var(--acento); margin: 12px 0 4px; word-break: break-word; }
+  .pasos { display: flex; gap: 6px; list-style: none; padding: 0; margin: 14px 0 4px; font-size: 14px; color: var(--tenue); }
+  .pasos li { flex: 1; display: flex; align-items: center; gap: 6px; }
+  .pasos li::before { content: attr(data-n); flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--tenue);
+                      display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .pasos li.hecho::before { content: '✓'; background: var(--acento); opacity: .6; color: var(--sobre-acento); border-color: transparent; }
+  .pasos li.ahora { color: var(--texto); font-weight: 600; }
+  .pasos li.ahora::before { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
+  .como { padding-left: 0; list-style: none; margin: 10px 0; }
+  .como li { margin: 8px 0; padding-left: 36px; position: relative; }
+  .como li b { position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--acento);
+               color: var(--sobre-acento); display: grid; place-items: center; font-size: 14px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .oculto { display: none !important; }
   .pequeno { font-size: 14px; }
   footer { margin-top: 30px; text-align: center; font-size: 14px; color: var(--tenue); }
@@ -94,7 +106,7 @@
 <main>
   <header><img src="icono.svg" alt=""><b>MisteryFriend</b>
     <label class="idioma"><span aria-hidden="true">🌐</span><select id="idioma" aria-label="Idioma / Language"></select></label></header>
-  <div id="vista" aria-live="polite"></div>
+  <div id="vista"></div>
   <footer>
     <p data-tr>MisteryFriend, el amigo invisible sin papelitos.</p>
     <p><a href="privacidad.html" id="privacidad" data-tr>Privacidad</a> · <a href="misteryfriend.apk" data-tr>Aplicación para Android</a></p>
@@ -300,6 +312,16 @@ function cabecera(s) {
   return t;
 }
 
+// «1 Apuntarte · 2 Confirmar · 3 Sorteo»: dónde estás y qué viene después.
+function pasos(actual) {
+  var nombres = [tr('Apuntarte'), tr('Confirmar'), tr('Sorteo')];
+  var ol = el('ol', {class: 'pasos', 'aria-hidden': 'true'});
+  nombres.forEach(function (n, i) {
+    ol.appendChild(el('li', {'data-n': String(i + 1), class: i < actual ? 'hecho' : i === actual ? 'ahora' : '', texto: n}));
+  });
+  return el('div', {}, [el('p', {class: 'sr-only', texto: tr('Paso {0} de {1}: {2}', actual + 1, nombres.length, nombres[actual])}), ol]);
+}
+
 function esAndroid() { return /Android/i.test(navigator.userAgent); }
 
 function botonesApp(c) {
@@ -317,10 +339,14 @@ function botonesApp(c) {
 
 function portada() {
   var campo = el('input', {id: 'codigo', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', maxlength: '30', placeholder: tr('Por ejemplo: Zascandil27')});
-  var a = el('p', {class: 'aviso'});
+  var a = el('p', {class: 'aviso', role: 'status'});
   vista.replaceChildren(
     el('h1', {texto: tr('El amigo invisible sin papelitos')}),
-    el('p', {class: 'tenue', texto: tr('Quien organiza crea la sesión y comparte un código QR. Cada uno se apunta con su nombre y su correo, deja una idea de lo que le gustaría y, el día del sorteo, le llega un correo con su amigo invisible. Nadie más lo sabe; solo quien organiza puede desbloquearlo si hace falta.')}),
+    el('ol', {class: 'como', role: 'list'}, [
+      el('li', {}, [el('b', {texto: '1', 'aria-hidden': 'true'}), document.createTextNode(tr('Quien organiza te da un código o un QR.'))]),
+      el('li', {}, [el('b', {texto: '2', 'aria-hidden': 'true'}), document.createTextNode(tr('Te apuntas con tu nombre, tu correo y una idea de regalo.'))]),
+      el('li', {}, [el('b', {texto: '3', 'aria-hidden': 'true'}), document.createTextNode(tr('Tras el sorteo, te llega por correo a quién le regalas. Nadie más lo sabe; solo quien organiza puede desbloquearlo si hace falta.'))])
+    ]),
     el('div', {class: 'tarjeta'}, [
       el('h2', {texto: tr('¿Tienes un código?')}),
       el('label', {for: 'codigo', texto: tr('Código de la sesión')}), campo,
@@ -370,7 +396,7 @@ function apuntarVista(s) {
   var correo = el('input', {id: 'correo', type: 'email', autocomplete: 'email', maxlength: '120', inputmode: 'email'});
   var deseo = el('textarea', {id: 'deseo', maxlength: '300', placeholder: tr('Por ejemplo: un libro de cocina, algo para el huerto…')});
   var comentario = el('textarea', {id: 'comentario', maxlength: '300', placeholder: tr('Tallas, gustos, lo que no te gusta…')});
-  var a = el('p', {class: 'aviso'});
+  var a = el('p', {class: 'aviso', role: 'status'});
   var boton = el('button', {class: 'principal', texto: tr('Apuntarme')});
   boton.onclick = function () {
     if (!nombre.value.trim()) { aviso(a, tr('Escribe tu nombre.'), 'mal'); nombre.focus(); return; }
@@ -384,8 +410,8 @@ function apuntarVista(s) {
       });
   };
   var cerrada = s.estado === 'sorteada' || !s.abierta;
-  vista.replaceChildren(
-    cabecera(s),
+  var arriba = cerrada ? [cabecera(s)] : [cabecera(s), pasos(0)];
+  vista.replaceChildren.apply(vista, arriba.concat([
     el('div', {class: 'tarjeta'}, [
       el('h2', {texto: cerrada ? tr('Volver a entrar') : tr('Apúntate')}),
       el('p', {class: 'tenue pequeno', texto: cerrada
@@ -398,16 +424,16 @@ function apuntarVista(s) {
       boton, a
     ]),
     el('div', {class: 'tarjeta'}, [
-      el('p', {class: 'tenue pequeno', texto: tr('¿Prefieres la aplicación? Te avisa y guarda tu resultado.')}),
+      el('p', {class: 'tenue pequeno', texto: tr('¿Prefieres la aplicación? Guarda tu resultado.')}),
       botonesApp(s.clave)
     ])
-  );
+  ]));
   nombre.focus();
 }
 
 function confirmarVista(s, r) {
   var palabra = el('input', {id: 'palabra', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '6'});
-  var a = el('p', {class: 'aviso'});
+  var a = el('p', {class: 'aviso', role: 'status'});
   if (r.aviso) { aviso(a, tr(r.aviso)); }
   var boton = el('button', {class: 'principal', texto: tr('Confirmar')});
   boton.onclick = function () {
@@ -431,6 +457,7 @@ function confirmarVista(s, r) {
   palabra.addEventListener('keydown', function (e) { if (e.key === 'Enter') { boton.click(); } });
   vista.replaceChildren(
     cabecera(s),
+    pasos(1),
     el('div', {class: 'tarjeta'}, [
       el('h2', {texto: tr('Mira tu correo')}),
       el('p', {texto: tr('Te hemos mandado un código de 4 números a {0}. Escríbelo aquí. Si no lo ves, busca en la carpeta de spam y márcalo como «No es spam»: así el del sorteo te llegará bien.', r.correo)}),
@@ -479,6 +506,7 @@ function mioVista(r, mia) {
   } else if (s.estado === 'sorteada') {
     partes.push(el('div', {class: 'tarjeta'}, [el('p', {texto: tr('El sorteo ya se hizo y no entraste en él (te apuntaste o confirmaste tarde). Habla con quien organiza.')})]));
   } else {
+    partes.push(pasos(2));
     partes.push(el('div', {class: 'tarjeta'}, [
       el('h2', {texto: tr('¡Ya estás dentro, {0}!', r.yo.nombre)}),
       el('p', {class: 'tenue', texto: tr('Cuando quien organiza haga el sorteo te llegará un correo. También podrás verlo en esta página, en este mismo navegador.')})
@@ -489,7 +517,7 @@ function mioVista(r, mia) {
   deseo.value = r.yo.deseo;
   var comentario = el('textarea', {id: 'comentario', maxlength: '300'});
   comentario.value = r.yo.comentario;
-  var a = el('p', {class: 'aviso'});
+  var a = el('p', {class: 'aviso', role: 'status'});
   var guardar = el('button', {texto: tr('Guardar cambios')});
   guardar.onclick = function () {
     ocupado(guardar, true);
@@ -515,6 +543,9 @@ function mioVista(r, mia) {
     el('p', {class: 'tenue pequeno', texto: tr('Apuntado como {0} ({1}).', r.yo.nombre, r.yo.correo)})
   ]));
   vista.replaceChildren.apply(vista, partes);
+  // Sin zona viva en toda la vista: el foco va al primer título de lo nuevo para que se lea.
+  var titulo = vista.querySelector('.tarjeta:not(:first-child) h2');
+  if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus(); }
 }
 
 function prepararIdioma() {
