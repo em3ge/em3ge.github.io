@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrchestrIA · Proyectos</title>
+<meta name="description" content="Todas las IAs gratuitas en un solo sitio: la aplicación elige la más capaz para cada consulta, pregunta a varias cuando conviene contrastar y enseña en vivo a quién consulta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body style="--color:#4fd8ff">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+<div class="ancho barra-dentro">
+<a class="marca" href="../index.html">em3ge<span aria-hidden="true">_</span></a>
+<nav aria-label="Principal">
+<a href="../index.html#proyectos">Proyectos</a>
+<a href="../index.html#oficio">Cómo trabajo</a>
+<a href="../index.html#tecnologias">Tecnologías</a>
+<a class="barra-gh" href="https://github.com/em3ge">GitHub</a>
+</nav>
+</div>
+</header>
+<main id="contenido" class="proyecto" data-fecha="2026-11-29">
+<section class="heroe heroe-proyecto" aria-labelledby="t-proyecto">
+<div class="ancho heroe-dos">
+<div>
+<p class="miga"><a href="../index.html#proyectos">← Todos los proyectos</a></p>
+<div class="tarjeta-cabeza">
+<h1 id="t-proyecto">OrchestrIA</h1>
+<span class="estado estado-activo">Activo</span>
+</div>
+<p class="presentacion">Todas las IAs gratuitas en un solo sitio: la aplicación elige la más capaz para cada consulta, pregunta a varias cuando conviene contrastar y enseña en vivo a quién consulta.</p>
+<div class="avance"><div class="avance-riel" role="img" aria-label="Avance: 60 por ciento"><div class="avance-lleno" style="width:60%"></div></div><span class="avance-num" aria-hidden="true">60 %</span></div>
+<p class="nota">Estimación. La aplicación web está publicada y probada en el ordenador, con IAs de mentira y con IAs reales. Falta probarla en un móvil de verdad, darle dirección propia y empaquetarla para Google Play.</p>
+<ul class="tecnologias" aria-label="Tecnologías"><li>JavaScript</li><li>Aplicación web instalable</li><li>Modelos de lenguaje</li><li>IndexedDB</li><li>Node.js</li><li>Puppeteer</li></ul>
+<div class="botones"><a class="boton" href="vscode://vscode.git/clone?url=https%3A%2F%2Fgithub.com%2Fem3ge%2Fgestor-ia.git">Abrir en VS Code</a><a class="boton boton-claro" href="https://vscode.dev/github/em3ge/gestor-ia">Editar en el navegador</a><a class="boton boton-claro" href="https://github.com/em3ge/gestor-ia">Ver el código</a><a class="boton boton-claro" href="https://github.com/em3ge/gestor-ia/archive/refs/heads/main.zip">Descargar en zip</a></div><p class="nota">«Abrir en VS Code» abre el programa, pregunta en qué carpeta guardarlo y lo trae de GitHub. Si ya lo tienes en ese ordenador, ábrelo desde VS Code y pulsa sincronizar. «Editar en el navegador» lo abre al día, sin instalar nada, pero no puede ejecutarlo.</p><p class="nota">El código es privado: GitHub pedirá iniciar sesión con una cuenta que tenga permiso.</p>
+</div>
+<figure class="foto"><img src="portadas/gestor-ia.svg" alt="Ilustración del proyecto OrchestrIA" width="1200" height="675"></figure>
+</div>
+</section>
+<div class="ancho">
+<dl class="datos datos-ficha">
+<div><dt>Etapa</dt><dd>Etapa 3: probarla en el móvil y darle dirección propia</dd></div>
+<div><dt>Empezó</dt><dd>29 de noviembre de 2026</dd></div>
+<div><dt>Último movimiento</dt><dd>29 de noviembre de 2026</dd></div>
+<div><dt>Tamaño</dt><dd>5.211 líneas en 21 archivos de código</dd></div>
+<div><dt>Cambios guardados en git</dt><dd>2</dd></div>
+</dl>
+<nav class="indice" aria-label="Apartados de esta página"><ul><li><a href="#corto">En corto</a></li><li><a href="#esquema">Cómo está hecho</a></li><li><a href="#muestra">Una muestra de ejecución</a></li><li><a href="#siguiente">Siguiente paso</a></li><li><a href="#etapas">Etapas</a></li><li><a href="#hecho">Qué hay hecho</a></li><li><a href="#pendiente">Qué falta</a></li><li><a href="#lecciones">Lecciones aprendidas</a></li><li><a href="#diario">Diario</a></li><li><a href="#retomar">Memoria para retomar</a></li><li><a href="#relacionados">Proyectos relacionados</a></li><li><a href="#claude">Texto para retomarlo con Claude</a></li></ul></nav>
+<section id="corto" aria-labelledby="t-corto" class="texto">
+<h2 id="t-corto">En corto</h2>
+<p>Hay muchos servicios de inteligencia artificial con plan gratuito, cada uno con sus modelos, sus puntos fuertes y su cupo diario. OrchestrIA los junta: escribes lo que necesitas y la aplicación decide a quién preguntar. Para programar elige una IA buena programando, para una foto una que vea imágenes, y para una duda sencilla una rápida.</p><p>Cuando el tema es delicado (salud, leyes, dinero) o la tarea es difícil, pregunta a tres IAs de servicios distintos a la vez y otra hace de juez: da una respuesta final y explica en qué coinciden y en qué discrepan. Si escribes una lista de encargos, los reparte y se hacen a la vez.</p><p>Mientras trabaja se ve todo: un núcleo con anillos girando y un haz por cada IA, que conecta, escribe, termina o falla. Si una falla, otra toma el relevo y se dice; si tarda, se pregunta también a otra y gana la primera que conteste.</p><p>No tiene servidor propio ni cuentas. Cada persona pone sus propias claves gratuitas, que se quedan en su navegador, de modo que cada una gasta su propio cupo. Sin ninguna clave ya funciona, con una IA de arranque. Está publicada en em3ge.github.io/orchestria.</p>
+</section>
+<section id="esquema" aria-labelledby="t-esquema">
+<h2 id="t-esquema">Cómo está hecho</h2>
+<p>Todo ocurre en el navegador de cada persona. El director decide el plan y habla directamente con los servicios de IA; no hay servidor en medio.</p><div class="esq-marco" tabindex="0" role="group" aria-label="Esquema. Se puede desplazar a los lados."><svg class="esq" viewBox="0 0 916 278" style="min-width:568px" role="img" aria-label="Cómo está hecho. Debajo está el mismo esquema en texto."><defs><marker id="punta-gestoria" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="esq-punta" d="M0 1 L10 5 L0 9 z"/></marker><marker id="punta-gestoria-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="esq-punta fuerte" d="M0 1 L10 5 L0 9 z"/></marker></defs><g class="esq-grupo"><rect x="18" y="52" width="232" height="174" rx="16"/><text x="34" y="75">La persona</text></g><g class="esq-grupo"><rect x="342" y="18" width="232" height="242" rx="16"/><text x="358" y="41">El motor</text></g><g class="esq-grupo"><rect x="666" y="18" width="232" height="242" rx="16"/><text x="682" y="41">Fuera</text></g><path class="esq-linea fuerte" d="M236 116 C296 116 296 150 356 150" marker-end="url(#punta-gestoria-f)" marker-start="url(#punta-gestoria-f)"/><path class="esq-linea" d="M458 110 L458 122" marker-end="url(#punta-gestoria)"/><path class="esq-linea" d="M560 218 C606 218 606 82 560 82" marker-end="url(#punta-gestoria)"/><path class="esq-linea fuerte" d="M560 150 C620 150 620 82 680 82" marker-end="url(#punta-gestoria-f)" marker-start="url(#punta-gestoria-f)"/><path class="esq-linea" d="M560 150 C620 150 620 150 680 150" marker-end="url(#punta-gestoria)"/><path class="esq-linea" d="M560 150 C620 150 620 218 680 218" marker-end="url(#punta-gestoria)"/><path class="esq-linea" d="M356 150 C296 150 296 184 236 184" marker-end="url(#punta-gestoria)"/><g class="esq-nodo"><rect x="32" y="88" width="204" height="56" rx="11"/><text class="esq-nombre" x="46" y="112">Pantalla</text><text class="esq-detalle" x="46" y="130">Consulta, adjuntos y núcleo</text></g><g class="esq-nodo"><rect x="32" y="156" width="204" height="56" rx="11"/><text class="esq-nombre" x="46" y="180">Estantería</text><text class="esq-detalle" x="46" y="198">Archivos para encadenar</text></g><g class="esq-nodo"><rect x="356" y="54" width="204" height="56" rx="11"/><text class="esq-nombre" x="370" y="78">Selector</text><text class="esq-detalle" x="370" y="96">Clasifica y puntúa</text></g><g class="esq-nodo destacado"><rect x="356" y="122" width="204" height="56" rx="11"/><text class="esq-nombre" x="370" y="146">Director</text><text class="esq-detalle" x="370" y="164">Plan, relevo y juez</text></g><g class="esq-nodo"><rect x="356" y="190" width="204" height="56" rx="11"/><text class="esq-nombre" x="370" y="214">Cupos</text><text class="esq-detalle" x="370" y="232">Gasto y descansos</text></g><g class="esq-nodo"><rect x="680" y="54" width="204" height="56" rx="11"/><text class="esq-nombre" x="694" y="78">Servicios de IA</text><text class="esq-detalle" x="694" y="96">Siete, con la clave de cada uno</text></g><g class="esq-nodo"><rect x="680" y="122" width="204" height="56" rx="11"/><text class="esq-nombre" x="694" y="146">Internet</text><text class="esq-detalle" x="694" y="164">Búsqueda con fuentes</text></g><g class="esq-nodo"><rect x="680" y="190" width="204" height="56" rx="11"/><text class="esq-nombre" x="694" y="214">Generador</text><text class="esq-detalle" x="694" y="232">Imágenes</text></g><text class="esq-rotulo" x="468" y="120" text-anchor="start">plan</text><text class="esq-rotulo" x="600" y="154" text-anchor="start">quién puede</text><text class="esq-rotulo" x="620" y="143" text-anchor="middle">busca</text><text class="esq-rotulo" x="620" y="177" text-anchor="middle">dibuja</text><text class="esq-rotulo" x="296" y="160" text-anchor="middle">guarda</text></svg></div><details class="plegable"><summary>Leer el esquema como texto</summary><h3>Elementos</h3><ul><li><strong>La persona.</strong> Pantalla: Consulta, adjuntos y núcleo; Estantería: Archivos para encadenar.</li><li><strong>El motor.</strong> Selector: Clasifica y puntúa; Director: Plan, relevo y juez; Cupos: Gasto y descansos.</li><li><strong>Fuera.</strong> Servicios de IA: Siete, con la clave de cada uno; Internet: Búsqueda con fuentes; Generador: Imágenes.</li></ul><h3>Conexiones</h3><ul><li>Pantalla ↔ Director</li><li>Selector → Director: plan</li><li>Cupos → Selector: quién puede</li><li>Director ↔ Servicios de IA</li><li>Director → Internet: busca</li><li>Director → Generador: dibuja</li><li>Director → Estantería: guarda</li></ul></details>
+</section>
+<section id="muestra" aria-labelledby="t-muestra">
+<h2 id="t-muestra">Una muestra de ejecución</h2>
+<p class="nota">Consulta real hecha desde el navegador el 29 de noviembre de 2026 con IAs gratuitas, y una segunda con una lista de encargos. Respuestas recortadas.</p>
+<p class="muestra-mandos" hidden><button type="button" class="boton" data-muestra="reproducir">Reproducir paso a paso</button><button type="button" class="boton boton-claro" data-muestra="todo">Verla entera</button><span class="nota" role="status" aria-live="polite" data-muestra="estado"></span></p>
+<div class="muestra">
+<section class="escena">
+<h3>Un tema en el que conviene contrastar</h3>
+<ol class="lineas">
+<li class="linea linea-tu"><span class="quien">Consulta</span><p>¿Es verdad que hay que beber dos litros de agua al día? Contesta breve.</p></li>
+<li class="linea linea-dentro"><span class="quien">Por dentro</span><p>Es un tema en el que conviene contrastar: pregunto a 3 IAs a la vez y gemini-pro da el veredicto.</p></li>
+<li class="linea linea-dentro"><span class="quien">Por dentro</span><p>gemini-pro: fallo, ha agotado el cupo gratuito de hoy</p></li>
+<li class="linea linea-dentro"><span class="quien">Por dentro</span><p>gpt-oss-120b: hecho, 0,4 s</p></li>
+<li class="linea linea-dentro"><span class="quien">Por dentro</span><p>nemotron-3-ultra-550b-a55b: hecho, 4,6 s</p></li>
+<li class="linea linea-dentro"><span class="quien">Por dentro</span><p>gemini-flash: fallo, el servicio está saturado</p></li>
+<li class="linea linea-dentro"><span class="quien">Por dentro</span><p>command-a-reasoning-08-2025: hecho, 4,4 s</p></li>
+<li class="linea linea-programa"><span class="quien">OrchestrIA</span><p>No es una regla fija. La recomendación general de 2 litros diarios varía según peso, actividad, clima, salud y dieta. Escucha tu sed, observa el color de la orina (clara indica buena hidratación) e incluye el agua de alimentos como frutas y verduras.</p></li>
+</ol></section>
+<section class="escena">
+<h3>Una lista de encargos</h3>
+<ol class="lineas">
+<li class="linea linea-tu"><span class="quien">Consulta</span><p>Tengo dos encargos: 1. Dime en una frase cuál es la capital de Portugal 2. Traduce al inglés: mañana abrimos a las nueve</p></li>
+<li class="linea linea-dentro"><span class="quien">Por dentro</span><p>Son 2 encargos independientes: los reparto entre 2 IAs y se hacen a la vez.</p></li>
+<li class="linea linea-programa"><span class="quien">OrchestrIA</span><p>gpt-oss-120b: Lisboa es la capital de Portugal.</p></li>
+<li class="linea linea-programa"><span class="quien">OrchestrIA</span><p>qwen3.8-27b: We open at nine tomorrow.</p></li>
+</ol></section>
+</div>
+</section>
+<section id="siguiente" aria-labelledby="t-siguiente" class="texto">
+<h2 id="t-siguiente">Siguiente paso</h2>
+<p class="destacado">Probarla en un móvil real con las claves puestas, mudarla a una dirección propia y, con esa dirección ya fija, empaquetarla para Google Play.</p>
+</section>
+<section id="etapas" aria-labelledby="t-etapas">
+<h2 id="t-etapas">Etapas</h2>
+<ol class="etapas"><li class="etapa etapa-hecha"><span class="etapa-estado">Hecha</span><div><strong>Etapa 1: el motor</strong><p>Catálogo que pregunta a cada servicio qué modelos tiene, selector que clasifica la consulta con reglas y puntúa cada IA, contador de cupos que aprende de los avisos de los servicios, y director que coordina las llamadas con relevo. Probado en el ordenador sin Internet y, una vez, con las IAs reales.</p></div></li><li class="etapa etapa-hecha"><span class="etapa-estado">Hecha</span><div><strong>Etapa 2: la pantalla y la publicación</strong><p>Conversación, animación de consulta, estantería de archivos, historial, cinco idiomas y vista previa de páginas en una jaula. Recorrida sola en Chrome sin ventana, en tamaño de ordenador y de móvil. Publicada como página instalable.</p></div></li><li class="etapa etapa-en-curso"><span class="etapa-estado">En curso</span><div><strong>Etapa 3: probarla en el móvil y darle dirección propia</strong><p>Instalarla en un móvil, adjuntar fotos y documentos de verdad, abrir los Word y Excel generados y mudarla a una dirección que no comparta con otras páginas.</p></div></li><li class="etapa etapa-pendiente"><span class="etapa-estado">Pendiente</span><div><strong>Etapa 4: Google Play</strong><p>Empaquetarla como aplicación de Android cuando la dirección sea definitiva, porque el paquete queda atado a ella.</p></div></li></ol>
+</section>
+<section id="hecho" aria-labelledby="t-hecho">
+<h2 id="t-hecho">Qué hay hecho</h2>
+<ul class="marcas hechas"><li>Siete servicios gratuitos que se dejan llamar desde una página web: Groq, Google Gemini, OpenRouter, Mistral, Cohere, Cerebras y Pollinations, este último sin clave.</li><li>Los modelos no se escriben a mano: se le preguntan a cada servicio y se valoran por patrones del nombre (potencia, si ve imágenes, si razona, si programa, si es rápido).</li><li>Clasificación de la consulta con reglas, sin gastar ninguna IA: tipo de tarea, dificultad, si necesita ver imágenes, si necesita datos actuales y si el tema es delicado. Entiende español, inglés, francés, alemán y portugués.</li><li>Contraste entre tres IAs de servicios distintos con veredicto de un juez, reparto de listas de encargos entre varias IAs, y elección a mano de hasta cuatro.</li><li>Relevo cuando una IA falla y carrera cuando tarda más de ocho segundos. Los descansos se aprenden de los propios avisos de cupo de cada servicio.</li><li>Búsqueda en Internet sin clave y sin servidor, con las fuentes citadas, y Wikipedia de reserva.</li><li>Lectura de adjuntos en el propio navegador: fotos, PDF, Word, Excel y texto.</li><li>Generación de archivos sin bibliotecas: Word y Excel escritos a mano como carpetas comprimidas, programas, páginas e imágenes, que quedan en una estantería para descargarlos o encadenarlos a otra consulta.</li><li>Seguridad: ningún texto de una IA, de Internet o de un archivo puede ejecutar nada en la página; política que solo permite conectar con los servicios listados; las páginas generadas se ven dentro de una jaula sin red y sin acceso a las claves.</li><li>Cinco idiomas, con una prueba que falla si a alguno le falta una frase.</li><li>Pruebas: 26 del motor sin Internet y 31 comprobaciones de la pantalla en Chrome sin ventana.</li><li>Dos revisiones automáticas, de seguridad y de fallos callados, con todos sus hallazgos corregidos menos dos menores.</li></ul>
+</section>
+<section id="pendiente" aria-labelledby="t-pendiente">
+<h2 id="t-pendiente">Qué falta</h2>
+<ul class="marcas faltan"><li>Probarla en un móvil real e instalarla.</li><li>Adjuntar una foto y un PDF de verdad, y abrir en Word y Excel los archivos generados.</li><li>Dirección propia: ahora comparte sitio con las otras páginas de esta web.</li><li>Revisión de las traducciones por hablantes nativos.</li><li>Empaquetarla para Google Play.</li></ul>
+</section>
+<section id="lecciones" aria-labelledby="t-lecciones">
+<h2 id="t-lecciones">Lecciones aprendidas</h2>
+<ul class="lecciones"><li>Antes de diseñar una aplicación sin servidor hay que comprobar, con una petición de prueba, qué servicios se dejan llamar desde un navegador. Dos de los previstos no se dejaban.</li><li>Probar con las IAs reales una sola vez descubre lo que las de mentira no enseñan: modelos que salen en la lista pero no entran en el plan gratuito, y otros que tardan veinte segundos en decir que están saturados.</li><li>Un fallo al pintar no debe contarse como fallo de la IA: sin separar las dos cosas, un error de pantalla castigaba a todas las IAs una tras otra.</li><li>Las expresiones regulares sobre un archivo que viene de fuera pueden tardar horas con una entrada preparada. Recorrer el texto buscando aperturas y cierres tarda milisegundos.</li><li>Para enseñar funcionando una página escrita por una IA sin arriesgar las claves, la página se carga en un marco aislado con su propia política, sin red y sin acceso a lo guardado.</li></ul>
+</section>
+<section id="diario" aria-labelledby="t-diario">
+<h2 id="t-diario">Diario</h2>
+<ol class="diario"><li><time datetime="2026-11-29">29 de noviembre de 2026</time><p>Nace de una idea del dueño: un gestor que elija solo la IA más potente para cada tarea, que pueda consultar a varias para contrastar y que enseñe a cuáles consulta mientras carga, «en plan Jarvis de Iron Man». Decide que sea una página instalable, pública y gratuita, en la que cada persona pone sus propias claves. Primero se comprueba qué servicios se dejan llamar desde un navegador: siete sí, dos no. Se escribe el motor con sus pruebas y se prueba una vez con las IAs reales: contestan quince de veintidós modelos, y se ve que algunos de Gemini tardan o están saturados, así que se añade la carrera: si una tarda, se pregunta a otra. Después la pantalla, recorrida sola en un navegador sin ventana. Dos revisores automáticos encuentran un Excel manipulado capaz de atascar la página y dos caminos en los que una consulta podía quedarse colgada; se corrigen. Por la tarde llegan los cinco idiomas, el reparto de encargos, la vista previa de páginas en una jaula y la publicación. Empezó llamándose TodIAs; el dueño elige OrchestrIA.</p></li></ol>
+</section>
+<section id="retomar" aria-labelledby="t-retomar" class="texto">
+<h2 id="t-retomar">Memoria para retomar</h2>
+<p class="nota">El cuaderno técnico del proyecto: lo necesario para ponerse al día y seguir.</p><details class="plegable cuaderno"><summary>Abrir la memoria para retomar</summary><h3 id="r-qu-es-y-qu-se-busca">Qué es y qué se busca</h3>
+<p>La aplicación se llama <strong>OrchestrIA</strong> (lo eligió el dueño: «orchestra» en inglés con IA al final). La carpeta y el repositorio (<code>em3ge/gestor-ia</code>, privado) llevan un nombre neutro. Es un gestor de IAs gratuitas: elige sola la más capaz para cada consulta, contrasta varias con un juez, reparte listas de encargos, busca en Internet, lee adjuntos y genera archivos que se pueden encadenar a otra consulta. Mientras trabaja enseña a qué IAs consulta.</p>
+<p>El dueño la quiere gratis para él, pública, y que cada persona tenga su propio cupo diario: por eso cada uno pone sus claves, que se quedan en su navegador.</p>
+<h3 id="r-normas-del-proyecto">Normas del proyecto</h3>
+<ul>
+<li><strong>Sin servidor propio y sin dependencias.</strong> Lo que hay en <code>web/</code> es lo que se publica; no hay paso de construcción.</li>
+<li><strong>Ningún texto de fuera ejecuta nada</strong>: lo de una IA, de Internet o de un archivo se pinta sin <code>innerHTML</code>.</li>
+<li><strong>Un fallo nunca se calla</strong>: si una IA no contesta, no se pudo buscar o no se pudo guardar, se dice en pantalla.</li>
+<li><strong>Todo texto nuevo, en los cinco idiomas</strong> (<code>tr()</code> y <code>textos.js</code>); la prueba falla si falta alguno.</li>
+<li><strong>Las pruebas con IAs reales gastan el cupo del dueño</strong>: una vez, no en bucle.</li>
+</ul>
+<h3 id="r-c-mo-ponerlo-en-marcha">Cómo ponerlo en marcha</h3>
+<ol>
+<li><code>npm run servir</code> y abrir <code>http://localhost:8123</code> (con <code>#demo</code> al final, IAs de mentira).</li>
+<li>Pruebas: <code>npm test</code> (motor) y <code>npm run navegador</code> (pantalla en Chrome sin ventana).</li>
+<li>Publicar: <code>.\publicar.ps1</code> copia <code>web/</code> a la carpeta <code>orchestria</code> de esta web y la sube.</li>
+</ol>
+<h3 id="r-estado-al-acabar-el-29-de-noviembre-de-2026">Estado al acabar el 29 de noviembre de 2026</h3>
+<p>Publicada en <code>https://em3ge.github.io/orchestria/</code>. Probado en el ordenador: 26 pruebas del motor, 31 comprobaciones de la pantalla y, con IAs reales, una consulta sencilla, un contraste con relevos y un reparto de dos encargos. <strong>No se ha abierto en ningún móvil</strong>, no se ha adjuntado una foto ni un PDF de verdad y no se han abierto en Word y Excel los archivos generados.</p>
+<h3 id="r-lo-siguiente">Lo siguiente</h3>
+<ol>
+<li>Que el dueño la pruebe en su móvil con sus claves.</li>
+<li>Dirección propia. Ahora comparte sitio con las demás páginas de esta web, y eso es un riesgo para las claves guardadas si alguna de ellas tuviera un fallo. La salida gratuita es una organización de GitHub, que tiene que crear el dueño desde la web de GitHub.</li>
+<li>Google Play, cuando la dirección sea definitiva: el paquete queda atado a ella.</li>
+</ol></details>
+</section>
+<section id="relacionados" aria-labelledby="t-relacionados" class="texto">
+<h2 id="t-relacionados">Proyectos relacionados</h2>
+<ul><li><strong>Jarvis.</strong> De ahí salen las ideas del catálogo de servicios, el selector y el contador de cupos.</li></ul>
+</section>
+<section id="claude" aria-labelledby="t-claude" class="texto">
+<h2 id="t-claude">Texto para retomarlo con Claude</h2>
+<p>Pega este texto al empezar una sesión y Claude se pone al día.</p><pre id="texto-claude" tabindex="0">Vamos a retomar el proyecto gestor-ia (la aplicación se llama OrchestrIA): un gestor de IAs gratuitas hecho como página web instalable, sin servidor. Antes de tocar nada, lee CLAUDE.md y LEEME.md del proyecto y la memoria para retomar de su ficha en la web de proyectos. Dime en pocas líneas en qué punto estamos y cuál es el siguiente paso, y espera mi visto bueno. Normas: sin servidor propio y sin dependencias; ningún texto de una IA o de Internet se pinta con innerHTML; un fallo nunca se calla; todo texto nuevo va en los cinco idiomas; npm test y npm run navegador antes de dar algo por hecho, y la prueba con IAs reales solo una vez porque gasta cupo.</pre><button type="button" class="boton" data-copiar="texto-claude">Copiar el texto</button><span class="nota" role="status" aria-live="polite" id="copiado"></span>
+</section>
+</div>
+</main>
+<footer class="pie">
+<div class="ancho">
+<p>em3ge · Proyectos. Página actualizada el 29 de noviembre de 2026.</p>
+</div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

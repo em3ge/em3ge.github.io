@@ -1,0 +1,164 @@
+{
+ "nombre": "OrchestrIA",
+ "lema": "Todas las IAs gratuitas en un solo sitio: la aplicación elige la más capaz para cada consulta, pregunta a varias cuando conviene contrastar y enseña en vivo a quién consulta.",
+ "estado": "activo",
+ "inicio": "2026-11-29",
+ "ultima_actividad": "2026-11-29",
+ "avance": 60,
+ "avance_nota": "Estimación. La aplicación web está publicada y probada en el ordenador, con IAs de mentira y con IAs reales. Falta probarla en un móvil de verdad, darle dirección propia y empaquetarla para Google Play.",
+ "etapa_actual": "Etapa 3: probarla en el móvil y darle dirección propia",
+ "tecnologias": [
+  "JavaScript",
+  "Aplicación web instalable",
+  "Modelos de lenguaje",
+  "IndexedDB",
+  "Node.js",
+  "Puppeteer"
+ ],
+ "color": "#4fd8ff",
+ "repositorio": "gestor-ia",
+ "codigo_privado": true,
+ "resumen": [
+  "Hay muchos servicios de inteligencia artificial con plan gratuito, cada uno con sus modelos, sus puntos fuertes y su cupo diario. OrchestrIA los junta: escribes lo que necesitas y la aplicación decide a quién preguntar. Para programar elige una IA buena programando, para una foto una que vea imágenes, y para una duda sencilla una rápida.",
+  "Cuando el tema es delicado (salud, leyes, dinero) o la tarea es difícil, pregunta a tres IAs de servicios distintos a la vez y otra hace de juez: da una respuesta final y explica en qué coinciden y en qué discrepan. Si escribes una lista de encargos, los reparte y se hacen a la vez.",
+  "Mientras trabaja se ve todo: un núcleo con anillos girando y un haz por cada IA, que conecta, escribe, termina o falla. Si una falla, otra toma el relevo y se dice; si tarda, se pregunta también a otra y gana la primera que conteste.",
+  "No tiene servidor propio ni cuentas. Cada persona pone sus propias claves gratuitas, que se quedan en su navegador, de modo que cada una gasta su propio cupo. Sin ninguna clave ya funciona, con una IA de arranque. Está publicada en em3ge.github.io/orchestria."
+ ],
+ "siguiente_paso": "Probarla en un móvil real con las claves puestas, mudarla a una dirección propia y, con esa dirección ya fija, empaquetarla para Google Play.",
+ "etapas": [
+  {
+   "nombre": "Etapa 1: el motor",
+   "estado": "hecha",
+   "detalle": "Catálogo que pregunta a cada servicio qué modelos tiene, selector que clasifica la consulta con reglas y puntúa cada IA, contador de cupos que aprende de los avisos de los servicios, y director que coordina las llamadas con relevo. Probado en el ordenador sin Internet y, una vez, con las IAs reales."
+  },
+  {
+   "nombre": "Etapa 2: la pantalla y la publicación",
+   "estado": "hecha",
+   "detalle": "Conversación, animación de consulta, estantería de archivos, historial, cinco idiomas y vista previa de páginas en una jaula. Recorrida sola en Chrome sin ventana, en tamaño de ordenador y de móvil. Publicada como página instalable."
+  },
+  {
+   "nombre": "Etapa 3: probarla en el móvil y darle dirección propia",
+   "estado": "en curso",
+   "detalle": "Instalarla en un móvil, adjuntar fotos y documentos de verdad, abrir los Word y Excel generados y mudarla a una dirección que no comparta con otras páginas."
+  },
+  {
+   "nombre": "Etapa 4: Google Play",
+   "estado": "pendiente",
+   "detalle": "Empaquetarla como aplicación de Android cuando la dirección sea definitiva, porque el paquete queda atado a ella."
+  }
+ ],
+ "hecho": [
+  "Siete servicios gratuitos que se dejan llamar desde una página web: Groq, Google Gemini, OpenRouter, Mistral, Cohere, Cerebras y Pollinations, este último sin clave.",
+  "Los modelos no se escriben a mano: se le preguntan a cada servicio y se valoran por patrones del nombre (potencia, si ve imágenes, si razona, si programa, si es rápido).",
+  "Clasificación de la consulta con reglas, sin gastar ninguna IA: tipo de tarea, dificultad, si necesita ver imágenes, si necesita datos actuales y si el tema es delicado. Entiende español, inglés, francés, alemán y portugués.",
+  "Contraste entre tres IAs de servicios distintos con veredicto de un juez, reparto de listas de encargos entre varias IAs, y elección a mano de hasta cuatro.",
+  "Relevo cuando una IA falla y carrera cuando tarda más de ocho segundos. Los descansos se aprenden de los propios avisos de cupo de cada servicio.",
+  "Búsqueda en Internet sin clave y sin servidor, con las fuentes citadas, y Wikipedia de reserva.",
+  "Lectura de adjuntos en el propio navegador: fotos, PDF, Word, Excel y texto.",
+  "Generación de archivos sin bibliotecas: Word y Excel escritos a mano como carpetas comprimidas, programas, páginas e imágenes, que quedan en una estantería para descargarlos o encadenarlos a otra consulta.",
+  "Seguridad: ningún texto de una IA, de Internet o de un archivo puede ejecutar nada en la página; política que solo permite conectar con los servicios listados; las páginas generadas se ven dentro de una jaula sin red y sin acceso a las claves.",
+  "Cinco idiomas, con una prueba que falla si a alguno le falta una frase.",
+  "Pruebas: 26 del motor sin Internet y 31 comprobaciones de la pantalla en Chrome sin ventana.",
+  "Dos revisiones automáticas, de seguridad y de fallos callados, con todos sus hallazgos corregidos menos dos menores."
+ ],
+ "pendiente": [
+  "Probarla en un móvil real e instalarla.",
+  "Adjuntar una foto y un PDF de verdad, y abrir en Word y Excel los archivos generados.",
+  "Dirección propia: ahora comparte sitio con las otras páginas de esta web.",
+  "Revisión de las traducciones por hablantes nativos.",
+  "Empaquetarla para Google Play."
+ ],
+ "diario": [
+  {
+   "fecha": "2026-11-29",
+   "texto": "Nace de una idea del dueño: un gestor que elija solo la IA más potente para cada tarea, que pueda consultar a varias para contrastar y que enseñe a cuáles consulta mientras carga, «en plan Jarvis de Iron Man». Decide que sea una página instalable, pública y gratuita, en la que cada persona pone sus propias claves. Primero se comprueba qué servicios se dejan llamar desde un navegador: siete sí, dos no. Se escribe el motor con sus pruebas y se prueba una vez con las IAs reales: contestan quince de veintidós modelos, y se ve que algunos de Gemini tardan o están saturados, así que se añade la carrera: si una tarda, se pregunta a otra. Después la pantalla, recorrida sola en un navegador sin ventana. Dos revisores automáticos encuentran un Excel manipulado capaz de atascar la página y dos caminos en los que una consulta podía quedarse colgada; se corrigen. Por la tarde llegan los cinco idiomas, el reparto de encargos, la vista previa de páginas en una jaula y la publicación. Empezó llamándose TodIAs; el dueño elige OrchestrIA."
+  }
+ ],
+ "lecciones": [
+  "Antes de diseñar una aplicación sin servidor hay que comprobar, con una petición de prueba, qué servicios se dejan llamar desde un navegador. Dos de los previstos no se dejaban.",
+  "Probar con las IAs reales una sola vez descubre lo que las de mentira no enseñan: modelos que salen en la lista pero no entran en el plan gratuito, y otros que tardan veinte segundos en decir que están saturados.",
+  "Un fallo al pintar no debe contarse como fallo de la IA: sin separar las dos cosas, un error de pantalla castigaba a todas las IAs una tras otra.",
+  "Las expresiones regulares sobre un archivo que viene de fuera pueden tardar horas con una entrada preparada. Recorrer el texto buscando aperturas y cierres tarda milisegundos.",
+  "Para enseñar funcionando una página escrita por una IA sin arriesgar las claves, la página se carga en un marco aislado con su propia política, sin red y sin acceso a lo guardado."
+ ],
+ "relacionados": [
+  {
+   "nombre": "Jarvis",
+   "relacion": "De ahí salen las ideas del catálogo de servicios, el selector y el contador de cupos."
+  }
+ ],
+ "texto_para_claude": "Vamos a retomar el proyecto gestor-ia (la aplicación se llama OrchestrIA): un gestor de IAs gratuitas hecho como página web instalable, sin servidor. Antes de tocar nada, lee CLAUDE.md y LEEME.md del proyecto y la memoria para retomar de su ficha en la web de proyectos. Dime en pocas líneas en qué punto estamos y cuál es el siguiente paso, y espera mi visto bueno. Normas: sin servidor propio y sin dependencias; ningún texto de una IA o de Internet se pinta con innerHTML; un fallo nunca se calla; todo texto nuevo va en los cinco idiomas; npm test y npm run navegador antes de dar algo por hecho, y la prueba con IAs reales solo una vez porque gasta cupo.",
+ "esquema": {
+  "titulo": "Cómo está hecho",
+  "texto": "Todo ocurre en el navegador de cada persona. El director decide el plan y habla directamente con los servicios de IA; no hay servidor en medio.",
+  "grupos": [
+   {
+    "nombre": "La persona",
+    "columna": 1,
+    "elementos": [
+     {"id": "pantalla", "nombre": "Pantalla", "detalle": "Consulta, adjuntos y núcleo"},
+     {"id": "estante", "nombre": "Estantería", "detalle": "Archivos para encadenar"}
+    ]
+   },
+   {
+    "nombre": "El motor",
+    "columna": 2,
+    "elementos": [
+     {"id": "selector", "nombre": "Selector", "detalle": "Clasifica y puntúa"},
+     {"id": "director", "nombre": "Director", "detalle": "Plan, relevo y juez", "destacado": true},
+     {"id": "cupos", "nombre": "Cupos", "detalle": "Gasto y descansos"}
+    ]
+   },
+   {
+    "nombre": "Fuera",
+    "columna": 3,
+    "elementos": [
+     {"id": "ias", "nombre": "Servicios de IA", "detalle": "Siete, con la clave de cada uno"},
+     {"id": "red", "nombre": "Internet", "detalle": "Búsqueda con fuentes"},
+     {"id": "imagen", "nombre": "Generador", "detalle": "Imágenes"}
+    ]
+   }
+  ],
+  "conexiones": [
+   {"de": "pantalla", "a": "director", "fuerte": true, "doble": true},
+   {"de": "selector", "a": "director", "texto": "plan"},
+   {"de": "cupos", "a": "selector", "texto": "quién puede"},
+   {"de": "director", "a": "ias", "fuerte": true, "doble": true},
+   {"de": "director", "a": "red", "texto": "busca"},
+   {"de": "director", "a": "imagen", "texto": "dibuja"},
+   {"de": "director", "a": "estante", "texto": "guarda"}
+  ]
+ },
+ "muestra": {
+  "nota": "Consulta real hecha desde el navegador el 29 de noviembre de 2026 con IAs gratuitas, y una segunda con una lista de encargos. Respuestas recortadas.",
+  "papeles": {
+   "tu": "Consulta",
+   "programa": "OrchestrIA",
+   "dentro": "Por dentro"
+  },
+  "escenas": [
+   {
+    "titulo": "Un tema en el que conviene contrastar",
+    "lineas": [
+     {"de": "tu", "texto": "¿Es verdad que hay que beber dos litros de agua al día? Contesta breve."},
+     {"de": "dentro", "texto": "Es un tema en el que conviene contrastar: pregunto a 3 IAs a la vez y gemini-pro da el veredicto."},
+     {"de": "dentro", "texto": "gemini-pro: fallo, ha agotado el cupo gratuito de hoy"},
+     {"de": "dentro", "texto": "gpt-oss-120b: hecho, 0,4 s"},
+     {"de": "dentro", "texto": "nemotron-3-ultra-550b-a55b: hecho, 4,6 s"},
+     {"de": "dentro", "texto": "gemini-flash: fallo, el servicio está saturado"},
+     {"de": "dentro", "texto": "command-a-reasoning-08-2025: hecho, 4,4 s"},
+     {"de": "programa", "texto": "No es una regla fija. La recomendación general de 2 litros diarios varía según peso, actividad, clima, salud y dieta. Escucha tu sed, observa el color de la orina (clara indica buena hidratación) e incluye el agua de alimentos como frutas y verduras."}
+    ]
+   },
+   {
+    "titulo": "Una lista de encargos",
+    "lineas": [
+     {"de": "tu", "texto": "Tengo dos encargos: 1. Dime en una frase cuál es la capital de Portugal 2. Traduce al inglés: mañana abrimos a las nueve"},
+     {"de": "dentro", "texto": "Son 2 encargos independientes: los reparto entre 2 IAs y se hacen a la vez."},
+     {"de": "programa", "texto": "gpt-oss-120b: Lisboa es la capital de Portugal."},
+     {"de": "programa", "texto": "qwen3.8-27b: We open at nine tomorrow."}
+    ]
+   }
+  ]
+ }
+}
