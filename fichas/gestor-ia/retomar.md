@@ -16,7 +16,7 @@ El dueño la quiere gratis para él, pública, y que cada persona tenga su propi
 
 1. `npm run servir` y abrir `http://localhost:8123` (con `#demo` al final, IAs de mentira).
 2. Pruebas: `npm test` (motor) y `npm run navegador` (pantalla en Chrome sin ventana).
-3. Publicar: `.\publicar.ps1` copia `web/` a la carpeta `orchestria` de esta web y la sube.
+3. Publicar: `.\publicar.ps1` copia `web/` al repositorio público `orchestria-app/orchestria-app.github.io` (carpeta `orchestria-web` de este ordenador) y lo sube.
 
 ## Estado al acabar el 29 de noviembre de 2026
 
