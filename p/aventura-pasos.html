@@ -46,8 +46,8 @@
 <div><dt>Etapa</dt><dd>Etapa 2: seguir la guía y avanzar en el juego</dd></div>
 <div><dt>Empezó</dt><dd>20 de noviembre de 2026</dd></div>
 <div><dt>Último movimiento</dt><dd>30 de noviembre de 2026</dd></div>
-<div><dt>Tamaño</dt><dd>11.263 líneas en 34 archivos de código</dd></div>
-<div><dt>Cambios guardados en git</dt><dd>38</dd></div>
+<div><dt>Tamaño</dt><dd>11.277 líneas en 34 archivos de código</dd></div>
+<div><dt>Cambios guardados en git</dt><dd>39</dd></div>
 </dl>
 <nav class="indice" aria-label="Apartados de esta página"><ul><li><a href="#corto">En corto</a></li><li><a href="#esquema">Cómo está hecho</a></li><li><a href="#muestra">Una muestra de ejecución</a></li><li><a href="#siguiente">Siguiente paso</a></li><li><a href="#versiones">Versiones</a></li><li><a href="#etapas">Etapas</a></li><li><a href="#hecho">Qué hay hecho</a></li><li><a href="#pendiente">Qué falta</a></li><li><a href="#lecciones">Lecciones aprendidas</a></li><li><a href="#diario">Diario</a></li><li><a href="#retomar">Memoria para retomar</a></li><li><a href="#relacionados">Proyectos relacionados</a></li><li><a href="#claude">Texto para retomarlo con Claude</a></li></ul></nav>
 <section id="corto" aria-labelledby="t-corto" class="texto">
@@ -113,7 +113,14 @@
 </section>
 <section id="versiones" aria-labelledby="t-versiones">
 <h2 id="t-versiones">Versiones</h2>
-<p class="nota">Sale una versión nueva cada vez que el programa supera un atasco grande. Cada una cuenta qué pasaba y qué se añadió para que no vuelva a pasar.</p><ol class="diario versiones"><li><time datetime="2026-11-30">30 de noviembre de 2026</time><h3>Versión 1.2: Junto a las cosas que el juego tiene dibujadas</h3><p><strong>El atasco.</strong> Larry 3, paso 80 de 132 («get bottle»), 2316 puntos, recién cambiado el personaje. El juego contestaba «You&#x27;re not close enough» y el programa no daba con el sitio. Buscaba junto a la etiqueta de lugar que traía el plan (el nombre de la habitación), la IA que mira la pantalla señalaba la puerta, y los puntos repartidos por la sala no caían en la franja pequeña, delante de la mesa, que el juego exige.</p>
+<p class="nota">Sale una versión nueva cada vez que el programa supera un atasco grande. Cada una cuenta qué pasaba y qué se añadió para que no vuelva a pasar.</p><ol class="diario versiones"><li><time datetime="2026-11-30">30 de noviembre de 2026</time><h3>Versión 1.3: El juego dice donde ponerse sin hablar de distancia</h3><p><strong>El atasco.</strong> Larry 3, paso 81 de 132 («wear bra»), 2341 puntos. El juego contestaba «Move behind your dressing screen first» y el programa no lo tomaba por una cuestión de sitio, porque la frase no habla de distancia. Tras probar tres sitios con la misma respuesta concluía que el sitio no importaba, lo dejaba apuntado y hasta se lo decía a la IA. El sitio bueno era una zona del suelo que el programa ya conocía y no llegó a probar.</p>
+<p><strong>Mecánica general que se añade</strong> (ficha en MECANICAS.md):</p>
+<ul>
+<li>El juego manda ponerse en un sitio sin hablar de distancia. El programa reconoce las frases con un verbo de moverse, una preposición de lugar y una cosa («move behind the...», «stand under the...», «step onto the...») como «el juego pide colocarse», y entonces prueba todos los sitios de la sala sin rendirse a los tres. Un apunte viejo de «el sitio no importa» deja de usarse cuando la frase habla de sitio.</li>
+<li>Cuando varios pasos se hacen junto a lo mismo, el siguiente empieza por el sitio que valió en el paso más cercano, no en el primero de la lista.</li>
+</ul>
+<p><strong>Comprobado en el juego.</strong> Rebobinando al paso 81, el programa se pone detrás del biombo y se viste: «wear bra» (2361 puntos) y «wear dress» (2371 puntos).</p>
+<p><strong>Pendiente.</strong> En la prueba, el segundo paso volvió a probar muchos sitios antes de llegar al bueno; el arreglo del sitio del paso más cercano se hizo después y está sin probar en el juego. Tras cada subida de puntos el programa repesca pasos viejos de salas a las que ahora no se llega y gasta varios minutos probando salidas. Siguen pendientes los pasos 54, 55, 64 y 66 a 68.</p></li><li><time datetime="2026-11-30">30 de noviembre de 2026</time><h3>Versión 1.2: Junto a las cosas que el juego tiene dibujadas</h3><p><strong>El atasco.</strong> Larry 3, paso 80 de 132 («get bottle»), 2316 puntos, recién cambiado el personaje. El juego contestaba «You&#x27;re not close enough» y el programa no daba con el sitio. Buscaba junto a la etiqueta de lugar que traía el plan (el nombre de la habitación), la IA que mira la pantalla señalaba la puerta, y los puntos repartidos por la sala no caían en la franja pequeña, delante de la mesa, que el juego exige.</p>
 <p><strong>Mecánica general que se añade</strong> (ficha en MECANICAS.md):</p>
 <ul>
 <li>El juego pide acercarse: las cosas dibujadas en la sala se le preguntan al propio juego. El programa pide por la consola de ScummVM la lista de cosas dibujadas encima del fondo, con su posición, y prueba a ponerse junto a cada una: delante, a los lados y encima. Empieza por las que el juego llama como algo que nombra la orden. Funciona sin IA, y el sitio que vale queda apuntado.</li>
