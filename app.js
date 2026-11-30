@@ -23,6 +23,8 @@
     var n = dias(caja.getAttribute("data-fecha"));
     var hueco = caja.querySelector(".hace");
     if (!hueco || n === null) return;
+    // la luz de cada ficha del panel: verde si se toco esta semana, ambar este mes, roja si lleva mas parado
+    caja.setAttribute("data-frescura", n <= 7 ? "fresco" : (n < AVISO_DIAS ? "tibio" : "frio"));
     var activo = caja.getAttribute("data-estado") === "activo";
     if (activo && n >= AVISO_DIAS) {
       hueco.textContent = "· sin tocar " + hace(n);

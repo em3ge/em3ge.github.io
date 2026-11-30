@@ -474,6 +474,90 @@ def lista(elementos, clase=""):
     return f"<ul{cl}>" + "".join(f"<li>{en_linea(x)}</li>" for x in elementos) + "</ul>"
 
 
+# ---------- el panel de un vistazo ----------
+
+def primera_frase(texto, tope=115):
+    """Lo justo para saber que toca: la primera frase, recortada si es larga."""
+    texto = " ".join(str(texto or "").split())
+    corte = texto.find(". ")
+    if corte != -1:
+        texto = texto[:corte + 1]
+    if len(texto) > tope:
+        texto = texto[:tope].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return texto
+
+
+def anillo(p, lado=76):
+    """El avance, dibujado como un anillo con el tanto por ciento dentro."""
+    try:
+        n = max(0, min(100, int(p.get("avance", 0))))
+    except (TypeError, ValueError):
+        n = 0
+    r = 32
+    largo = 2 * 3.14159265 * r
+    return (f'<svg class="anillo" viewBox="0 0 80 80" width="{lado}" height="{lado}" role="img" aria-label="Avance: {n} por ciento">'
+            f'<circle class="anillo-riel" cx="40" cy="40" r="{r}"/>'
+            f'<circle class="anillo-lleno" cx="40" cy="40" r="{r}" stroke-dasharray="{largo * n / 100:.1f} {largo:.1f}" '
+            'transform="rotate(-90 40 40)"/>'
+            f'<text x="40" y="46" text-anchor="middle" aria-hidden="true">{n}%</text></svg>')
+
+
+def camino_de_etapas(p):
+    """Las etapas como una fila de puntos: llenos las hechas, latiendo la que esta en curso, vacios las que faltan."""
+    etapas = p.get("etapas") or []
+    if not etapas:
+        return ""
+    hechas = sum(1 for x in etapas if x.get("estado") == "hecha")
+    puntos = "".join(f'<span class="punto punto-{e(str(x.get("estado", "pendiente")).replace(" ", "-"))}"></span>' for x in etapas)
+    return (f'<div class="camino" role="img" aria-label="Etapas: {hechas} hechas de {len(etapas)}">{puntos}'
+            f'<span class="camino-texto" aria-hidden="true">etapa {min(hechas + 1, len(etapas))} de {len(etapas)}</span></div>')
+
+
+def panel(proyectos, cfg):
+    if not proyectos:
+        return ""
+    vivos = [p for p in proyectos if p.get("estado") == "activo"] or proyectos
+    ahora = max(vivos, key=lambda p: p["ultima"])
+    usuario, repo = cfg.get("usuario_github", ""), ahora.get("repositorio", "")
+    abrir = ""
+    if usuario and repo:
+        from urllib.parse import quote
+        abrir = ('<a class="boton boton-claro" href="vscode://vscode.git/clone?url='
+                 + quote(f"https://github.com/{usuario}/{repo}.git", safe="") + '">Abrir en VS Code</a>')
+    partes = [f"""<section id="panel" class="ancho panel" aria-labelledby="t-panel">
+<p class="antetitulo">De un vistazo</p>
+<h2 id="t-panel">Dónde está cada proyecto</h2>
+<article class="ahora" style="--color:{color_de(ahora)}" data-estado="{e(ahora.get('estado', ''))}" data-fecha="{e(ahora['ultima'])}">
+{anillo(ahora, 112)}
+<div class="ahora-cuerpo">
+<p class="ahora-rotulo">Lo último que tocaste <span class="hace"></span></p>
+<h3><a href="p/{e(ahora['id'])}.html">{e(ahora.get('nombre', ahora['id']))}</a></h3>
+<p class="ahora-paso"><span class="flecha" aria-hidden="true">→</span> {e(primera_frase(ahora.get('siguiente_paso', ''), 190))}</p>
+{camino_de_etapas(ahora)}
+<div class="botones"><a class="boton" href="p/{e(ahora['id'])}.html">Ver el proyecto</a>{abrir}</div>
+</div>
+</article>
+<ul class="fichas">
+"""]
+    for p in proyectos:
+        if p is ahora:
+            continue
+        partes.append(f"""<li class="fichita" style="--color:{color_de(p)}" data-estado="{e(p.get('estado', ''))}" data-fecha="{e(p['ultima'])}">
+<a class="fichita-enlace" href="p/{e(p['id'])}.html">
+{anillo(p)}
+<span class="fichita-cuerpo">
+<span class="fichita-nombre">{e(p.get('nombre', p['id']))}</span>
+<span class="fichita-paso">{e(primera_frase(p.get('siguiente_paso', '')))}</span>
+{camino_de_etapas(p)}
+<span class="fichita-pie"><span class="luz" aria-hidden="true"></span>{e(ESTADOS.get(p.get('estado', ''), 'Sin estado'))} <span class="hace"></span></span>
+</span>
+</a>
+</li>
+""")
+    partes.append("</ul>\n</section>\n")
+    return "".join(partes)
+
+
 # ---------- portada ----------
 
 def portada(proyectos, cfg):
@@ -489,8 +573,8 @@ def portada(proyectos, cfg):
     partes = [cabeza(titulo_web, cfg.get("presentacion", ""), "", cfg)]
     gh = (f'<a class="boton boton-claro" href="https://github.com/{e(usuario)}">Perfil de GitHub</a>'
           if usuario else "")
-    partes.append(f"""<main id="contenido">
-<section class="heroe" aria-labelledby="t-heroe">
+    partes.append('<main id="contenido">\n' + panel(proyectos, cfg))
+    partes.append(f"""<section class="heroe" aria-labelledby="t-heroe">
 <div class="ancho">
 <p class="antetitulo">{e(cfg.get('antetitulo', 'Portfolio'))}</p>
 <h1 id="t-heroe">{e(cfg.get('titular') or cfg.get('titulo', 'Proyectos'))}</h1>
@@ -538,13 +622,6 @@ def portada(proyectos, cfg):
 </div>
 <p class="lema">{e(p.get('lema', ''))}</p>
 {barra(p)}
-<dl class="datos">
-<div><dt>Etapa</dt><dd>{e(p.get('etapa_actual', ''))}</dd></div>
-<div><dt>Siguiente paso</dt><dd>{e(p.get('siguiente_paso', ''))}</dd></div>
-{tam}
-<div><dt>Último movimiento</dt><dd>{fecha_larga(p['ultima'])} <span class="hace"></span></dd></div>
-</dl>
-<ul class="tecnologias" aria-label="Tecnologías">{etiquetas}</ul>
 <p class="tarjeta-mas"><a href="p/{e(p['id'])}.html">Ver el proyecto y su esquema<span class="oculto">: {e(p.get('nombre', p['id']))}</span> →</a></p>
 </div>
 </article>
