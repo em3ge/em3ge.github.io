@@ -3,7 +3,7 @@
  "lema": "Un programa que resuelve solo cualquier aventura gráfica de ScummVM a partir de sus guías, aprendiendo cada juego sobre la marcha.",
  "estado": "activo",
  "inicio": "2026-11-20",
- "ultima_actividad": "2026-11-25",
+ "ultima_actividad": "2026-11-26",
  "avance": 55,
  "avance_nota": "Estimación. Etapa 1 terminada; etapa 2 en el paso 86 de 132 de la guía del juego de prueba.",
  "etapa_actual": "Etapa 2: seguir la guía y avanzar en el juego",
@@ -13,12 +13,13 @@
  "resumen": [
   "Un programa en Python que maneja ScummVM y resuelve solo cualquier aventura gráfica clásica de las que ScummVM puede abrir, siempre que tenga las guías del juego. Primero explora el mapa andando, sala por sala. Después sigue una guía del juego paso a paso: va a la sala, teclea la orden, lee lo que el juego contesta y comprueba por los puntos si de verdad salió.",
   "La norma del proyecto es que todo sea genérico: no lleva nada escrito a mano para un juego concreto. Cuando aparece una mecánica nueva, el programa la aprende y la apunta. Cada atasco se trata como una clase de problema, no como un caso suelto.",
-  "El juego de prueba es Leisure Suit Larry 3, y por eso la única pieza de enlace escrita hasta hoy es la del motor de ese juego. El resto del programa no depende de él. Hoy lleva 34 salas en el mapa, 1587 puntos y va por el paso 86 de los 132 de la guía, al empezar la parte de Patti."
+  "El juego de prueba es Leisure Suit Larry 3, y por eso la única pieza de enlace escrita hasta hoy es la del motor de ese juego. El resto del programa no depende de él. Hoy lleva 33 salas en el mapa, 1812 puntos y va por el paso 86 de los 132 de la guía, al empezar la parte de Patti.",
+  "Tiene dos modos. Aprender es el de siempre: sigue la guía y descubre cómo se hace cada paso. Reproducir quiere jugar la partida desde el principio hasta donde llega lo aprendido; está escrito pero todavía no sirve, porque hasta el 25 de noviembre no se guardaba la historia real de la partida. Desde ese día se guarda."
  ],
- "siguiente_paso": "Sacar adelante la parte de Patti (pasos 86 en adelante) y cerrar los pasos que quedaron pendientes en el hotel: el 79 y los del estudio de aeróbic (66 a 68).",
+ "siguiente_paso": "Decidir si se reaprende el juego desde cero con la bitácora puesta, para poder reproducirlo entero. Antes, escribir y probar con un tramo corto la reproducción que lee la bitácora. En la partida actual, desatascar el paso 86 (coger el rotulador: el juego contesta «¿dónde?»).",
  "etapas": [
   {"nombre": "Etapa 1: mapa, movimiento y no atascarse", "estado": "hecha", "detalle": "Explora andando, dibuja el mapa con miniaturas, guarda puntos seguros y no se queda parado ante carteles ni protecciones de copia."},
-  {"nombre": "Etapa 2: seguir la guía y avanzar", "estado": "en curso", "detalle": "Paso 86 de 132. 1587 puntos. Aprende mecánicas, revisa el rumbo cada diez minutos y pide ayuda a una IA más potente si lleva mucho rato sin avanzar."},
+  {"nombre": "Etapa 2: seguir la guía y avanzar", "estado": "en curso", "detalle": "Paso 86 de 132. 1812 puntos. Aprende mecánicas, revisa el rumbo cada diez minutos y pide ayuda a una IA más potente si lleva mucho rato sin avanzar."},
   {"nombre": "Etapa 3: terminar el juego de prueba", "estado": "pendiente", "detalle": "Llegar al final de Larry 3 sin ayuda."},
   {"nombre": "Etapa 4: probarlo con otro juego", "estado": "pendiente", "detalle": "Comprobar que de verdad es genérico con una aventura distinta, y después con juegos de otros motores de ScummVM."}
  ],
@@ -31,10 +32,17 @@
   "Modo rápido, atajos dentro de la sala y saltos entre salas ya andadas.",
   "Revisión periódica del rumbo e IA de emergencia.",
   "Ventana con pestañas: guía, mapa, registro y ajustes.",
+  "Repaso de objetos: cuadra cada paso de la guía con lo que el juego dice de cada objeto (lo lleva, gastado, entregado o sin coger) y corrige lo que no cuadra.",
+  "Desatasco general: rehacer una escena entera releyendo la guía, rehacer los pasos que producen un objeto estropeado o perdido, y entrar en salas a las que se llega tecleando una orden.",
+  "Recetas directas: cada paso que sale deja apuntados sala, sitio y frase, para repetirlo sin buscar.",
+  "Bitácora: la historia de la partida, orden a orden y sala a sala, atada a cada partida guardada.",
+  "El viaje dibujado en la ventana: camino con un punto por paso, aventurero que avanza y salta, bandera en la meta, puntos y confeti.",
   "Vídeos cómicos de las muertes del personaje.",
   "Diario escrito de todo lo que hace el programa, para depurar después."
  ],
  "pendiente": [
+  "Modo reproducir: probado tres veces sobre copia, en veinte minutos no pasa del paso 5. Falta la reproducción que lee la bitácora, y una partida aprendida desde cero con ella.",
+  "Paso 86 (coger el rotulador, sala 450): el juego contesta «¿dónde?».",
   "Parte de Patti: pasos 86 a 132.",
   "Paso 79 (salir del hotel) y pasos 66 a 68 (estudio de aeróbic, 99 puntos): no aparece el personaje que la guía espera.",
   "Las órdenes del ascensor y de la cerradura dan por bueno lo que no lo es.",
@@ -48,7 +56,8 @@
   {"fecha": "2026-11-20", "texto": "Arranca el proyecto desde cero, con la idea de ir en pasos cortos y firmes. Primera exploración: ocho salas andando. Primera ventana. El juego se acelera desde el depurador y un cruce de sala baja de veinte segundos a dos."},
   {"fecha": "2026-11-22", "texto": "Se descubre que parte del mapa se había explorado cargando una partida y no andando. Regla firme desde entonces: una partida guardada nunca se usa para viajar. Mapa limpio de 22 salas. Leer la memoria del juego hace los cruces cuatro veces más rápidos. Primeros vídeos de muertes. Se abre la etapa 2: 24 puntos en los ocho primeros pasos."},
   {"fecha": "2026-11-23", "texto": "1382 puntos y paso 72. Aprendizaje genérico de mecánicas, que resuelve los aparatos del gimnasio. Modo rápido, atajos y saltos legales entre salas. Ventana rehecha con pestañas. Revisión de rumbo cada diez minutos."},
-  {"fecha": "2026-11-24", "texto": "IA de emergencia. Se resuelve el atasco del bar, que tenía cuatro causas generales. 1587 puntos. El programa deja de repetir pasos sin sentido: memoria de intentos, salas cerradas y rehacer el tramo más antiguo. Paso 86 de 132."}
+  {"fecha": "2026-11-24", "texto": "IA de emergencia. Se resuelve el atasco del bar, que tenía cuatro causas generales. 1587 puntos. El programa deja de repetir pasos sin sentido: memoria de intentos, salas cerradas y rehacer el tramo más antiguo. Paso 86 de 132."},
+  {"fecha": "2026-11-25", "texto": "Desatasco de fondo de la escena del bar: 1812 puntos, con la llave del ático ya conseguida. Repaso de objetos contra el inventario del juego. Se piden dos modos, aprender y reproducir, y un dibujo animado del viaje en la ventana. El dibujo queda hecho. La reproducción no: en una partida nueva el juego niega pasos que al aprender salieron, porque faltan escenas que se dispararon explorando y que nadie apuntó. Se añade la bitácora para que no vuelva a perderse la historia."}
  ],
  "lecciones": [
   "Intentar resolver el juego entero de golpe no funciona. Dos intentos anteriores se estancaron así. Funciona ir por etapas y no abrir la siguiente hasta que la anterior convence.",
@@ -58,6 +67,8 @@
   "Con el juego acelerado sus relojes también corren y las cosas caducan. Las escenas con prisa se juegan a velocidad real.",
   "A veces el juego niega un paso y la razón que da no es la causa. Pasar por otras salas lo endereza.",
   "Ante un atasco, ordenar las acciones de lo barato a lo caro antes de añadir reglas nuevas.",
+  "Lo que no se apunta en el momento no se puede reconstruir después. Saber qué pasos salieron no basta para repetir una partida: hace falta la historia entera, con las salas pisadas y el sitio de cada orden.",
+  "Dos juegos abiertos a la vez se estorban, porque el programa mira la imagen de la ventana. Las pruebas, solo cuando no hay una sesión en marcha.",
   "Las pruebas largas cansan y enseñan poco. Mejor pruebas de pocos minutos y pocos pasos, sobre una copia de la partida."
  ],
  "color": "#fbbf24",
@@ -67,13 +78,15 @@
   "grupos": [
    {"nombre": "Tú", "columna": 1, "elementos": [
     {"id": "ventana", "nombre": "interfaz.py", "detalle": "Ventana con el juego dentro"},
-    {"id": "ordenes", "nombre": "aventura.py", "detalle": "Las órdenes"}
+    {"id": "ordenes", "nombre": "aventura.py", "detalle": "Las órdenes"},
+    {"id": "dibujo", "nombre": "viaje_visual.py", "detalle": "El viaje dibujado"}
    ]},
    {"nombre": "El jugador", "columna": 2, "elementos": [
     {"id": "jugar", "nombre": "jugar.py", "detalle": "Sigue la guía paso a paso", "destacado": true},
     {"id": "plan", "nombre": "plan.py", "detalle": "La guía, convertida en pasos"},
     {"id": "mecanica", "nombre": "mecanica.py", "detalle": "Aprende mecánicas nuevas"},
-    {"id": "rumbo", "nombre": "rumbo.py", "detalle": "Revisa el rumbo y repesca"}
+    {"id": "rumbo", "nombre": "rumbo.py", "detalle": "Revisa el rumbo y repesca"},
+    {"id": "reproducir", "nombre": "reproducir.py", "detalle": "Bitácora, recetas y modo reproducir"}
    ]},
    {"nombre": "Moverse por el juego", "columna": 3, "elementos": [
     {"id": "viaje", "nombre": "viaje.py", "detalle": "Andar, cruzar y explorar"},
@@ -102,6 +115,8 @@
    {"de": "ventana", "a": "jugar"},
    {"de": "ordenes", "a": "jugar"},
    {"de": "jugar", "a": "plan"},
+   {"de": "jugar", "a": "reproducir"},
+   {"de": "ventana", "a": "dibujo"},
    {"de": "jugar", "a": "viaje", "texto": "ir a la sala", "fuerte": true},
    {"de": "jugar", "a": "partida"},
    {"de": "viaje", "a": "mapa"},

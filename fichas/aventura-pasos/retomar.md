@@ -21,12 +21,12 @@ Estas normas se han ido fijando por el camino y siguen en pie.
 
 Hace falta Windows, Python 3 con los paquetes de `requirements.txt`, ScummVM, una carpeta de juegos con una subcarpeta por juego, y una clave de Gemini en la variable de entorno `GEMINI_API_KEY`.
 
-- `abrir.bat` abre la ventana. El botón Empezar sigue la guía si ya hay plan; si no, prepara y explora.
+- `abrir.bat` abre la ventana. El botón Empezar (F5) es el modo aprender: sigue la guía si ya hay plan; si no, prepara y explora. El botón Reproducir (F9) es el modo reproducir: juega desde el principio hasta donde llega lo aprendido, en una copia aparte (`datos\<juego>_reproducir`). Todavía no sirve; ver «Qué falta».
 - `probar.bat 10 3` hace una prueba de diez minutos y tres pasos. El resumen queda en `datos\ultima_prueba.txt`.
 - `parar.bat` pide parar por las buenas.
 - `desde_cero.bat` aparta lo explorado a `copias` y empieza de nuevo.
 
-Desde la línea de órdenes: `python aventura.py` seguido de `preparar`, `explorar`, `jugar MINUTOS PASOS`, `ir SALA`, `donde` o `mapa`.
+Desde la línea de órdenes: `python aventura.py` seguido de `preparar`, `explorar`, `jugar MINUTOS PASOS`, `reproducir MINUTOS`, `ir SALA`, `donde` o `mapa`.
 
 Todo lo que el programa dice queda en `datos\diario.txt`. Es lo primero que hay que leer para depurar.
 
@@ -39,21 +39,24 @@ Algo más de 9000 líneas de Python.
 - `nucleo/partida.py`: no atascarse, carteles, puntos seguros. `nucleo/terreno.py`: por dónde se pisa. `nucleo/viaje.py`: andar, cruzar, explorar, saltar. `nucleo/mapa.py`: el mapa y su dibujo.
 - `nucleo/guias.py` y `nucleo/lugares.py`: bajan guías y casan sus lugares con las salas. `nucleo/plan.py`: la IA convierte la guía en pasos.
 - `nucleo/jugar.py`: el jugador, la pieza más grande. `nucleo/mecanica.py`: aprende mecánicas. `nucleo/rumbo.py`: revisa el rumbo, repesca pasos y llama a la IA de emergencia.
+- `nucleo/reproducir.py`: la bitácora (historia de la partida), las recetas directas de cada paso y el modo reproducir. `viaje_visual.py`: el dibujo animado del viaje, arriba de la ventana.
 - `nucleo/ia.py`: Gemini, y OpenAI u Ollama si los hay. `nucleo/opciones.py`: los ajustes del resolvedor.
 - `nucleo/grabadora.py` e `imagenes.py`: los vídeos de las muertes.
 
-Los datos de cada juego viven en `datos\<juego>\`: `catalogo.json` (lo que el juego declara), `mapa.json` y `mapa.png`, `plan.json`, `jugar.json` (el estado de la partida y todo lo aprendido), `aprendido.json`, `carteles.json`, las guías y las partidas guardadas.
+Los datos de cada juego viven en `datos\<juego>\`: `catalogo.json` (lo que el juego declara), `mapa.json` y `mapa.png`, `plan.json`, `jugar.json` (el estado de la partida y todo lo aprendido), `aprendido.json`, `carteles.json`, `bitacora.json` (cada orden y cada cambio de sala, en orden), `recetas.json` (sala, sitio y frase de los pasos confirmados al reproducir), las guías y las partidas guardadas.
 
 ## Dónde está ahora
 
 Juego de prueba: Leisure Suit Larry 3.
 
-- Mapa: 34 salas pisadas.
-- Guía: paso 86 de 132. Han salido bien 58 pasos. 1587 puntos.
+- Mapa: 33 salas pisadas.
+- Guía: paso 86 de 132. Han salido bien 60 pasos. 1812 puntos (a 26 de noviembre de 2026).
+- Parada en el paso 86, coger el rotulador de la sala 450: el juego contesta «¿dónde?».
 - Acaba de terminar la parte de Larry y empieza la de Patti.
 
 ## Qué falta
 
+0. El modo reproducir. Probado tres veces sobre copia el 25 de noviembre: en veinte minutos no pasa del paso 5. La causa es general: saber qué pasos salieron no basta, porque al aprender se pisaron salas que disparan escenas y eso no estaba apuntado; en una partida nueva el juego niega esos pasos. La bitácora lo apunta desde ese día, pero solo sirve para reproducir entera una partida aprendida desde cero con ella (su campo `desde_inicio`). Falta escribir la reproducción que lee la bitácora y probarla con un tramo corto. Queda por decidir si se reaprende el juego desde cero. La gira de salas (`_gira`) acierta a veces por casualidad y apunta mal: revisarla o quitarla cuando exista la reproducción por bitácora.
 1. La parte de Patti, pasos 86 a 132.
 2. Pasos pendientes del hotel: el 79 (salir del hotel) y del 66 al 68 (estudio de aeróbic, sala 390, 99 puntos). Allí no aparece el personaje que la guía espera y no se sabe qué condición falta.
 3. Fallos conocidos: el ascensor y la cerradura (salas 460 y 470) dan por bueno lo que no lo es; tras un paso hecho sentado, el siguiente se teclea sin levantarse; la sala 380, a la que se entra por una orden, gasta cinco minutos buscando puertas; el aviso de guardar estorba; el juego se cerró una vez sin causa conocida.
@@ -63,7 +66,7 @@ Juego de prueba: Leisure Suit Larry 3.
 
 1. Leer el final de `datos\diario.txt`.
 2. Copiar `datos\<juego>` a una carpeta de pruebas y cambiar `savepath` en su `scummvm.ini`. Nunca abrir el juego sobre la carpeta buena: dos ScummVM sobre la misma partida la estropean.
-3. Probar con pocos minutos y pocos pasos.
+3. Probar con pocos minutos y pocos pasos, y nunca mientras haya otra sesión con el juego abierto: el programa mira la imagen de la ventana y dos juegos a la vez se estorban.
 4. Vigilar `plan.json` después de cada prueba: las correcciones automáticas de sala pueden estar mal.
 5. Si una sesión avanzó en falso, `rebobinar.py` devuelve el plan a un paso anterior.
 
