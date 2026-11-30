@@ -20,6 +20,8 @@ Dos cosas más, opcionales, hacen la página de cada proyecto más vistosa:
 
 Lo primero de la portada es el panel «De un vistazo»: el último proyecto tocado en grande, con su siguiente paso, y una ficha pequeña por cada uno de los demás, con su anillo de avance, sus etapas como puntos y una luz que dice cuánto hace que no se toca (verde esta semana, ámbar este mes, roja más). Sale solo de las fichas.
 
+Debajo del panel, lo que no es de cada día va plegado en dos apartados que se abren con un clic: «Galería de proyectos» (las tarjetas con imagen, el buscador y los filtros) y «Sobre este portfolio» (titular, cifras, cómo trabajo, tecnologías y contacto). Los enlaces del menú abren solos el apartado al que llevan.
+
 El aspecto de portfolio (titular, presentación, «cómo trabajo») sale de `config.json`.
 
 `generar.py` lee las fichas y escribe la web: `index.html` y una página por proyecto en la carpeta `p`.

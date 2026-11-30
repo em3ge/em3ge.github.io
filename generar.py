@@ -660,7 +660,31 @@ def portada(proyectos, cfg):
 """)
     partes.append("</main>\n")
     partes.append(pie(cfg, ""))
-    return "".join(partes)
+    return plegar("".join(partes))
+
+
+def plegar(html):
+    """Deja a la vista solo el panel. La galeria con imagenes y buscador, y todo lo de presentacion del portfolio
+    (titular, cifras, como trabajo, tecnologias, contacto), pasan a dos apartados plegados que se abren con un clic."""
+    def sacar(marca):
+        nonlocal html
+        a = html.find(marca)
+        if a == -1:
+            return ""
+        b = html.index("</section>\n", a) + len("</section>\n")
+        trozo, html = html[a:b], html[:a] + html[b:]
+        return trozo
+
+    heroe = sacar('<section class="heroe"')
+    galeria = sacar('<section id="proyectos"')
+    resto = "".join(sacar(f'<section id="{x}"') for x in ("oficio", "tecnologias", "contacto"))
+    plegados = ('<div class="ancho plegados">\n'
+                '<details class="plegado" id="mas-galeria"><summary>Galería de proyectos'
+                '<small>Con imagen, buscador y filtro por estado</small></summary>\n' + galeria + '</details>\n'
+                '<details class="plegado" id="mas-portfolio"><summary>Sobre este portfolio'
+                '<small>Presentación, cifras, cómo trabajo, tecnologías y contacto</small></summary>\n'
+                + heroe + resto + '</details>\n</div>\n')
+    return html.replace("</main>\n", plegados + "</main>\n", 1)
 
 
 # ---------- pagina de un proyecto ----------

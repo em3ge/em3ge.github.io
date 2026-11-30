@@ -344,3 +344,25 @@ main > section.panel { padding-top: clamp(1.6rem, 4vw, 2.6rem); }
 .punto-en-curso { background: color-mix(in srgb, var(--color) 40%, transparent); border-color: var(--color); animation: latido 2s ease-in-out infinite; }
 .camino-texto { margin-left: .4rem; font: 500 .72rem var(--mono); color: var(--tenue); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .punto-en-curso { animation: none; } .fichita, .fichita:hover { transition: none; transform: none; } }
+
+/* ---------- portada en una pagina: lo que no es de cada dia, plegado ---------- */
+main > section.panel { padding-top: clamp(1.2rem, 3vw, 2rem); }
+.panel h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1rem; }
+.ahora { padding: clamp(1.1rem, 2.4vw, 1.6rem); gap: 1rem 1.8rem; }
+.ahora h3 { font-size: clamp(1.4rem, 2.8vw, 1.9rem); }
+.ahora-paso { margin: .5rem 0 .7rem; font-size: 1.05rem; }
+.ahora .botones { margin-top: .9rem; }
+.fichas { margin-top: 1rem; gap: .9rem; }
+.fichita-enlace { padding: .85rem 1rem; }
+.plegados { display: grid; gap: .6rem; padding-block: 1.6rem 2.4rem; }
+.plegado { background: var(--panel); border: 1px solid var(--borde); border-radius: 16px; }
+.plegado > summary { cursor: pointer; padding: .8rem 1.2rem; font: 600 1.05rem var(--titulos); }
+.plegado > summary small { margin-left: .8rem; font: 400 .9rem var(--sans); color: var(--tenue); }
+.plegado > summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 12px; }
+.plegado[open] > summary { border-bottom: 1px solid var(--borde); }
+.plegado > section { padding: 1.4rem 1.2rem 1.8rem; }
+.plegado .ancho { width: 100%; }
+.plegado .heroe { padding-block: 1.6rem; background: none; border: 0; }
+.plegado .heroe::before, .plegado .heroe::after { display: none; }
+.plegado .heroe h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); max-width: 24ch; }
+.plegado .cifras { margin-top: 1.6rem; }

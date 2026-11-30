@@ -126,3 +126,19 @@
   });
   todo.addEventListener("click", verTodo);
 })();
+
+// Lo plegado de la portada: un enlace a algo que esta dentro (Proyectos, Como trabajo, Tecnologias) lo abre antes de ir.
+(function () {
+  function abrirPlegado() {
+    var id = decodeURIComponent((location.hash || "").slice(1));
+    var destino = id ? document.getElementById(id) : null;
+    if (!destino) return;
+    var caja = destino.closest ? destino.closest("details") : null;
+    if (caja && !caja.open) {
+      caja.open = true;
+      destino.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", abrirPlegado);
+  abrirPlegado();
+})();
