@@ -738,6 +738,18 @@ def pagina(p, cfg):
         sec.append(("muestra", "Una muestra de ejecución", muestra(p), ""))
     if p.get("siguiente_paso"):
         sec.append(("siguiente", "Siguiente paso", f'<p class="destacado">{en_linea(p["siguiente_paso"])}</p>', "texto"))
+    if p.get("versiones"):
+        # Cada version: su numero, su fecha, su titulo y el porque (texto con formato sencillo). La mas nueva, arriba.
+        def clave(v):
+            return [int(x) if x.isdigit() else 0 for x in str(v.get("numero", "0")).split(".")]
+        vs = "".join(f'<li><time datetime="{e(v.get("fecha", ""))}">{fecha_larga(v.get("fecha", ""))}</time>'
+                     f'<h3>Versión {e(v.get("numero", ""))}: {e(v.get("titulo", ""))}</h3>'
+                     f'{formato(v.get("texto", ""), nivel=4)}</li>'
+                     for v in sorted(p["versiones"], key=clave, reverse=True))
+        sec.append(("versiones", "Versiones",
+                    '<p class="nota">Sale una versión nueva cada vez que el programa supera un atasco grande. '
+                    'Cada una cuenta qué pasaba y qué se añadió para que no vuelva a pasar.</p>'
+                    f'<ol class="diario versiones">{vs}</ol>', ""))
     if p.get("etapas"):
         filas = "".join(
             f'<li class="etapa etapa-{e(x.get("estado", "").replace(" ", "-"))}">'

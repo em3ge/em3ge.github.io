@@ -127,6 +127,15 @@
   todo.addEventListener("click", verTodo);
 })();
 
+// En el movil no hay VS Code: el boton lleva a Claude Code, donde se programa hablando.
+(function () {
+  if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "")) return;
+  document.querySelectorAll('a[href^="vscode://"]').forEach(function (a) {
+    a.href = "https://claude.ai/code";
+    a.textContent = "Programar desde el móvil";
+  });
+})();
+
 // Lo plegado de la portada: un enlace a algo que esta dentro (Proyectos, Como trabajo, Tecnologias) lo abre antes de ir.
 (function () {
   function abrirPlegado() {
