@@ -5,7 +5,7 @@
  "inicio": "2026-11-20",
  "ultima_actividad": "2026-11-30",
  "avance": 55,
- "avance_nota": "Estimación. Etapa 1 terminada; etapa 2 en el paso 79 de 132 de la guía del juego de prueba.",
+ "avance_nota": "Estimación. Etapa 1 terminada; etapa 2 en el paso 81 de 132 de la guía del juego de prueba.",
  "etapa_actual": "Etapa 2: seguir la guía y avanzar en el juego",
  "tecnologias": [
   "Python",
@@ -20,11 +20,11 @@
  "resumen": [
   "Un programa en Python que maneja ScummVM y resuelve solo cualquier aventura gráfica clásica de las que ScummVM puede abrir, siempre que tenga las guías del juego. Primero explora el mapa andando, sala por sala. Después sigue una guía del juego paso a paso: va a la sala, teclea la orden, lee lo que el juego contesta y comprueba por los puntos si de verdad salió.",
   "La norma del proyecto es que todo sea genérico: no lleva nada escrito a mano para un juego concreto. Cuando aparece una mecánica nueva, el programa la aprende y la apunta. Cada atasco se trata como una clase de problema, no como un caso suelto.",
-  "El juego de prueba es Leisure Suit Larry 3, y por eso la única pieza de enlace escrita hasta hoy es la del motor de ese juego. El resto del programa no depende de él. Hoy lleva 34 salas en el mapa, 1816 puntos y va por el paso 79 de los 132 de la guía: el personaje acaba de subir al ático, justo antes de que empiece la parte de Patti.",
+  "El juego de prueba es Leisure Suit Larry 3, y por eso la única pieza de enlace escrita hasta hoy es la del motor de ese juego. El resto del programa no depende de él. Hoy lleva 35 salas en el mapa, 2341 puntos y va por el paso 81 de los 132 de la guía: acaba de empezar la parte de Patti, el segundo personaje, en el ático.",
   "Tiene dos modos. Aprender es el de siempre: sigue la guía y descubre cómo se hace cada paso. Reproducir quiere jugar la partida desde el principio hasta donde llega lo aprendido; está escrito pero todavía no sirve, porque hasta el 25 de noviembre no se guardaba la historia real de la partida. Desde ese día se guarda.",
   "Desde la versión 1.1 se trabaja por atascos. Cuando el programa no sale de un paso deja escrito un expediente con todo lo que sabe; con él se busca el caso general que no estaba contemplado, se programa, se prueba en el juego y sale una versión nueva que cuenta el porqué. Lo aprendido queda en una biblioteca de mecánicas."
  ],
- "siguiente_paso": "Seguir la partida desde el paso 79 (servir el vino), que no existe como orden porque la escena es automática. Mirar por qué al llegar al ático el programa repesca pasos viejos y saca al personaje de la habitación.",
+ "siguiente_paso": "Seguir la partida desde el paso 81 (vestirse en el ático), ya con el segundo personaje. Hacer que la IA que mira la pantalla busque la cosa que nombra la orden y no la etiqueta de lugar del plan.",
  "etapas": [
   {
    "nombre": "Etapa 1: mapa, movimiento y no atascarse",
@@ -34,7 +34,7 @@
   {
    "nombre": "Etapa 2: seguir la guía y avanzar",
    "estado": "en curso",
-   "detalle": "Paso 79 de 132. 1816 puntos. Aprende mecánicas, revisa el rumbo cada diez minutos y, si se atasca del todo, deja un expediente para arreglar el programa."
+   "detalle": "Paso 81 de 132. 2341 puntos. Aprende mecánicas, revisa el rumbo cada diez minutos y, si se atasca del todo, deja un expediente para arreglar el programa."
   },
   {
    "nombre": "Etapa 3: terminar el juego de prueba",
@@ -71,9 +71,9 @@
  ],
  "pendiente": [
   "Modo reproducir: probado tres veces sobre copia, en veinte minutos no pasa del paso 5. Falta la reproducción que lee la bitácora, y una partida aprendida desde cero con ella.",
-  "Paso 79 (servir el vino): la guía lo da como orden, pero en el juego la escena es automática.",
+  "Cuando el juego pide acercarse, la IA que mira la pantalla busca la etiqueta de lugar del plan y no la cosa que nombra la orden.",
   "Al llegar a una sala nueva, la repesca de pasos viejos puede sacar al personaje de donde tiene que estar.",
-  "Parte de Patti: pasos 80 a 132.",
+  "Parte de Patti: pasos 81 a 132.",
   "Paso 79 (salir del hotel) y pasos 66 a 68 (estudio de aeróbic, 99 puntos): no aparece el personaje que la guía espera.",
   "Tras lograr un paso sentado, el siguiente se teclea sin levantarse.",
   "La sala a la que se entra tecleando una orden aún gasta cinco minutos buscando puertas.",
@@ -104,7 +104,7 @@
   },
   {
    "fecha": "2026-11-30",
-   "texto": "El atasco del paso 86 resultó estar ocho pasos antes: en el ascensor el juego contesta con una pregunta y no espera. Arreglado como mecánica general; el personaje sube al ático y los puntos pasan de 1812 a 1816. Se empieza a trabajar por atascos y versiones: expediente de atasco, biblioteca de mecánicas, pruebas automáticas y versiones 1.0 y 1.1."
+   "texto": "El atasco del paso 86 resultó estar ocho pasos antes: en el ascensor el juego contesta con una pregunta y no espera. Arreglado como mecánica general; el personaje sube al ático y los puntos pasan de 1812 a 1816. Se empieza a trabajar por atascos y versiones: expediente de atasco, biblioteca de mecánicas, pruebas automáticas y versiones 1.0 y 1.1. Por la tarde la partida pasa sola la escena del vino (500 puntos) y cambia de personaje. Nuevo atasco al coger una botella: el juego pide acercarse y el programa no daba con el sitio. Ahora le pregunta al juego qué cosas tiene dibujadas en la sala y prueba junto a ellas: 2341 puntos, paso 81, versión 1.2. El programa lleva también la cuenta diaria de lo que gasta la IA, con un tope."
   }
  ],
  "lecciones": [
@@ -515,6 +515,12 @@
    "fecha": "2026-11-30",
    "titulo": "El juego pregunta y no espera",
    "texto": "**El atasco.** Larry 3, paso 86 de 132 (`get marker`), 1812 puntos. El juego contestaba «Where?» y el programa no salía de ahí. La causa de verdad estaba ocho pasos antes: en el ascensor la guía dice `use key in lock`, el juego contesta con una pregunta («Which floor?») y a los doce segundos echa al personaje. El programa se ponía a consultar a la IA, llegaba tarde, daba el paso por hecho y seguía jugando con el personaje equivocado.\n\n**Mecánicas generales que se añaden.**\n\n- El juego contesta con una pregunta, y puede tener un reloj detrás. El programa responde al momento con una palabra que la sala acepta y que la guía nombra. Si llega tarde la apunta y la próxima vez la teclea lo primero.\n- Las frases que acepta cada sala se le preguntan al propio juego por la consola de ScummVM, y se le pasan a la IA cuando una orden falla.\n- Llevar un objeto no es haberlo usado. El programa ya no da por hecho un paso solo porque el personaje lleve el objeto que nombra, si lo llevaba de antes.\n\n**Nuevo en la forma de trabajar.**\n\n- Expediente de atasco: cuando el programa se rinde en un paso, deja escrito todo lo necesario para entender por qué (paso, respuestas del juego, frases de la sala, inventario, mapa, diario, captura y partida guardada) y lo dice en voz alta.\n- Protocolo de reparación, biblioteca de mecánicas, control de versiones y las primeras pruebas automáticas.\n\n**Comprobado en el juego.** Rebobinando al paso 77, el programa entra en el ascensor, teclea `penthouse` y llega al ático: 1816 puntos y 34 salas. Hicieron falta tres partidas de prueba; en las dos primeras contestó tarde.\n\n**Pendiente.** El paso 79 (`pour wine`) no existe como orden: la escena es automática. Al llegar al ático el programa se puso a repescar pasos viejos y sacó al personaje de la habitación.\n"
+  },
+  {
+   "numero": "1.2",
+   "fecha": "2026-11-30",
+   "titulo": "Junto a las cosas que el juego tiene dibujadas",
+   "texto": "**El atasco.** Larry 3, paso 80 de 132 («get bottle»), 2316 puntos, recién cambiado el personaje. El juego contestaba «You're not close enough» y el programa no daba con el sitio. Buscaba junto a la etiqueta de lugar que traía el plan (el nombre de la habitación), la IA que mira la pantalla señalaba la puerta, y los puntos repartidos por la sala no caían en la franja pequeña, delante de la mesa, que el juego exige.\n\n**Mecánica general que se añade** (ficha en MECANICAS.md):\n\n- El juego pide acercarse: las cosas dibujadas en la sala se le preguntan al propio juego. El programa pide por la consola de ScummVM la lista de cosas dibujadas encima del fondo, con su posición, y prueba a ponerse junto a cada una: delante, a los lados y encima. Empieza por las que el juego llama como algo que nombra la orden. Funciona sin IA, y el sitio que vale queda apuntado.\n\n**Nuevo fuera del atasco.**\n\n- Control del gasto de la IA. El programa apunta cada día cuántas consultas hace y cuántos tokens gastan, por modelo, y tiene un tope diario (un millón de tokens, se cambia con la variable AVENTURA_TOPE_TOKENS). Pasado el tope sigue jugando sin IA. Al acabar cada partida dice lo gastado ese día.\n\n**Comprobado en el juego.** Rebobinando al paso 80, el programa lista cinco cosas dibujadas, prueba junto a ellas y coge la botella: 2341 puntos. La partida real del mismo día había pasado antes, ella sola, el paso 79 («pour wine», 500 puntos).\n\n**Pendiente.** La primera vez tardó unos tres minutos porque antes probó la puerta que señalaba la IA y otras cosas de la sala: el nombre interno de la botella no se parece a la palabra de la orden. A la IA que mira la pantalla se le sigue preguntando por la etiqueta de lugar del plan y no por la cosa que nombra la orden. Siguen pendientes los pasos viejos del gimnasio y del estudio (54, 55, 64, 66, 67 y 68)."
   }
  ]
 }
