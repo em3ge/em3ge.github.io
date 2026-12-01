@@ -96,6 +96,28 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .oculto { display: none !important; }
   .pequeno { font-size: 14px; }
+  /* Quien organiza: lista de gente, casillas, QR y «Más opciones». */
+  .persona { display: flex; gap: 12px; align-items: flex-start; text-align: left; font-weight: 400; padding: 12px 14px; }
+  .persona .quien { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .persona .quien b { font-size: 17px; word-break: break-word; }
+  .monigote { flex: none; width: 44px; height: 44px; }
+  .monigote.mini { width: 22px; height: 22px; vertical-align: middle; }
+  .situacion { font-size: 14px; color: var(--tenue); }
+  .situacion.espera { color: var(--acento); }
+  .situacion.mal { color: var(--mal); }
+  .situacion.bien { color: var(--bien); }
+  .vetados { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--tenue); align-items: center; }
+  .ficha { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 4px; border-radius: 14px; border: 1px solid var(--borde); color: var(--texto); }
+  .casilla { display: flex; gap: 10px; align-items: flex-start; color: var(--texto); font-size: 16px; margin: 12px 0 0; cursor: pointer; }
+  .casilla input { width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: var(--acento); }
+  details.mas { margin-top: 16px; }
+  details.mas summary { cursor: pointer; padding: 12px 4px; color: var(--tenue); font-weight: 600; min-height: 44px; }
+  .qr { display: block; width: 100%; max-width: 320px; margin: 10px auto; border-radius: 12px; background: #fff; }
+  .codigo-grande { text-align: center; font-size: 26px; font-weight: 700; letter-spacing: .12em; color: var(--acento); margin: 6px 0; }
+  .centro { text-align: center; }
+  .reparto { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--borde); }
+  .reparto span { flex: 1; min-width: 0; word-break: break-word; font-weight: 600; }
+  input[readonly] { font-size: 14px; color: var(--tenue); }
   footer { margin-top: 30px; text-align: center; font-size: 14px; color: var(--tenue); }
   footer a { color: var(--tenue); }
   @media (prefers-reduced-motion: reduce) {
@@ -195,9 +217,22 @@ function dibujo(clase, caja, trazos) {
   return s;
 }
 
+// El monigote de un color, como en el panel de la aplicación (ic_monigote_cuerpo + ic_monigote_cara).
+function monigote(posicion, mini) {
+  return dibujo('monigote' + (mini ? ' mini' : ''), '0 0 24 24', trazosMonigote(COLORES[Math.max(0, posicion) % COLORES.length]));
+}
+
 function escenaRegalo(color) {
   var marco = el('div', {class: 'escena'});
-  var muneco = dibujo('muneco', '0 0 24 24', [
+  var muneco = dibujo('muneco', '0 0 24 24', trazosMonigote(color));
+  // El regalo del icono: cuatro bloques (la cinta es el hueco) y lazo de dos triángulos.
+  var grupo = dibujo('grupo', '18 18 72 72', [
+    {fill: '#ffc857', d: 'M27,58 h24 v28 h-24Z M57,58 h24 v28 h-24Z'}]);
+  return montarEscena(marco, muneco, grupo);
+}
+
+function trazosMonigote(color) {
+  return [
     // Cuerpo del color que toca (igual que ic_monigote_cuerpo.xml de la aplicación)
     {fill: 'none', stroke: color, 'stroke-width': '2.3', 'stroke-linecap': 'round', d: 'M8.9,14.6 L5.2,10.6 M15.1,14.6 L18.8,10.6'},
     {fill: color, d: 'M4.1,10.1 a1.45,1.45 0 1 0 2.9,0 a1.45,1.45 0 1 0 -2.9,0Z M17,10.1 a1.45,1.45 0 1 0 2.9,0 a1.45,1.45 0 1 0 -2.9,0Z'},
@@ -211,10 +246,10 @@ function escenaRegalo(color) {
     {fill: '#ffffff', d: 'M9.6,6.9 a0.35,0.35 0 1 0 0.7,0 a0.35,0.35 0 1 0 -0.7,0Z M13.5,6.9 a0.35,0.35 0 1 0 0.7,0 a0.35,0.35 0 1 0 -0.7,0Z'},
     {fill: '#ff5a7a', 'fill-opacity': '.4', d: 'M7.6,9.2 a0.9,0.6 0 1 0 1.8,0 a0.9,0.6 0 1 0 -1.8,0Z M14.6,9.2 a0.9,0.6 0 1 0 1.8,0 a0.9,0.6 0 1 0 -1.8,0Z'},
     {fill: 'none', stroke: '#2a0f1c', 'stroke-width': '.75', 'stroke-linecap': 'round', d: 'M10.6,9.4 Q12,10.6 13.4,9.4'},
-    {fill: '#000000', 'fill-opacity': '.35', d: 'M11.4,16 a0.6,0.6 0 1 0 1.2,0 a0.6,0.6 0 1 0 -1.2,0Z M11.4,18.6 a0.6,0.6 0 1 0 1.2,0 a0.6,0.6 0 1 0 -1.2,0Z'}]);
-  // El regalo del icono: cuatro bloques (la cinta es el hueco) y lazo de dos triángulos.
-  var grupo = dibujo('grupo', '18 18 72 72', [
-    {fill: '#ffc857', d: 'M27,58 h24 v28 h-24Z M57,58 h24 v28 h-24Z'}]);
+    {fill: '#000000', 'fill-opacity': '.35', d: 'M11.4,16 a0.6,0.6 0 1 0 1.2,0 a0.6,0.6 0 1 0 -1.2,0Z M11.4,18.6 a0.6,0.6 0 1 0 1.2,0 a0.6,0.6 0 1 0 -1.2,0Z'}];
+}
+
+function montarEscena(marco, muneco, grupo) {
   var tapa = document.createElementNS(NS, 'g');
   tapa.setAttribute('class', 'tapa');
   [['#ffc857', 'M24,40 h27 v14 h-27Z M57,40 h27 v14 h-27Z'],
@@ -332,8 +367,8 @@ function cabecera(s) {
 }
 
 // «1 Apuntarte · 2 Confirmar · 3 Sorteo»: dónde estás y qué viene después.
-function pasos(actual) {
-  var nombres = [tr('Apuntarte'), tr('Confirmar'), tr('Sorteo')];
+function pasos(actual, nombres) {
+  nombres = nombres || [tr('Apuntarte'), tr('Confirmar'), tr('Sorteo')];
   var ol = el('ol', {class: 'pasos', 'aria-hidden': 'true'});
   nombres.forEach(function (n, i) {
     ol.appendChild(el('li', {'data-n': String(i + 1), class: i < actual ? 'hecho' : i === actual ? 'ahora' : '', texto: n}));
@@ -359,7 +394,12 @@ function botonesApp(c) {
 function portada() {
   var campo = el('input', {id: 'codigo', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', maxlength: '30', placeholder: tr('Por ejemplo: Zascandil27')});
   var a = el('p', {class: 'aviso', role: 'status'});
-  vista.replaceChildren(
+  var mis = organizo();
+  var lista = Object.keys(mis).map(function (c) {
+    return el('a', {class: 'boton', href: '?s=' + c, texto: mis[c].nombre || mis[c].codigo || c});
+  });
+  vista.replaceChildren.apply(vista, [
+    lista.length ? el('div', {class: 'tarjeta'}, [el('h2', {texto: tr('Mis amigos invisibles')})].concat(lista)) : null,
     el('h1', {texto: tr('El amigo invisible sin papelitos')}),
     el('ol', {class: 'como', role: 'list'}, [
       el('li', {}, [el('b', {texto: '1', 'aria-hidden': 'true'}), document.createTextNode(tr('Quien organiza te da un código o un QR.'))]),
@@ -377,10 +417,11 @@ function portada() {
     ]),
     el('div', {class: 'tarjeta'}, [
       el('h2', {texto: tr('¿Quieres organizar uno?')}),
-      el('p', {class: 'tenue', texto: tr('Se organiza desde la aplicación de Android: ahí ves quién se ha apuntado, decides quién no puede tocarle a quién (parejas, hermanos) y lanzas el sorteo.')}),
-      el('a', {class: 'boton principal', href: APK, texto: tr('Descargar MisteryFriend para Android')})
+      el('p', {class: 'tenue', texto: tr('Créalo aquí mismo, desde cualquier móvil u ordenador: ves quién se ha apuntado, decides quién no puede tocarle a quién (parejas, hermanos) y lanzas el sorteo.')}),
+      el('button', {class: 'principal', texto: tr('Organizar un amigo invisible'), onclick: crearVista}),
+      el('a', {class: 'boton', href: APK, texto: tr('Descargar MisteryFriend para Android')})
     ])
-  );
+  ].filter(Boolean));
 }
 
 // ------------------------------------------------------------------ sesión
@@ -392,6 +433,16 @@ function sesion() {
   if (m) {
     guardarMia(codigo, m[1], m[2]);
     history.replaceState(null, '', location.pathname + location.search);
+  }
+  // El enlace privado de quien organiza trae #a=llave: se guarda y se quita de la barra.
+  var a = /#a=([0-9a-f]+)/.exec(location.hash);
+  if (a) {
+    recordarAdmin(codigo, {admin: a[1]});
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  if (adminDe(codigo)) {
+    verPanel();
+    return;
   }
   var mia = mias()[codigo];
   if (mia) {
@@ -410,8 +461,10 @@ function sesion() {
   });
 }
 
-function apuntarVista(s) {
+// Con «org» ({admin, nombre}) es quien organiza quien se apunta: entra como uno más.
+function apuntarVista(s, org) {
   var nombre = el('input', {id: 'nombre', autocomplete: 'given-name', maxlength: '40'});
+  if (org && org.nombre) { nombre.value = org.nombre; }
   var correo = el('input', {id: 'correo', type: 'email', autocomplete: 'email', maxlength: '120', inputmode: 'email'});
   var deseo = el('textarea', {id: 'deseo', maxlength: '300', placeholder: tr('Por ejemplo: un libro de cocina, algo para el huerto…')});
   var comentario = el('textarea', {id: 'comentario', maxlength: '300', placeholder: tr('Tallas, gustos, lo que no te gusta…')});
@@ -421,15 +474,30 @@ function apuntarVista(s) {
     if (!nombre.value.trim()) { aviso(a, tr('Escribe tu nombre.'), 'mal'); nombre.focus(); return; }
     if (!/^\S+@\S+\.\S+$/.test(correo.value.trim())) { aviso(a, tr('Escribe bien tu correo: ahí te llegará el resultado.'), 'mal'); correo.focus(); return; }
     ocupado(boton, true);
-    pide({accion: 'apuntar', codigo: s.codigo, nombre: nombre.value, correo: correo.value, deseo: deseo.value, comentario: comentario.value})
+    pide({accion: 'apuntar', codigo: s.codigo, nombre: nombre.value, correo: correo.value, deseo: deseo.value, comentario: comentario.value,
+          admin: org ? org.admin : undefined})
       .then(function (r) {
         ocupado(boton, false);
         if (!r.ok) { aviso(a, errorDe(r), 'mal'); return; }
         confirmarVista(s, r);
       });
   };
-  var cerrada = s.estado === 'sorteada' || !s.abierta;
+  var cerrada = s.estado === 'sorteada' || (!s.abierta && !org);
   var arriba = cerrada ? [cabecera(s)] : [cabecera(s), pasos(0)];
+  if (org) {
+    vista.replaceChildren(cabecera(s), el('div', {class: 'tarjeta'}, [
+      el('h2', {texto: tr('Apuntarme yo también')}),
+      el('p', {class: 'tenue pequeno', texto: tr('Te mandaremos un correo con un código de 4 números para comprobar que es tuyo. Quien organiza no verá tu correo.')}),
+      el('label', {for: 'nombre', texto: tr('Tu nombre')}), nombre,
+      el('label', {for: 'correo', texto: tr('Tu correo')}), correo,
+      el('label', {for: 'deseo', texto: tr('Qué te gustaría que te regalaran (opcional)')}), deseo,
+      el('label', {for: 'comentario', texto: tr('Algún comentario para quien te regale (opcional)')}), comentario,
+      boton, a,
+      el('button', {texto: tr('Ahora no: ir al panel'), onclick: function () { verPanel(); }})
+    ]));
+    correo.focus();
+    return;
+  }
   vista.replaceChildren.apply(vista, arriba.concat([
     el('div', {class: 'tarjeta'}, [
       el('h2', {texto: cerrada ? tr('Volver a entrar') : tr('Apúntate')}),
@@ -561,10 +629,600 @@ function mioVista(r, mia) {
     guardar, s.estado === 'sorteada' ? null : salir, a,
     el('p', {class: 'tenue pequeno', texto: tr('Apuntado como {0} ({1}).', r.yo.nombre, r.yo.correo)})
   ]));
+  if (adminDe(codigo)) {
+    partes.push(el('button', {texto: tr('Volver al panel'), onclick: function () { verPanel(); }}));
+  }
   vista.replaceChildren.apply(vista, partes);
   // Sin zona viva en toda la vista: el foco va al primer título de lo nuevo para que se lea.
   var titulo = vista.querySelector('.tarjeta:not(:first-child) h2');
   if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus(); }
+}
+
+// ------------------------------------------------------------------ organizar
+// Lo mismo que el panel de la aplicación (MainActivity: mostrarCrear, pintarPanel, editarPersona…),
+// con las mismas acciones del servidor. La llave de organizar se guarda solo en este navegador
+// ({clave: {admin, codigo, nombre, guardado}}); el enlace privado (#a=llave) sirve para no perderla.
+
+var adminsEnMemoria = {};   // por si el navegador no deja guardar (modo privado)
+function organizo() {
+  try { return JSON.parse(localStorage.getItem('misteryfriend-organizo') || '{}'); } catch (e) { return {}; }
+}
+function recordarAdmin(c, datos) {
+  var o = organizo();
+  if (datos) {
+    o[c] = Object.assign({}, o[c] || {}, datos);
+    if (!o[c].admin && adminsEnMemoria[c]) { o[c].admin = adminsEnMemoria[c]; }
+    if (o[c].admin) { adminsEnMemoria[c] = o[c].admin; }
+  }
+  else { delete o[c]; delete adminsEnMemoria[c]; }
+  try { localStorage.setItem('misteryfriend-organizo', JSON.stringify(o)); } catch (e) { /* modo privado */ }
+}
+function adminDe(c) { return (organizo()[c] || {}).admin || adminsEnMemoria[c] || ''; }
+function enlaceAdmin(c) {
+  var base = location.protocol === 'file:' ? 'https://em3ge.github.io/amigo-invisible/' : location.origin + location.pathname;
+  return base + '?s=' + c + '#a=' + adminDe(c);
+}
+
+function copiar(texto, caja) {
+  var bien = function () { aviso(caja, tr('Copiado.'), 'bien'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(bien, function () { aviso(caja, texto); });
+  } else {
+    aviso(caja, texto);
+  }
+}
+
+function casilla(texto, marcada, alCambiar) {
+  var c = el('input', {type: 'checkbox'});
+  c.checked = !!marcada;
+  if (alCambiar) { c.addEventListener('change', function () { alCambiar(c); }); }
+  return {caja: el('label', {class: 'casilla'}, [c, el('span', {texto: texto})]), input: c};
+}
+
+function crearVista() {
+  var nombre = el('input', {id: 'snombre', maxlength: '60', placeholder: tr('Por ejemplo: Navidad en familia')});
+  var presupuesto = el('input', {id: 'spres', maxlength: '40', placeholder: tr('Por ejemplo: 20 €')});
+  var fecha = el('input', {id: 'sfecha', maxlength: '40', placeholder: tr('Por ejemplo: 24 de diciembre, en casa de la abuela')});
+  var mensaje = el('textarea', {id: 'smensaje', maxlength: '600', placeholder: tr('Por ejemplo: nada de calcetines')});
+  var organiza = el('input', {id: 'sorganiza', maxlength: '40', autocomplete: 'given-name', placeholder: tr('Tu nombre')});
+  var participo = casilla(tr('Yo también entro en el sorteo'), true);
+  var a = el('p', {class: 'aviso', role: 'status'});
+  var boton = el('button', {class: 'principal', texto: tr('Crear')});
+  boton.onclick = function () {
+    if (!nombre.value.trim()) { aviso(a, tr('Ponle un nombre, por ejemplo «Navidad en familia».'), 'mal'); nombre.focus(); return; }
+    ocupado(boton, true);
+    pide({accion: 'crear', nombre: nombre.value, presupuesto: presupuesto.value, fecha: fecha.value,
+          organiza: organiza.value, mensaje: mensaje.value}).then(function (r) {
+      ocupado(boton, false);
+      if (!r.ok) { aviso(a, errorDe(r), 'mal'); return; }
+      codigo = r.clave;
+      recordarAdmin(r.clave, {admin: r.admin, codigo: r.codigo, nombre: r.sesion.nombre});
+      history.replaceState(null, '', location.pathname + '?s=' + r.clave + (simulado ? '&api=simulado' : ''));
+      if (participo.input.checked) { apuntarVista(r.sesion, {admin: r.admin, nombre: organiza.value.trim()}); }
+      else { verPanel(); }
+    });
+  };
+  vista.replaceChildren(
+    el('h1', {texto: tr('Organizar un amigo invisible')}),
+    el('p', {class: 'tenue', texto: tr('Solo el nombre es obligatorio. Todo se puede cambiar después.')}),
+    el('div', {class: 'tarjeta'}, [
+      el('label', {for: 'snombre', texto: tr('Nombre del amigo invisible')}), nombre,
+      el('label', {for: 'spres', texto: tr('Presupuesto (opcional)')}), presupuesto,
+      el('label', {for: 'sfecha', texto: tr('Fecha y lugar del intercambio (opcional)')}), fecha,
+      el('label', {for: 'smensaje', texto: tr('Normas o mensaje para todos (opcional)')}), mensaje,
+      el('label', {for: 'sorganiza', texto: tr('Tu nombre (lo verán los demás como quien organiza)')}), organiza,
+      participo.caja,
+      el('p', {class: 'tenue pequeno', texto: tr('Si lo marcas, después te apuntas como uno más, con tu correo y tu idea de regalo.')}),
+      boton, a
+    ]),
+    el('button', {texto: tr('Volver'), onclick: portada})
+  );
+  nombre.focus();
+}
+
+// Carga el panel y, si hay, enseña un aviso arriba (por ejemplo, el resultado del sorteo).
+function verPanel(texto, mal) {
+  vista.replaceChildren(el('p', {class: 'tenue', texto: tr('Cargando…')}));
+  pide({accion: 'panel', codigo: codigo, admin: adminDe(codigo)}).then(function (r) {
+    if (!r.ok) {
+      vista.replaceChildren(
+        el('p', {class: 'aviso mal', role: 'alert', texto: (texto ? texto + '\n\n' : '') + errorDe(r)}),
+        el('button', {class: 'principal', texto: tr('Reintentar'), onclick: function () { verPanel(texto, mal); }}),
+        el('button', {texto: tr('Quitarlo de este navegador'), onclick: function () {
+          if (confirm(tr('¿Quitarlo de este navegador? Si no guardaste tu enlace para organizar, no podrás volver al panel.'))) {
+            recordarAdmin(codigo, null);
+            location.search = '';
+          }
+        }}));
+      return;
+    }
+    pintarPanel(r, texto, mal);
+  });
+}
+
+function pintarPanel(r, texto, mal) {
+  var s = r.sesion;
+  recordarAdmin(codigo, {nombre: s.nombre, codigo: s.codigo});
+  var sorteada = s.estado === 'sorteada';
+  var revelada = !!r.revelada;
+  var participo = !!mias()[codigo];
+  var gente = r.participantes || [];
+  var confirmados = gente.filter(function (x) { return x.confirmado; }).length;
+  var listos = confirmados >= 3;
+  var partes = [cabecera(s)];
+  if (texto) { partes.push(el('p', {class: 'aviso ' + (mal ? 'mal' : 'bien'), role: 'status', texto: texto})); }
+  partes.push(pasos(sorteada ? 2 : listos ? 1 : 0, [tr('Invitar'), tr('Sortear'), tr('Regalar')]));
+  var ahora;
+  if (sorteada) {
+    ahora = revelada ? tr('Sorteo hecho. Ya has desbloqueado el reparto.')
+        : tr('Sorteo hecho: a cada uno le ha llegado su correo. El reparto está bloqueado; si hace falta, puedes desbloquearlo en «Más opciones». Los participantes no se enteran.');
+  } else if (!gente.length) {
+    ahora = tr('Ahora: invita a la gente. Enséñales el QR o mándales el enlace.');
+  } else if (!listos) {
+    ahora = tr('Ahora: espera a que se apunten. Hacen falta al menos 3 con el correo confirmado; hay {0}.', confirmados);
+  } else {
+    ahora = tr('Ya puedes hacer el sorteo. Antes, si quieres, toca a alguien para decir a quién no le puede tocar (su pareja, un hermano…).');
+  }
+  partes.push(el('p', {texto: ahora}));
+  if (!sorteada) {
+    partes.push(el('button', {class: listos ? '' : 'principal', texto: tr('Invitar: QR o enlace'), onclick: function () { invitarVista(s, r.enlace); }}));
+  } else if (participo) {
+    partes.push(el('button', {class: 'principal', texto: tr('🎁  Ver a quién le regalo yo'), onclick: function () { verLoMio(); }}));
+  }
+  if (!(organizo()[codigo] || {}).guardado) { partes.push(tarjetaEnlace(true)); }
+
+  var lista = el('div', {class: 'tarjeta'}, [el('h2', {texto: gente.length > confirmados
+      ? tr('Apuntados: {0} (y {1} sin confirmar)', confirmados, gente.length - confirmados)
+      : tr('Apuntados: {0}', confirmados)})]);
+  if (gente.length) {
+    lista.appendChild(el('p', {class: 'tenue pequeno', texto: sorteada ? tr('Toca a alguien para reenviarle su correo.')
+        : tr('Toca a alguien para decir a quién no le puede tocar, o para quitarlo.')}));
+  }
+  gente.forEach(function (x, i) {
+    var situacion, clase = '';
+    if (!x.confirmado) { situacion = tr('Esperando a que confirme su correo'); clase = 'espera'; }
+    else if (sorteada && !x.enSorteo) { situacion = tr('Confirmó tarde: fuera del sorteo'); clase = 'mal'; }
+    else if (sorteada && !x.enviado) { situacion = tr('No le ha llegado el correo: toca para reenviarlo'); clase = 'mal'; }
+    else if (sorteada) { situacion = tr('Correo enviado ✓'); clase = 'bien'; }
+    else { situacion = x.conDeseo ? tr('Confirmado ✓ · ha dejado idea de regalo') : tr('Confirmado ✓'); }
+    var quien = el('span', {class: 'quien'}, [
+      el('b', {texto: x.nombre + (x.organiza ? tr('  · organiza') : '')}),
+      el('span', {class: 'situacion ' + clase, texto: situacion}),
+      el('span', {class: 'tenue pequeno', texto: x.correo})
+    ]);
+    if (x.excluye && x.excluye.length) { quien.appendChild(fichasVetados(gente, x.excluye)); }
+    lista.appendChild(el('button', {class: 'persona', onclick: function () { personaVista(x, gente, sorteada); }}, [monigote(i), quien]));
+  });
+  partes.push(lista);
+
+  if (!sorteada) {
+    var a = el('p', {class: 'aviso', role: 'status'});
+    var guardarCasilla = function (clave) {
+      return function (c) {
+        var p = {accion: 'ajustar', codigo: codigo, admin: adminDe(codigo)};
+        p[clave] = c.checked;
+        c.disabled = true;
+        pide(p).then(function (q) {
+          c.disabled = false;
+          if (q.ok) { aviso(a, tr('Guardado.'), 'bien'); } else { c.checked = !c.checked; aviso(a, errorDe(q), 'mal'); }
+        });
+      };
+    };
+    partes.push(el('div', {class: 'tarjeta'}, [
+      casilla(tr('Se puede apuntar gente nueva'), s.abierta, guardarCasilla('abierta')).caja,
+      casilla(tr('Evitar regalos cruzados (que A regale a B y B a A)'), r.sinCruces, guardarCasilla('sinCruces')).caja,
+      a,
+      el('button', {class: listos ? 'principal' : '', texto: tr('Hacer el sorteo'), onclick: function () { confirmarSorteo(gente, confirmados, false); }}),
+      el('button', {texto: participo ? tr('Mi idea de regalo') : tr('Apuntarme yo también'), onclick: function () {
+        if (participo) { verLoMio(); } else { apuntarVista(s, {admin: adminDe(codigo), nombre: s.organiza}); }
+      }})
+    ]));
+  }
+
+  var mas = el('details', {class: 'mas'}, [el('summary', {texto: tr('Más opciones…')})]);
+  var opcion = function (t, f) { mas.appendChild(el('button', {texto: t, onclick: f})); };
+  if (sorteada) {
+    opcion(revelada ? tr('Ver quién le toca a cada uno') : tr('🔓 Desbloquear quién le toca a cada uno'), function () {
+      if (!revelada && !confirm(tr('¿Desbloquear el reparto?') + '\n\n' + (participo
+          ? tr('Verás a quién le regala cada uno, también quién te regala a ti.\n\nLos participantes no se enteran.')
+          : tr('Verás a quién le regala cada uno.\n\nLos participantes no se enteran.')))) { return; }
+      verReparto(gente);
+    });
+    opcion(tr('Repetir el sorteo'), function () { confirmarSorteo(gente, confirmados, true); });
+    opcion(tr('Deshacer el sorteo y reabrir'), function () {
+      if (!confirm(tr('¿Deshacer el sorteo?') + '\n\n' + tr('Se olvida quién le toca a quién y se vuelve a poder apuntar gente. Los correos ya enviados no se pueden borrar: cuando sortees otra vez, a todos les llegará uno nuevo que dice que vale el último.'))) { return; }
+      pide({accion: 'deshacer', codigo: codigo, admin: adminDe(codigo)}).then(function (q) { if (q.ok) { verPanel(); } else { verPanel(errorDe(q), true); } });
+    });
+  }
+  opcion(tr('Cambiar nombre, presupuesto, fecha o normas'), function () { editarSesionVista(s); });
+  opcion(tr('Actualizar la lista'), function () { verPanel(); });
+  opcion(tr('Tu enlace para organizar'), function () { vista.replaceChildren(tarjetaEnlace(false), el('button', {texto: tr('Volver al panel'), onclick: function () { verPanel(); }})); });
+  opcion(tr('Borrar este amigo invisible'), function () {
+    if (!confirm(tr('¿Borrarlo del todo?') + '\n\n' + tr('Se borran del servidor la sesión y los nombres, correos e ideas de todos. No se puede deshacer.'))) { return; }
+    pide({accion: 'borrar', codigo: codigo, admin: adminDe(codigo)}).then(function (q) {
+      if (!q.ok) { verPanel(errorDe(q), true); return; }
+      recordarAdmin(codigo, null);
+      guardarMia(codigo, null);
+      location.search = '';
+    });
+  });
+  partes.push(mas);
+  partes.push(el('p', {class: 'centro'}, [el('a', {href: '?', texto: tr('Mis amigos invisibles'), class: 'tenue pequeno'})]));
+  vista.replaceChildren.apply(vista, partes);
+  var foco = vista.querySelector('.aviso') || vista.querySelector('h1');
+  if (foco) { foco.setAttribute('tabindex', '-1'); foco.focus(); }
+}
+
+function fichasVetados(gente, ids) {
+  var caja = el('span', {class: 'vetados'}, [el('span', {texto: tr('🚫 No le puede tocar:')})]);
+  ids.forEach(function (id) {
+    var p = gente.findIndex(function (g) { return g.id === id; });
+    if (p >= 0) { caja.appendChild(el('span', {class: 'ficha'}, [monigote(p, true), el('span', {texto: gente[p].nombre})])); }
+  });
+  return caja;
+}
+
+function tarjetaEnlace(primeraVez) {
+  var enlace = enlaceAdmin(codigo);
+  var a = el('p', {class: 'aviso', role: 'status'});
+  var campo = el('input', {readonly: 'readonly', 'aria-label': tr('Tu enlace para organizar')});
+  campo.value = enlace;
+  return el('div', {class: 'tarjeta'}, [
+    el('h2', {texto: tr('Tu enlace para organizar')}),
+    el('p', {class: 'tenue pequeno', texto: tr('Guárdalo (por ejemplo, mándatelo a ti mismo): con él vuelves a este panel desde otro móvil u ordenador, o si se borran los datos del navegador. No lo compartas: quien lo tenga puede organizar este amigo invisible.')}),
+    campo,
+    el('button', {class: 'principal', texto: tr('Copiar el enlace'), onclick: function () { copiar(enlace, a); }}),
+    primeraVez ? el('button', {texto: tr('Ya lo he guardado'), onclick: function () { recordarAdmin(codigo, {guardado: true}); verPanel(); }}) : null,
+    a
+  ]);
+}
+
+function verLoMio() {
+  var mia = mias()[codigo];
+  if (!mia) { verPanel(); return; }
+  vista.replaceChildren(el('p', {class: 'tenue', texto: tr('Cargando…')}));
+  pide({accion: 'mio', codigo: codigo, id: mia.id, token: mia.token}).then(function (r) {
+    if (r.ok) { mioVista(r, mia); } else { guardarMia(codigo, null); verPanel(errorDe(r), true); }
+  });
+}
+
+function invitarVista(s, enlace) {
+  var a = el('p', {class: 'aviso', role: 'status'});
+  var mensaje = tr('¡Apúntate a nuestro amigo invisible «{0}»! {1}', s.nombre, enlace);
+  var dibujoQr;
+  try { dibujoQr = qrSvg(enlace, tr('Código QR para apuntarse a {0}', s.nombre)); } catch (e) { dibujoQr = null; }
+  vista.replaceChildren(el('div', {class: 'tarjeta centro'}, [
+    el('h1', {texto: s.nombre}),
+    dibujoQr,
+    el('p', {class: 'codigo-grande', texto: tr('Código: {0}', s.codigo)}),
+    el('p', {class: 'tenue pequeno', texto: tr('Que lo escaneen con la cámara del móvil. Si tienen la aplicación, se abre en ella; si no, pueden apuntarse desde la página o descargarla.')}),
+    navigator.share ? el('button', {class: 'principal', texto: tr('Compartir el enlace'), onclick: function () {
+      navigator.share({text: mensaje}).catch(function () { /* cancelado */ });
+    }}) : null,
+    el('a', {class: 'boton' + (navigator.share ? '' : ' principal'), target: '_blank', rel: 'noopener',
+      href: 'https://wa.me/?text=' + encodeURIComponent(mensaje), texto: tr('Mandarlo por WhatsApp')}),
+    el('button', {texto: tr('Copiar el enlace'), onclick: function () { copiar(enlace, a); }}),
+    a,
+    el('button', {texto: tr('Volver al panel'), onclick: function () { verPanel(); }})
+  ]));
+}
+
+function personaVista(x, gente, sorteada) {
+  var a = el('p', {class: 'aviso', role: 'status'});
+  var marcas = [];
+  var alReves = casilla(tr('Lo mismo al revés (lo normal en parejas y hermanos)'), true);
+  var cuerpo = [el('h1', {}, [monigote(gente.indexOf(x), true), document.createTextNode(' ' + x.nombre)])];
+  if (!sorteada) {
+    cuerpo.push(el('p', {class: 'tenue', texto: tr('No le puede tocar:')}));
+    gente.forEach(function (otro, i) {
+      if (otro.id === x.id) { return; }
+      var c = el('input', {type: 'checkbox'});
+      c.checked = (x.excluye || []).indexOf(otro.id) >= 0;
+      marcas.push({input: c, id: otro.id});
+      cuerpo.push(el('label', {class: 'casilla'}, [c, monigote(i, true), el('span', {texto: otro.nombre})]));
+    });
+    if (!marcas.length) { cuerpo.push(el('p', {class: 'tenue', texto: tr('Aún no hay nadie más apuntado.')})); }
+    else { cuerpo.push(alReves.caja); }
+  }
+  var guardar = el('button', {class: 'principal', texto: sorteada ? tr('Reenviarle su correo') : tr('Guardar')});
+  guardar.onclick = function () {
+    ocupado(guardar, true);
+    if (sorteada) {
+      pide({accion: 'reenviar', codigo: codigo, admin: adminDe(codigo), id: x.id}).then(function (r) {
+        ocupado(guardar, false);
+        if (r.ok && !(r.fallos && r.fallos.length)) { verPanel(tr('Correo reenviado a {0}.', x.nombre)); }
+        else { aviso(a, r.ok ? tr('No se ha podido mandar el correo. Puede que su dirección esté mal: que se apunte otra vez.') : errorDe(r), 'mal'); }
+      });
+      return;
+    }
+    pide({accion: 'excluir', codigo: codigo, admin: adminDe(codigo), id: x.id, mutuo: alReves.input.checked,
+          excluye: marcas.filter(function (m) { return m.input.checked; }).map(function (m) { return m.id; })}).then(function (r) {
+      ocupado(guardar, false);
+      if (r.ok) { verPanel(tr('Guardado.')); } else { aviso(a, errorDe(r), 'mal'); }
+    });
+  };
+  cuerpo.push(guardar);
+  if (!sorteada) {
+    cuerpo.push(el('button', {texto: tr('Quitar de este amigo invisible'), onclick: function () {
+      if (!confirm(tr('¿Quitar a {0}?', x.nombre) + '\n\n' + tr('Se borran su nombre, su correo y su idea de regalo de este amigo invisible.'))) { return; }
+      pide({accion: 'quitar', codigo: codigo, admin: adminDe(codigo), id: x.id}).then(function (r) {
+        if (r.ok) { verPanel(); } else { aviso(a, errorDe(r), 'mal'); }
+      });
+    }}));
+  }
+  cuerpo.push(a, el('button', {texto: tr('Volver al panel'), onclick: function () { verPanel(); }}));
+  vista.replaceChildren(el('div', {class: 'tarjeta'}, cuerpo));
+}
+
+function confirmarSorteo(gente, confirmados, repetir) {
+  if (confirmados < 3) { verPanel(tr('Hacen falta al menos tres personas con el correo confirmado.'), true); return; }
+  var fuera = gente.filter(function (x) { return !x.confirmado; }).map(function (x) { return x.nombre; });
+  var texto = (repetir ? tr('Se hace un sorteo nuevo y a los {0} les llega otro correo que dice que vale el último.', confirmados)
+      : tr('Entran los {0} confirmados y a cada uno le llega un correo con su amigo invisible.', confirmados))
+      + (fuera.length ? tr('\n\nSe quedan fuera, porque no han confirmado su correo: {0}.', fuera.join(', ')) : '')
+      + tr('\n\nEl reparto queda bloqueado. Si lo necesitas, podrás desbloquearlo sin que se enteren.');
+  if (!confirm((repetir ? tr('¿Repetir el sorteo?') : tr('¿Hacer el sorteo?')) + '\n\n' + texto)) { return; }
+  vista.replaceChildren(el('p', {class: 'tenue', texto: tr('Un momento…')}));
+  pide({accion: 'sortear', codigo: codigo, admin: adminDe(codigo), repetir: repetir}).then(function (r) {
+    if (!r.ok) { verPanel(errorDe(r), true); return; }
+    if (r.fallos && r.fallos.length) {
+      verPanel(tr('Sorteo hecho, pero no se ha podido mandar el correo a: {0}. Tócalos en la lista para reenviarlo.', r.fallos.join(', ')), true);
+    } else {
+      verPanel(tr('¡Sorteo hecho! A cada uno le ha llegado su correo.'));
+    }
+  });
+}
+
+function verReparto(gente) {
+  vista.replaceChildren(el('p', {class: 'tenue', texto: tr('Cargando…')}));
+  pide({accion: 'revelar', codigo: codigo, admin: adminDe(codigo)}).then(function (r) {
+    if (!r.ok) { verPanel(errorDe(r), true); return; }
+    var pos = function (id) { return Math.max(0, gente.findIndex(function (g) { return g.id === id; })); };
+    var caja = el('div', {class: 'tarjeta'}, [el('h1', {texto: tr('Quién le regala a quién')})]);
+    (r.reparto || []).forEach(function (q) {
+      var fila = el('div', {class: 'reparto', role: 'listitem', 'aria-label': tr('{0} le regala a {1}', q.deNombre, q.aNombre)}, [
+        monigote(pos(q.de), true), el('span', {texto: q.deNombre, 'aria-hidden': 'true'}),
+        el('b', {texto: '🎁→', 'aria-hidden': 'true'}),
+        monigote(pos(q.a), true), el('span', {texto: q.aNombre, 'aria-hidden': 'true'})
+      ]);
+      caja.appendChild(fila);
+    });
+    caja.setAttribute('role', 'list');
+    vista.replaceChildren(caja, el('button', {texto: tr('Cerrar'), onclick: function () { verPanel(); }}));
+  });
+}
+
+function editarSesionVista(s) {
+  var campos = [['nombre', tr('Nombre'), 60], ['presupuesto', tr('Presupuesto'), 40], ['fecha', tr('Fecha'), 40], ['mensaje', tr('Normas o mensaje'), 600]];
+  var a = el('p', {class: 'aviso', role: 'status'});
+  var caja = el('div', {class: 'tarjeta'}, [el('h1', {texto: tr('Datos del amigo invisible')})]);
+  var entradas = {};
+  campos.forEach(function (c) {
+    var e = el(c[0] === 'mensaje' ? 'textarea' : 'input', {id: 'e' + c[0], maxlength: String(c[2])});
+    e.value = s[c[0]] || '';
+    entradas[c[0]] = e;
+    caja.appendChild(el('label', {for: 'e' + c[0], texto: c[1]}));
+    caja.appendChild(e);
+  });
+  var guardar = el('button', {class: 'principal', texto: tr('Guardar')});
+  guardar.onclick = function () {
+    var p = {accion: 'ajustar', codigo: codigo, admin: adminDe(codigo)};
+    Object.keys(entradas).forEach(function (k) { p[k] = entradas[k].value; });
+    ocupado(guardar, true);
+    pide(p).then(function (r) {
+      ocupado(guardar, false);
+      if (r.ok) { verPanel(tr('Guardado.')); } else { aviso(a, errorDe(r), 'mal'); }
+    });
+  };
+  caja.appendChild(guardar);
+  caja.appendChild(a);
+  caja.appendChild(el('button', {texto: tr('Cancelar'), onclick: function () { verPanel(); }}));
+  vista.replaceChildren(caja);
+  entradas.nombre.focus();
+}
+
+// ------------------------------------------------------------------ QR
+// El mismo generador que Qr.java (modo de bytes, corrección M, versiones 1 a 10), pasado a JavaScript.
+function qrModulos(texto) {
+  var ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BLOQUES = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  var datos = Array.from(new TextEncoder().encode(texto));
+  var totales = function (v) {
+    var r = (16 * v + 128) * v + 64;
+    if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) { r -= 36; } }
+    return Math.floor(r / 8);
+  };
+  var utiles = function (v) { return totales(v) - ECC[v] * BLOQUES[v]; };
+  var v = 1;
+  while (v <= 10 && 4 + (v < 10 ? 8 : 16) + datos.length * 8 > utiles(v) * 8) { v++; }
+  if (v > 10) { throw new Error('demasiado largo'); }
+  var lado = v * 4 + 17, negro = [], fijo = [];
+  for (var i = 0; i < lado; i++) { negro.push(new Array(lado).fill(false)); fijo.push(new Array(lado).fill(false)); }
+  var poner = function (x, y, n) { negro[y][x] = n; fijo[y][x] = true; };
+  var por = function (x, y) {
+    var z = 0;
+    for (var k = 7; k >= 0; k--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> k) & 1) * x; }
+    return z;
+  };
+  var formato = function (m) {
+    var resto = m;
+    for (var k = 0; k < 10; k++) { resto = (resto << 1) ^ ((resto >>> 9) * 0x537); }
+    var bits = (m << 10 | resto) ^ 0x5412;
+    var b = function (k) { return ((bits >>> k) & 1) !== 0; };
+    for (k = 0; k <= 5; k++) { poner(8, k, b(k)); }
+    poner(8, 7, b(6)); poner(8, 8, b(7)); poner(7, 8, b(8));
+    for (k = 9; k < 15; k++) { poner(14 - k, 8, b(k)); }
+    for (k = 0; k < 8; k++) { poner(lado - 1 - k, 8, b(k)); }
+    for (k = 8; k < 15; k++) { poner(8, lado - 15 + k, b(k)); }
+    poner(8, lado - 8, true);
+  };
+  // Partes fijas: temporización, localizadores, alineación, formato y versión.
+  for (i = 0; i < lado; i++) { poner(6, i, i % 2 === 0); poner(i, 6, i % 2 === 0); }
+  [[3, 3], [lado - 4, 3], [3, lado - 4]].forEach(function (c) {
+    for (var dy = -4; dy <= 4; dy++) {
+      for (var dx = -4; dx <= 4; dx++) {
+        var d = Math.max(Math.abs(dx), Math.abs(dy)), xx = c[0] + dx, yy = c[1] + dy;
+        if (xx >= 0 && xx < lado && yy >= 0 && yy < lado) { poner(xx, yy, d !== 2 && d !== 4); }
+      }
+    }
+  });
+  var pos = [];
+  if (v > 1) {
+    var n = Math.floor(v / 7) + 2, paso = Math.floor((v * 4 + n * 2 + 1) / (n * 2 - 2)) * 2;
+    pos = new Array(n);
+    pos[0] = 6;
+    for (var j = n - 1, p = lado - 7; j >= 1; j--, p -= paso) { pos[j] = p; }
+  }
+  for (i = 0; i < pos.length; i++) {
+    for (j = 0; j < pos.length; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === pos.length - 1) || (i === pos.length - 1 && j === 0)) { continue; }
+      for (var dy2 = -2; dy2 <= 2; dy2++) {
+        for (var dx2 = -2; dx2 <= 2; dx2++) { poner(pos[i] + dx2, pos[j] + dy2, Math.max(Math.abs(dx2), Math.abs(dy2)) !== 1); }
+      }
+    }
+  }
+  formato(0);
+  if (v >= 7) {
+    var rv = v;
+    for (i = 0; i < 12; i++) { rv = (rv << 1) ^ ((rv >>> 11) * 0x1F25); }
+    var bv = v << 12 | rv;
+    for (i = 0; i < 18; i++) {
+      var bit = ((bv >>> i) & 1) !== 0, aa = lado - 11 + i % 3, cc = Math.floor(i / 3);
+      poner(aa, cc, bit); poner(cc, aa, bit);
+    }
+  }
+  // Datos: modo de bytes, longitud, bytes, terminador y relleno.
+  var capacidad = utiles(v), bytes = new Array(capacidad).fill(0), bitPos = 0;
+  var escribir = function (valor, cuantos) {
+    for (var k = cuantos - 1; k >= 0; k--) {
+      if (((valor >>> k) & 1) !== 0) { bytes[bitPos >>> 3] |= 0x80 >>> (bitPos & 7); }
+      bitPos++;
+    }
+  };
+  escribir(4, 4);
+  escribir(datos.length, v < 10 ? 8 : 16);
+  datos.forEach(function (b) { escribir(b, 8); });
+  escribir(0, Math.min(4, capacidad * 8 - bitPos));
+  bitPos = Math.ceil(bitPos / 8) * 8;
+  for (var relleno = 0xEC; bitPos < capacidad * 8; relleno ^= 0xEC ^ 0x11) { escribir(relleno, 8); }
+  // Corrección de errores Reed-Solomon por bloques, intercalados.
+  var nb = BLOQUES[v], ecc = ECC[v], total = totales(v), cortos = nb - total % nb, largoCorto = Math.floor(total / nb);
+  var divisor = new Array(ecc).fill(0);
+  divisor[ecc - 1] = 1;
+  var raiz = 1;
+  for (i = 0; i < ecc; i++) {
+    for (j = 0; j < ecc; j++) { divisor[j] = por(divisor[j], raiz); if (j + 1 < ecc) { divisor[j] ^= divisor[j + 1]; } }
+    raiz = por(raiz, 2);
+  }
+  var partes = [], k2 = 0;
+  for (i = 0; i < nb; i++) {
+    var cuantos = largoCorto - ecc + (i < cortos ? 0 : 1);
+    var dat = bytes.slice(k2, k2 + cuantos);
+    k2 += cuantos;
+    var resto = new Array(ecc).fill(0);
+    dat.forEach(function (b) {
+      var factor = (b ^ resto[0]) & 0xFF;
+      resto.shift();
+      resto.push(0);
+      for (var q = 0; q < ecc; q++) { resto[q] ^= por(divisor[q], factor); }
+    });
+    var bloque = new Array(largoCorto + 1).fill(0);
+    for (j = 0; j < cuantos; j++) { bloque[j] = dat[j]; }
+    for (j = 0; j < ecc; j++) { bloque[bloque.length - ecc + j] = resto[j]; }
+    partes.push(bloque);
+  }
+  var todo = [];
+  for (i = 0; i < largoCorto + 1; i++) {
+    for (j = 0; j < nb; j++) { if (i !== largoCorto - ecc || j >= cortos) { todo.push(partes[j][i]); } }
+  }
+  var ib = 0;
+  for (var derecha = lado - 1; derecha >= 1; derecha -= 2) {
+    if (derecha === 6) { derecha = 5; }
+    for (var vert = 0; vert < lado; vert++) {
+      for (j = 0; j < 2; j++) {
+        var x = derecha - j, subiendo = ((derecha + 1) & 2) === 0, y = subiendo ? lado - 1 - vert : vert;
+        if (!fijo[y][x] && ib < todo.length * 8) { negro[y][x] = ((todo[ib >>> 3] >>> (7 - (ib & 7))) & 1) !== 0; ib++; }
+      }
+    }
+  }
+  var mascara = function (m) {
+    for (var yy = 0; yy < lado; yy++) {
+      for (var xx = 0; xx < lado; xx++) {
+        if (fijo[yy][xx]) { continue; }
+        var c;
+        switch (m) {
+          case 0: c = (xx + yy) % 2 === 0; break;
+          case 1: c = yy % 2 === 0; break;
+          case 2: c = xx % 3 === 0; break;
+          case 3: c = (xx + yy) % 3 === 0; break;
+          case 4: c = (Math.floor(xx / 3) + Math.floor(yy / 2)) % 2 === 0; break;
+          case 5: c = xx * yy % 2 + xx * yy % 3 === 0; break;
+          case 6: c = (xx * yy % 2 + xx * yy % 3) % 2 === 0; break;
+          default: c = ((xx + yy) % 2 + xx * yy % 3) % 2 === 0;
+        }
+        if (c) { negro[yy][xx] = !negro[yy][xx]; }
+      }
+    }
+  };
+  var penalizacion = function () {
+    var pn = 0;
+    for (var pasada = 0; pasada < 2; pasada++) {
+      for (var a1 = 0; a1 < lado; a1++) {
+        var racha = 0, color = false, marca = 0;
+        for (var b1 = 0; b1 < lado; b1++) {
+          var nn = pasada === 0 ? negro[a1][b1] : negro[b1][a1];
+          if (b1 > 0 && nn === color) { racha++; } else { if (racha >= 5) { pn += racha - 2; } color = nn; racha = 1; }
+          marca = ((marca << 1) | (nn ? 1 : 0)) & 0x7FF;
+          if (b1 >= 10 && (marca === 0x5D0 || marca === 0x05D)) { pn += 40; }
+        }
+        if (racha >= 5) { pn += racha - 2; }
+      }
+    }
+    var negros = 0;
+    for (var y1 = 0; y1 < lado; y1++) {
+      for (var x1 = 0; x1 < lado; x1++) {
+        if (negro[y1][x1]) { negros++; }
+        if (x1 < lado - 1 && y1 < lado - 1) {
+          var c1 = negro[y1][x1];
+          if (c1 === negro[y1][x1 + 1] && c1 === negro[y1 + 1][x1] && c1 === negro[y1 + 1][x1 + 1]) { pn += 3; }
+        }
+      }
+    }
+    var tot = lado * lado, kk = Math.floor((Math.abs(negros * 20 - tot * 10) + tot - 1) / tot) - 1;
+    return pn + Math.max(0, kk) * 10;
+  };
+  var mejor = Infinity, elegida = 0;
+  for (var m = 0; m < 8; m++) {
+    mascara(m); formato(m);
+    var pm = penalizacion();
+    if (pm < mejor) { mejor = pm; elegida = m; }
+    mascara(m);
+  }
+  mascara(elegida);
+  formato(elegida);
+  return {lado: lado, version: v, mascara: elegida, negro: function (x, y) { return negro[y][x]; }};
+}
+
+function qrSvg(texto, titulo) {
+  var q = qrModulos(texto), margen = 4, n = q.lado + margen * 2, d = '';
+  for (var y = 0; y < q.lado; y++) {
+    for (var x = 0; x < q.lado; x++) { if (q.negro(x, y)) { d += 'M' + (x + margen) + ' ' + (y + margen) + 'h1v1h-1z'; } }
+  }
+  var s = document.createElementNS(NS, 'svg');
+  s.setAttribute('class', 'qr');
+  s.setAttribute('viewBox', '0 0 ' + n + ' ' + n);
+  s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', titulo);
+  s.setAttribute('shape-rendering', 'crispEdges');
+  var fondo = document.createElementNS(NS, 'rect');
+  fondo.setAttribute('width', n);
+  fondo.setAttribute('height', n);
+  fondo.setAttribute('fill', '#fff');
+  var p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', d);
+  p.setAttribute('fill', '#000');
+  s.appendChild(fondo);
+  s.appendChild(p);
+  return s;
 }
 
 function prepararIdioma() {
