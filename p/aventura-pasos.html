@@ -23,7 +23,7 @@
 </nav>
 </div>
 </header>
-<main id="contenido" class="proyecto" data-fecha="2026-11-30">
+<main id="contenido" class="proyecto" data-fecha="2026-12-01">
 <section class="heroe heroe-proyecto" aria-labelledby="t-proyecto">
 <div class="ancho heroe-dos">
 <div>
@@ -45,9 +45,9 @@
 <dl class="datos datos-ficha">
 <div><dt>Etapa</dt><dd>Etapa 2: seguir la guía y avanzar en el juego</dd></div>
 <div><dt>Empezó</dt><dd>20 de noviembre de 2026</dd></div>
-<div><dt>Último movimiento</dt><dd>30 de noviembre de 2026</dd></div>
-<div><dt>Tamaño</dt><dd>11.740 líneas en 36 archivos de código</dd></div>
-<div><dt>Cambios guardados en git</dt><dd>42</dd></div>
+<div><dt>Último movimiento</dt><dd>1 de diciembre de 2026</dd></div>
+<div><dt>Tamaño</dt><dd>11.985 líneas en 37 archivos de código</dd></div>
+<div><dt>Cambios guardados en git</dt><dd>43</dd></div>
 </dl>
 <nav class="indice" aria-label="Apartados de esta página"><ul><li><a href="#corto">En corto</a></li><li><a href="#esquema">Cómo está hecho</a></li><li><a href="#muestra">Una muestra de ejecución</a></li><li><a href="#siguiente">Siguiente paso</a></li><li><a href="#versiones">Versiones</a></li><li><a href="#etapas">Etapas</a></li><li><a href="#hecho">Qué hay hecho</a></li><li><a href="#pendiente">Qué falta</a></li><li><a href="#lecciones">Lecciones aprendidas</a></li><li><a href="#diario">Diario</a></li><li><a href="#retomar">Memoria para retomar</a></li><li><a href="#relacionados">Proyectos relacionados</a></li><li><a href="#claude">Texto para retomarlo con Claude</a></li></ul></nav>
 <section id="corto" aria-labelledby="t-corto" class="texto">
@@ -113,7 +113,16 @@
 </section>
 <section id="versiones" aria-labelledby="t-versiones">
 <h2 id="t-versiones">Versiones</h2>
-<p class="nota">Sale una versión nueva cada vez que el programa supera un atasco grande. Cada una cuenta qué pasaba y qué se añadió para que no vuelva a pasar.</p><ol class="diario versiones"><li><time datetime="2026-11-30">30 de noviembre de 2026</time><h3>Versión 1.6: Ventana de tiempo, camino dictado por la guía y salto limpio</h3><p><strong>Los atascos.</strong> Larry 3, dos seguidos. En el paso 91 («throw panties on stage», 100 puntos) el juego solo acepta la orden durante los instantes en que el bailarín está en el escenario, y el programa tecleaba tarde. En el paso 95 («drink water») hay un laberinto de bambú que es siempre la misma sala redibujada: el mapa de salas no sirve, la guía da el camino como una lista de rumbos, y el programa ni encontraba la entrada.</p>
+<p class="nota">Sale una versión nueva cada vez que el programa supera un atasco grande. Cada una cuenta qué pasaba y qué se añadió para que no vuelva a pasar.</p><ol class="diario versiones"><li><time datetime="2026-12-01">1 de diciembre de 2026</time><h3>Versión 1.7: Beber en la orilla, suelos que matan y partida sin salida</h3><p><strong>El atasco.</strong> Larry 3, al salir del laberinto de bambú. Hay que beber del arroyo antes de seguir. El programa no encontró desde dónde, dio el paso por hecho por error y guardó la partida con la sed ya en marcha: desde esa partida el personaje moría de sed hiciera lo que hiciera, y el programa culpaba a la orden de cada paso.</p>
+<p><strong>Mecánicas generales que se añaden</strong> (fichas en MECANICAS.md):</p>
+<ul>
+<li>Tocar un suelo sin pisarlo. El juego pedía tocar el agua con la base del personaje sin meter los pies. El programa prueba ahora sitios pegados a la raya entre dos suelos, llegando sin pisar el otro, y empieza por los más cercanos a lo que nombra la orden.</li>
+<li>Suelos que matan. Si ir a uno de esos sitios acaba en muerte, apunta ese suelo en la sala y no lo prueba más; esa muerte no cuenta contra el paso.</li>
+<li>Partida guardada sin salida. Si desde la misma partida el personaje muere en tres pasos distintos, vuelve a la partida anterior y rehace el tramo, camino dictado incluido.</li>
+<li>«Hay que acercarse» o «todavía» no es «ya está hecho». Corregidos tres casos en los que un paso se daba por cumplido sin estarlo.</li>
+</ul>
+<p><strong>Comprobado en el juego.</strong> El programa reconoció por sí solo la partida sin salida, volvió a la de antes del laberinto, lo cruzó otra vez, bebió en la orilla (42 puntos), bajó el barranco, subió al árbol, cogió los cocos y las plantas, tejió la cuerda y la lanzó. La partida va por 3038 puntos, en el paso 105 de 132. Hicieron falta cuatro partidas de prueba.</p>
+<p><strong>Pendiente y avisos.</strong> Aprender cada suelo que mata cuesta una muerte, y los caminos corrientes aún pueden cruzar un suelo peligroso. Entre pruebas se retocaron a mano apuntes de la partida: a qué paso pertenece el camino del laberinto, y dos pasos que habían quedado apuntados como cumplidos sin estarlo.</p></li><li><time datetime="2026-11-30">30 de noviembre de 2026</time><h3>Versión 1.6: Ventana de tiempo, camino dictado por la guía y salto limpio</h3><p><strong>Los atascos.</strong> Larry 3, dos seguidos. En el paso 91 («throw panties on stage», 100 puntos) el juego solo acepta la orden durante los instantes en que el bailarín está en el escenario, y el programa tecleaba tarde. En el paso 95 («drink water») hay un laberinto de bambú que es siempre la misma sala redibujada: el mapa de salas no sirve, la guía da el camino como una lista de rumbos, y el programa ni encontraba la entrada.</p>
 <p><strong>Mecánicas generales que se añaden</strong> (fichas en MECANICAS.md):</p>
 <ul>
 <li>Una orden que solo vale en un momento corto de la escena. Si un paso falla justo después de otro que arrancó una escena, el programa sospecha de una ventana de tiempo: vuelve a la partida guardada de antes, juega esos pasos a la velocidad de verdad y teclea la orden pegada a la anterior.</li>
