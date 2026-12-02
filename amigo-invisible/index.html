@@ -47,6 +47,7 @@
   button:disabled { opacity: .55; cursor: wait; }
   .cantidades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
   .cantidades a.boton { margin-top: 0; padding: 14px 6px; }
+  [tabindex="-1"]:focus { outline: none; }
   .aviso { min-height: 1.5em; margin-top: 10px; }
   .aviso.mal { color: var(--mal); }
   .aviso.bien { color: var(--bien); }
@@ -176,7 +177,7 @@ function textosFijos() {
 }
 
 // Dirección del servidor (Google Apps Script). La pone servidor/PUBLICAR.md al publicarlo.
-var SERVIDOR = 'https://script.google.com/macros/s/AKfycbz6ClrdF3CnW03j3M8hYJgRzJurqmBmgGCw4onFpUObUBk0SxZgo8y5NvKE9HWtLH8CpA/exec';
+var SERVIDOR = '';
 var APK = 'https://em3ge.github.io/amigo-invisible/misteryfriend.apk';
 var PAQUETE = 'io.github.em3ge.amigoinvisible';
 // Donaciones: fuera de la app de Google Play (sus normas no dejan enlazar pagos de fuera).
@@ -849,7 +850,7 @@ function pintarPanel(r, texto, mal) {
   partes.push(mas);
   partes.push(el('p', {class: 'centro'}, [el('a', {href: '?', texto: tr('Mis amigos invisibles'), class: 'tenue pequeno'})]));
   vista.replaceChildren.apply(vista, partes);
-  var foco = vista.querySelector('.aviso') || vista.querySelector('h1');
+  var foco = vista.querySelector('.aviso:not(:empty)') || vista.querySelector('h1');
   if (foco) { foco.setAttribute('tabindex', '-1'); foco.focus(); }
 }
 
