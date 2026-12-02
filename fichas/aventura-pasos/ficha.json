@@ -3,7 +3,7 @@
  "lema": "Un programa que resuelve solo cualquier aventura gráfica de ScummVM a partir de sus guías, aprendiendo cada juego sobre la marcha.",
  "estado": "activo",
  "inicio": "2026-11-20",
- "ultima_actividad": "2026-12-01",
+ "ultima_actividad": "2026-12-02",
  "avance": 70,
  "avance_nota": "Estimación. Etapas 1 y 2 terminadas: el programa ha llegado al final del juego de prueba, pero no de un tirón ni desde cero.",
  "etapa_actual": "Etapa 3: terminar el juego de prueba de un tirón",
@@ -24,7 +24,7 @@
   "Tiene dos modos. Aprender es el de siempre: sigue la guía y descubre cómo se hace cada paso. Reproducir quiere jugar la partida desde el principio hasta donde llega lo aprendido; está escrito pero todavía no sirve, porque hasta el 25 de noviembre no se guardaba la historia real de la partida. Desde ese día se guarda.",
   "Desde la versión 1.1 se trabaja por atascos. Cuando el programa no sale de un paso deja escrito un expediente con todo lo que sabe; con él se busca el caso general que no estaba contemplado, se programa, se prueba en el juego y sale una versión nueva que cuenta el porqué. Lo aprendido queda en una biblioteca de mecánicas."
  ],
- "siguiente_paso": "En Larry 2, seguir al hombre del plató por la puerta de la sala de espera: el plan no recoge ese paso. Después, probar la app del compañero en un teléfono y la partida entera de Larry 3 desde cero.",
+ "siguiente_paso": "En Larry 2, encontrar el punto de la tienda de ropa desde el que se coge el bañador: pagarlo da el cambio del billete de un millón. Después, probar la app del compañero en un teléfono y la partida entera de Larry 3 desde cero.",
  "etapas": [
   {
    "nombre": "Etapa 1: mapa, movimiento y no atascarse",
@@ -43,8 +43,8 @@
   },
   {
    "nombre": "Etapa 4: probarlo con otro juego",
-   "estado": "pendiente",
-   "detalle": "Comprobar que de verdad es genérico con una aventura distinta, y después con juegos de otros motores de ScummVM."
+   "estado": "en curso",
+   "detalle": "Larry 2, del mismo motor, va por 63 puntos y 11 pasos logrados de 152. Faltan juegos de otros motores de ScummVM."
   }
  ],
  "hecho": [
@@ -116,6 +116,10 @@
   {
    "fecha": "2026-12-01",
    "texto": "Tras el laberinto el personaje moría de sed una y otra vez: el programa no había encontrado desde dónde beber del arroyo y había guardado la partida con la sed en marcha. Versión 1.7: colocarse en la raya entre dos suelos (tocar el agua sin pisarla), apuntar los suelos que matan y reconocer una partida guardada sin salida para volver a la anterior. Después se descubrió una trampa involuntaria: el atajo de andar dejó al personaje al otro lado de un barranco sin cruzarlo. Se deshizo ese avance y se repitió bien. Versión 1.8: el atajo solo vale por suelos ya pisados, y si los puntos suben con una orden que la guía se salta, se teclea después la del paso. El programa ata la cuerda, rasga el vestido, cruza el barranco, espanta al cerdo y mueve el tronco. La partida queda en el paso 111, con 3268 puntos y 43 salas. De madrugada, dos versiones más. La 1.9: el juego ofrece una tecla para saltarse la bajada por el río, que es una prueba de reflejos, y el programa la pulsa. La 1.10: la guía acaba con una indicación de andar y el plan traía detrás una lista de repaso tomada por pasos. El programa anda al este y el juego contesta que se ha ganado la partida: 3828 puntos de 4000, 46 salas. Por la mañana y el mediodía, el segundo juego. Se añade la partida nueva (empezar desde el principio conservando lo aprendido) y una lista de juegos en la ventana, con icono y círculo de avance. Larry 2 destapa fallos que el primero no enseñaba: la protección de copia, los buscadores que ya no contestan, pasos apuntados en salas imposibles, el personaje encerrado en una tienda por coger sin pagar y preguntas en serie. Versión 1.11: Larry 2 compra el billete de lotería, lo entrega en el estudio repitiendo los números que le dictan y llega a la sala de espera, con 17 puntos. Por la tarde, versión 1.12: la 1.11 había metido un fallo que devolvió Larry 2 a una partida ya descartada; corregido, con la regla de esperar en las salas a las que lleva el propio juego. Y arranca la versión móvil: un modo compañero en el ordenador y una app Android para hablarle."
+  },
+  {
+   "fecha": "2026-12-02",
+   "texto": "Versión 1.13. Larry 2 sale del estudio de televisión: el programa se sienta antes de esperar, ve la puerta que se abre y gana la lotería. De 44 a 63 puntos, sin IA. Siguiente atasco a la vista: coger el bañador en la tienda de ropa."
   }
  ],
  "lecciones": [
@@ -592,6 +596,12 @@
    "fecha": "2026-12-01",
    "titulo": "No volver a una partida descartada, esperar en las escenas y el primer compañero",
    "texto": "**El atasco.** Larry 2 volvió al mismo sitio del que la versión 1.11 lo había sacado. La culpa fue de esa misma versión: la regla del encierro saltó en la sala de espera del estudio, que no tiene puertas porque de ahí saca el propio juego, y al volver atrás eligió la partida guardada de la tienda, la que ya se había descartado por no tener salida.\n\n**Mecánicas generales que se añaden o corrigen** (fichas en MECANICAS.md):\n\n- Una partida guardada que se dejó por no tener salida queda marcada y no se vuelve a usar.\n- Una sala a la que llevó el propio juego no cuenta como encierro.\n- En una sala así se espera antes de buscar puertas o de levantar al personaje: tocarlo rompe la escena.\n- Un paso apuntado como «ir a una sala» cuyo motivo es una acción se hace como una orden.\n- «La partida igual que ahora» cuenta también lo que el juego ha dicho en la sala.\n\nTambién en esta versión, sin probar con un teléfono: el modo compañero (el programa atiende a un jugador que habla desde el móvil, traduce lo que dice a órdenes del juego, cuenta lo que pasa y da pistas) y la primera app Android para usarlo.\n\n**Comprobado en el juego.** En Larry 2 el programa ya no retrocede: se queda en la sala de espera, se sienta en el banco, viene el hombre del plató y lo llama. Queda con 18 puntos, en la sala de espera.\n\n**Pendiente y avisos.** No pasa de ahí. La guía dice que hay que seguir al hombre por la puerta de la izquierda; el plan no recoge ese paso y, probando las puertas después de esperar, ninguna dejó pasar. Es el siguiente atasco. Los apuntes de Larry 2 se devolvieron a mano a como estaban en la versión 1.11, y se marcó a mano como descartada la partida guardada de la tienda."
+  },
+  {
+   "numero": "1.13",
+   "fecha": "2026-12-02",
+   "titulo": "Esperar como pide la guía y seguir la puerta que se abre",
+   "texto": "**El atasco.** Larry 2, sala de espera del estudio, 44 puntos. El programa se rendía en el paso 31 de 152, el de la barbería, pero el fallo estaba en el 18, «sentarse de nuevo». Lo había intentado antes de jugarse el concurso de citas, y al volver del concurso el personaje se quedó de pie. El juego no sigue hasta que se sienta, y el programa esperaba de pie.\n\n**Mecánicas generales que se añaden o corrigen** (fichas en MECANICAS.md):\n\n- Esperar como la guía pide. Si la guía dice «haz esto y espera» en la sala y el personaje anda suelto, primero hace eso, tal como le salió la otra vez.\n- El juego habla durante la espera y no se lleva al personaje: suele haber abierto un paso. El programa deja la postura y busca las salas que faltan.\n- El suelo se vuelve a mirar tras un cambio. Lo que ahora se puede pisar y antes no, se prueba lo primero.\n- Una escena que el juego ya jugó por otro camino no queda pendiente.\n- Al explorar, si se entra en una escena donde el juego espera que se teclee algo, se deja de explorar y sigue la guía.\n- La caja de teclear órdenes se reconoce aunque el programa haya mirado dónde está entre medias. Y una salida ya probada solo se salta si la partida está exactamente igual.\n\n**Comprobado en el juego.** Sin IA y sin tocar a mano los apuntes de la partida, el programa se sentó, esperó, oyó a la mujer, se levantó, vio la puerta recién abierta, ganó la lotería y salió del estudio: de 44 a 63 puntos. Hicieron falta dos pruebas: en la primera no vio la puerta. Para la segunda se devolvieron los datos de la partida a como estaban antes de la primera. Después el programa volvió a andar por la ciudad y entró en la barbería, la tienda de ropa y la farmacia.\n\n**Pendiente y avisos.** Lo de dejar de explorar en una escena y lo de la caja de órdenes no han salido en estas pruebas: están sin comprobar en el juego. El siguiente atasco ya se ve: en la tienda de ropa no encuentra el punto desde el que coger el bañador, y sin comprarlo no tiene cambio del billete de un millón. Además, al repescar pasos se adelanta a la farmacia y coge la crema sin poder pagarla, que es una trampa conocida; la partida guardada es anterior a eso. Queda con 63 puntos y 11 pasos logrados de 152."
   }
  ]
 }
