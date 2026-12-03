@@ -3,7 +3,7 @@
  "lema": "Un programa que resuelve solo cualquier aventura gráfica de ScummVM a partir de sus guías, aprendiendo cada juego sobre la marcha.",
  "estado": "activo",
  "inicio": "2026-11-20",
- "ultima_actividad": "2026-12-02",
+ "ultima_actividad": "2026-12-03",
  "avance": 70,
  "avance_nota": "Estimación. Etapas 1 y 2 terminadas: el programa ha llegado al final del juego de prueba, pero no de un tirón ni desde cero.",
  "etapa_actual": "Etapa 3: terminar el juego de prueba de un tirón",
@@ -20,11 +20,11 @@
  "resumen": [
   "Un programa en Python que maneja ScummVM y resuelve solo cualquier aventura gráfica clásica de las que ScummVM puede abrir, siempre que tenga las guías del juego. Primero explora el mapa andando, sala por sala. Después sigue una guía del juego paso a paso: va a la sala, teclea la orden, lee lo que el juego contesta y comprueba por los puntos si de verdad salió.",
   "La norma del proyecto es que todo sea genérico: no lleva nada escrito a mano para un juego concreto. Cuando aparece una mecánica nueva, el programa la aprende y la apunta. Cada atasco se trata como una clase de problema, no como un caso suelto.",
-  "El juego de prueba es Leisure Suit Larry 3, y por eso la única pieza de enlace escrita hasta hoy es la del motor de ese juego. El resto del programa no depende de él. El 1 de diciembre de 2026 el programa llegó por primera vez al final del juego: 3828 puntos de 4000 y 46 salas en el mapa. No fue una partida limpia: se hizo a tramos, arreglando un atasco tras otro, y dieciséis pasos de la guía no salieron. Desde ese mismo día se prueba también con un segundo juego, Leisure Suit Larry 2: el programa lo prepara solo (guía, salas y plan) y ha subido al barco, con 112 puntos.",
+  "El juego de prueba es Leisure Suit Larry 3, y por eso la única pieza de enlace escrita hasta hoy es la del motor de ese juego. El resto del programa no depende de él. El 1 de diciembre de 2026 el programa llegó por primera vez al final del juego: 3828 puntos de 4000 y 46 salas en el mapa. No fue una partida limpia: se hizo a tramos, arreglando un atasco tras otro, y dieciséis pasos de la guía no salieron. Desde ese mismo día se prueba también con un segundo juego, Leisure Suit Larry 2: el programa lo prepara solo (guía, salas y plan) y ha recorrido el crucero hasta saltar al bote salvavidas, con 144 puntos.",
   "Tiene dos modos. Aprender es el de siempre: sigue la guía y descubre cómo se hace cada paso. Reproducir quiere jugar la partida desde el principio hasta donde llega lo aprendido; está escrito pero todavía no sirve, porque hasta el 25 de noviembre no se guardaba la historia real de la partida. Desde ese día se guarda.",
   "Desde la versión 1.1 se trabaja por atascos. Cuando el programa no sale de un paso deja escrito un expediente con todo lo que sabe; con él se busca el caso general que no estaba contemplado, se programa, se prueba en el juego y sale una versión nueva que cuenta el porqué. Lo aprendido queda en una biblioteca de mecánicas."
  ],
- "siguiente_paso": "En Larry 2, moverse por la pantalla con el plano del barco, donde además empieza otra cuenta atrás. Después, probar la app del compañero en un teléfono y la partida entera de Larry 3 desde cero.",
+ "siguiente_paso": "En Larry 2, tirar de la palanca del puente antes de que el capitán eche a Larry o le disparen. Después, la isla. También falta probar la app del compañero en un teléfono y la partida entera de Larry 3 desde cero.",
  "etapas": [
   {
    "nombre": "Etapa 1: mapa, movimiento y no atascarse",
@@ -44,7 +44,7 @@
   {
    "nombre": "Etapa 4: probarlo con otro juego",
    "estado": "en curso",
-   "detalle": "Larry 2, del mismo motor, va por 112 puntos y 23 pasos logrados de 152. Faltan juegos de otros motores de ScummVM."
+   "detalle": "Larry 2, del mismo motor, va por 144 puntos y 42 pasos logrados de 152: ya ha recorrido el crucero. Faltan juegos de otros motores de ScummVM."
   }
  ],
  "hecho": [
@@ -120,6 +120,10 @@
   {
    "fecha": "2026-12-02",
    "texto": "Versión 1.13. Larry 2 sale del estudio de televisión: el programa se sienta antes de esperar, ve la puerta que se abre y gana la lotería. De 44 a 63 puntos, sin IA. Siguiente atasco a la vista: coger el bañador en la tienda de ropa. Por la tarde y la noche, versión 1.14. Se descubre que la respuesta a la pregunta de entrada dejaba encendido un modo de trucos que regalaba objetos: la partida vuelve al último punto limpio y el programa apaga ese modo en cada partida que abre. Aprende a preguntar al juego por las cosas fijas de la sala, a respetar las puertas que se cierran hasta pagar y a dejar una partida guardada con la cuenta atrás agotada. Larry sube al barco con el pasaporte de verdad: de 63 a 112 puntos, sin IA, en nueve pruebas."
+  },
+  {
+   "fecha": "2026-12-03",
+   "texto": "Versión 1.15. En el plano del barco el personaje es un muñeco de dos puntos y los pasillos son rayas de una fila: el programa le suponía cinco puntos de ancho y no cabía en ningún sitio, y además la flecha del ratón cortaba un pasillo en la foto del suelo. Arreglado eso, el barco destapó más casos generales: órdenes que salen sin decirlo (cambiarse de ropa, abrir una puerta en silencio), un suelo que obliga a teclear en cinco segundos (meterse en la piscina), una sala con el aire contado (el fondo de la piscina) y una orden que la guía dice y el plan se dejó (salir del agua). En diez pruebas, sin IA, de 112 a 144 puntos: camarote, bañador, costurero, bikini, tumbona, traje, peluca, salsa y bote salvavidas. Siguiente atasco: la palanca del puente."
   }
  ],
  "lecciones": [
@@ -608,6 +612,12 @@
    "fecha": "2026-12-02",
    "titulo": "Jugar limpio, encontrar el sitio y llegar a tiempo",
    "texto": "**El atasco.** Larry 2, paso 47 de 152: el plan iba por el barco, pero el personaje seguía en la ciudad sin haber comprado casi nada. Había dos causas. No encontraba el sitio exacto desde el que coger el bañador, buscar en el cubo o llenar el vaso. Y la respuesta a la pregunta de entrada, sacada de los papeles del juego, dejaba encendido un modo de trucos que regalaba objetos: el bañador y el pasaporte que llevaba no los había ganado. En la prueba de la versión 1.13 ya salió uno de esos regalos y se pasó por alto; la partida guardada entonces no lo llevaba.\n\n**Mecánicas generales que se añaden o corrigen** (fichas en MECANICAS.md):\n\n- Jugar limpio: apaga el modo de trucos en cada partida que se abre y no coge nada que el juego tenga en otra sala.\n- Las cosas fijas de la sala se le preguntan al motor y se prueba junto a ellas, empezando por donde el juego diga («al fondo»).\n- Un paso que el juego atendió y cuyo siguiente ya dio puntos no queda pendiente.\n- Las salidas que el juego cierra o abre en plena partida: no se saltan, se prueban andando y se espera a la puerta que se abre al acercarse.\n- Una partida guardada que mata nada más abrirla se deja, y el tramo se rehace a velocidad de verdad, porque suele haber una cuenta atrás.\n- Un comentario del juego por el camino no es una negativa.\n\n**Comprobado en el juego.** Sin IA, de 63 a 112 puntos: compró el bañador, la crema y el refresco, pasó por el barbero, encontró el pasaporte, consiguió el instrumento en la tienda de música y subió al barco. Hicieron falta nueve pruebas, arreglando un fallo tras otro; no es una partida de un tirón. Quedan 112 puntos y 23 pasos logrados de 152.\n\n**Retoques a mano.** La partida se devolvió dos veces al punto de la versión 1.13. El número de paso se cambió varias veces con la herramienta de rebobinar. Se quitó del mapa un apunte falso de una salida del barco y se eligió la partida guardada al subir a él. La frase que apaga los trucos está escrita a mano en los datos de ese juego, sacada de sus guiones: el programa no sabe descubrirla. Ningún paso se dio por bueno a mano.\n\n**Pendiente y avisos.** No han salido en el juego: parar a los tres sitios con la misma respuesta, y marcar como lentos los dos pasos a la primera al dejar una partida perdida. Próximo atasco: en la pantalla con el plano del barco no encuentra cómo moverse, y allí empieza otra cuenta atrás, de nueve minutos y medio."
+  },
+  {
+   "numero": "1.15",
+   "fecha": "2026-12-03",
+   "titulo": "Pasillos de una fila, el agua y lo que el juego no dice",
+   "texto": "**El atasco.** Larry 2, paso 41 de 152, con 112 puntos, en la pantalla con el plano del barco. El programa no encontraba por dónde moverse. En el plano el personaje es un muñeco de dos puntos y los pasillos son rayas de una sola fila. El programa le suponía cinco puntos de ancho y dos filas de pie, así que no cabía en ningún sitio. Además, la flecha del ratón salía en la foto del suelo y cortaba un pasillo.\n\n**Mecánicas generales que se añaden** (fichas en MECANICAS.md):\n\n- Un personaje diminuto usa su base exacta y anda en tramos rectos o en diagonal exacta. Antes de leer el suelo se aparta la flecha del ratón con un mensaje a la ventana del juego.\n- Una orden ha salido si el personaje cambia de figura (se viste) o cambian los suelos que puede pisar (se abre una puerta), aunque el juego no lo diga. «Ok.» vale como sí.\n- Si la guía manda volver y hay puerta, se vuelve andando, y la puerta que nunca se cruzó se busca. Un «ir» que no mueve no es un traslado del juego.\n- Al cruzar una puerta se deja de andar con las coordenadas de la sala anterior.\n- En un suelo que quita el mando y deja teclear (meterse en el agua) la orden se teclea al instante. Ese suelo queda apuntado y no se pisa para otras órdenes.\n- Donde se muere por un plazo (bajo el agua) se va a velocidad de verdad y no se guarda partida.\n- Si la guía dice salir de algún sitio justo antes de la orden de un paso y el plan se lo dejó, se hace primero.\n\n**Comprobado en el juego.** Sin IA, el programa ha pasado solo, por partes, de 112 a 144 puntos. Ha cruzado el plano y entrado en el camarote. Ha cogido la fruta, ha conocido a Mama y ha vuelto andando. Ha cerrado la puerta, se ha puesto el bañador detrás del armario y ha cogido el costurero. Se ha puesto crema, ha nadado, ha buceado y ha cogido la parte de arriba del bikini. Ha salido del agua, ha vuelto a ponerse crema y se ha tumbado. Después se ha puesto el traje, ha comprado la peluca en el peluquero, ha cogido la salsa del comedor y ha saltado al bote salvavidas. Hicieron falta diez pruebas, no una partida de un tirón.\n\n**Retoques a mano** (ningún paso se ha dado por bueno a mano): varias veces se devolvieron los datos de la partida al punto de la 1.14 o a la copia de una prueba anterior. Dos veces se borraron del mapa de la piscina unos suelos mortales apuntados por un fallo ya arreglado, y varias veces se movió el número de paso con rebobinar. Una sonda mía dejó cambiada la ruta de partidas en la configuración de ScummVM; ya está corregida.\n\n**Pendiente y avisos.** En el puente el programa no tira de la palanca a tiempo: el capitán lo echa o le disparan. Se saltó ese paso y siguió, así que es el siguiente atasco. Al tumbarse probó primero muchos sitios: tarda, pero sale. Gemini sigue sin saldo. Quedan 42 pasos logrados de 152 y 144 puntos."
   }
  ]
 }
