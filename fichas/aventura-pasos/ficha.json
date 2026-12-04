@@ -3,7 +3,7 @@
  "lema": "Un programa que resuelve solo cualquier aventura gráfica de ScummVM a partir de sus guías, aprendiendo cada juego sobre la marcha.",
  "estado": "activo",
  "inicio": "2026-11-20",
- "ultima_actividad": "2026-12-03",
+ "ultima_actividad": "2026-12-04",
  "avance": 70,
  "avance_nota": "Estimación. Etapas 1 y 2 terminadas: el programa ha llegado al final del juego de prueba, pero no de un tirón ni desde cero.",
  "etapa_actual": "Etapa 3: terminar el juego de prueba de un tirón",
@@ -20,11 +20,11 @@
  "resumen": [
   "Un programa en Python que maneja ScummVM y resuelve solo cualquier aventura gráfica clásica de las que ScummVM puede abrir, siempre que tenga las guías del juego. Primero explora el mapa andando, sala por sala. Después sigue una guía del juego paso a paso: va a la sala, teclea la orden, lee lo que el juego contesta y comprueba por los puntos si de verdad salió.",
   "La norma del proyecto es que todo sea genérico: no lleva nada escrito a mano para un juego concreto. Cuando aparece una mecánica nueva, el programa la aprende y la apunta. Cada atasco se trata como una clase de problema, no como un caso suelto.",
-  "El juego de prueba es Leisure Suit Larry 3, y por eso la única pieza de enlace escrita hasta hoy es la del motor de ese juego. El resto del programa no depende de él. El 1 de diciembre de 2026 el programa llegó por primera vez al final del juego: 3828 puntos de 4000 y 46 salas en el mapa. No fue una partida limpia: se hizo a tramos, arreglando un atasco tras otro, y dieciséis pasos de la guía no salieron. Desde ese mismo día se prueba también con un segundo juego, Leisure Suit Larry 2: el programa lo prepara solo (guía, salas y plan) y ha recorrido el crucero hasta saltar al bote salvavidas, con 144 puntos.",
+  "El juego de prueba es Leisure Suit Larry 3, y por eso la única pieza de enlace escrita hasta hoy es la del motor de ese juego. El resto del programa no depende de él. El 1 de diciembre de 2026 el programa llegó por primera vez al final del juego: 3828 puntos de 4000 y 46 salas en el mapa. No fue una partida limpia: se hizo a tramos, arreglando un atasco tras otro, y dieciséis pasos de la guía no salieron. Desde ese mismo día se prueba también con un segundo juego, Leisure Suit Larry 2: el programa lo prepara solo (guía, salas y plan) y ha cruzado el crucero, ha sobrevivido al bote salvavidas y ha llegado a una isla, con 189 puntos.",
   "Tiene dos modos. Aprender es el de siempre: sigue la guía y descubre cómo se hace cada paso. Reproducir quiere jugar la partida desde el principio hasta donde llega lo aprendido; está escrito pero todavía no sirve, porque hasta el 25 de noviembre no se guardaba la historia real de la partida. Desde ese día se guarda.",
   "Desde la versión 1.1 se trabaja por atascos. Cuando el programa no sale de un paso deja escrito un expediente con todo lo que sabe; con él se busca el caso general que no estaba contemplado, se programa, se prueba en el juego y sale una versión nueva que cuenta el porqué. Lo aprendido queda en una biblioteca de mecánicas."
  ],
- "siguiente_paso": "En Larry 2, tirar de la palanca del puente antes de que el capitán eche a Larry o le disparen. Después, la isla. También falta probar la app del compañero en un teléfono y la partida entera de Larry 3 desde cero.",
+ "siguiente_paso": "En Larry 2, la isla: coger las flores en la selva y, en el restaurante, sentarse, esperar mesa y coger el cuchillo. También falta probar la app del compañero en un teléfono y la partida entera de Larry 3 desde cero.",
  "etapas": [
   {
    "nombre": "Etapa 1: mapa, movimiento y no atascarse",
@@ -44,7 +44,7 @@
   {
    "nombre": "Etapa 4: probarlo con otro juego",
    "estado": "en curso",
-   "detalle": "Larry 2, del mismo motor, va por 144 puntos y 42 pasos logrados de 152: ya ha recorrido el crucero. Faltan juegos de otros motores de ScummVM."
+   "detalle": "Larry 2, del mismo motor, va por 189 puntos y 45 pasos logrados de 152: ha cruzado el crucero y ha llegado a la isla. Faltan juegos de otros motores de ScummVM."
   }
  ],
  "hecho": [
@@ -124,6 +124,10 @@
   {
    "fecha": "2026-12-03",
    "texto": "Versión 1.15. En el plano del barco el personaje es un muñeco de dos puntos y los pasillos son rayas de una fila: el programa le suponía cinco puntos de ancho y no cabía en ningún sitio, y además la flecha del ratón cortaba un pasillo en la foto del suelo. Arreglado eso, el barco destapó más casos generales: órdenes que salen sin decirlo (cambiarse de ropa, abrir una puerta en silencio), un suelo que obliga a teclear en cinco segundos (meterse en la piscina), una sala con el aire contado (el fondo de la piscina) y una orden que la guía dice y el plan se dejó (salir del agua). En diez pruebas, sin IA, de 112 a 144 puntos: camarote, bañador, costurero, bikini, tumbona, traje, peluca, salsa y bote salvavidas. Siguiente atasco: la palanca del puente."
+  },
+  {
+   "fecha": "2026-12-04",
+   "texto": "Atasco del puente en Larry 2. Tirar de una palanca a espaldas del capitán mataba al personaje en cuanto pasaba una raya invisible, y el programa solo sabía aprender suelos que matan. Ahora aprende también rayas dentro de un mismo suelo, y teclea pegadas las órdenes que solo valen un momento dentro de una escena. Versión 1.16: sobrevive al bote salvavidas y llega a la isla, de 144 a 189 puntos."
   }
  ],
  "lecciones": [
@@ -618,6 +622,12 @@
    "fecha": "2026-12-03",
    "titulo": "Pasillos de una fila, el agua y lo que el juego no dice",
    "texto": "**El atasco.** Larry 2, paso 41 de 152, con 112 puntos, en la pantalla con el plano del barco. El programa no encontraba por dónde moverse. En el plano el personaje es un muñeco de dos puntos y los pasillos son rayas de una sola fila. El programa le suponía cinco puntos de ancho y dos filas de pie, así que no cabía en ningún sitio. Además, la flecha del ratón salía en la foto del suelo y cortaba un pasillo.\n\n**Mecánicas generales que se añaden** (fichas en MECANICAS.md):\n\n- Un personaje diminuto usa su base exacta y anda en tramos rectos o en diagonal exacta. Antes de leer el suelo se aparta la flecha del ratón con un mensaje a la ventana del juego.\n- Una orden ha salido si el personaje cambia de figura (se viste) o cambian los suelos que puede pisar (se abre una puerta), aunque el juego no lo diga. «Ok.» vale como sí.\n- Si la guía manda volver y hay puerta, se vuelve andando, y la puerta que nunca se cruzó se busca. Un «ir» que no mueve no es un traslado del juego.\n- Al cruzar una puerta se deja de andar con las coordenadas de la sala anterior.\n- En un suelo que quita el mando y deja teclear (meterse en el agua) la orden se teclea al instante. Ese suelo queda apuntado y no se pisa para otras órdenes.\n- Donde se muere por un plazo (bajo el agua) se va a velocidad de verdad y no se guarda partida.\n- Si la guía dice salir de algún sitio justo antes de la orden de un paso y el plan se lo dejó, se hace primero.\n\n**Comprobado en el juego.** Sin IA, el programa ha pasado solo, por partes, de 112 a 144 puntos. Ha cruzado el plano y entrado en el camarote. Ha cogido la fruta, ha conocido a Mama y ha vuelto andando. Ha cerrado la puerta, se ha puesto el bañador detrás del armario y ha cogido el costurero. Se ha puesto crema, ha nadado, ha buceado y ha cogido la parte de arriba del bikini. Ha salido del agua, ha vuelto a ponerse crema y se ha tumbado. Después se ha puesto el traje, ha comprado la peluca en el peluquero, ha cogido la salsa del comedor y ha saltado al bote salvavidas. Hicieron falta diez pruebas, no una partida de un tirón.\n\n**Retoques a mano** (ningún paso se ha dado por bueno a mano): varias veces se devolvieron los datos de la partida al punto de la 1.14 o a la copia de una prueba anterior. Dos veces se borraron del mapa de la piscina unos suelos mortales apuntados por un fallo ya arreglado, y varias veces se movió el número de paso con rebobinar. Una sonda mía dejó cambiada la ruta de partidas en la configuración de ScummVM; ya está corregida.\n\n**Pendiente y avisos.** En el puente el programa no tira de la palanca a tiempo: el capitán lo echa o le disparan. Se saltó ese paso y siguió, así que es el siguiente atasco. Al tumbarse probó primero muchos sitios: tarda, pero sale. Gemini sigue sin saldo. Quedan 42 pasos logrados de 152 y 144 puntos."
+  },
+  {
+   "numero": "1.16",
+   "fecha": "2026-12-04",
+   "titulo": "Rayas que matan y órdenes pegadas en una escena",
+   "texto": "**El atasco.** Larry 2, en el barco, con 144 puntos. El programa se rendía en el paso 80 de 152, en una habitación de hotel de una isla a la que no sabía llegar. El fallo estaba en el paso 68: tirar de una palanca en el puente, a espaldas del capitán. Sin esa palanca no empieza el simulacro de botes salvavidas y el bote no baja al mar. El programa lo había intentado nueve veces y el personaje murió las nueve: si el personaje sube demasiado, le disparan un dardo; si va demasiado a la izquierda, el capitán lo ve. Todo es el mismo suelo, y el programa solo sabía aprender suelos que matan.\n\n**Mecánicas generales que se añaden** (fichas en MECANICAS.md):\n\n- Rayas que matan sin cambiar de suelo. Si el juego quita el mando y mata sin que se haya pisado un suelo nuevo, se apunta el punto donde lo quitó y la dirección en que se iba. Lo que queda más allá se prohíbe en esa sala. En una sala así ya no se coloca al personaje de golpe para ahorrar camino: se anda, para ver dónde está la raya.\n- Órdenes que solo valen en un momento corto de una escena. Si una orden lleva a una escena donde no se anda pero se puede teclear, y allí se muere sin llegar a lo que la guía pone detrás, la próxima vez esas órdenes se teclean pegadas, en cuanto el juego deja escribir.\n- Una partida guardada que mata al abrirla avisa de un plazo: en esa sala no se vuelve a guardar.\n- Arreglo: al cruzar una puerta ya no se le achacan muertes de antes de la última partida cargada.\n\n**Comprobado en el juego.** Sin IA, en tres pruebas. En la primera, el programa murió dos veces en el puente y aprendió las dos rayas. En la segunda tiró de la palanca desde el único hueco seguro, llegó al bote y murió de sol por no ponerse la peluca a tiempo. En la tercera aprendió a teclear pegadas la peluca y la salsa, sobrevivió a la travesía, llegó a la isla y entró en el restaurante, una habitación del hotel y la barbería: de 144 a 189 puntos. Para probar se volvió el plan al paso 68 antes de cada prueba y se movió a mano la marca del paso de la partida guardada. En la tercera se empezó desde la partida de antes de la palanca, porque la última se había guardado con la cuenta atrás corriendo. Ningún paso se dio por bueno a mano.\n\n**Pendiente y avisos.** Lo de no guardar donde una partida mataba al abrirla y el arreglo de las muertes viejas al cruzar una puerta no se han visto todavía en el juego. Ponerse crema en la cubierta salió, pero el programa no supo verlo y perdió tiempo buscando sitio. Quedan sin hacer en la isla coger las flores y, en el restaurante, sentarse, esperar mesa y coger el cuchillo. Va por el paso 80 de 152 con 45 pasos logrados."
   }
  ]
 }
