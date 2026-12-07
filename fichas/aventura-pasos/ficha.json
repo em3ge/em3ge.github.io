@@ -3,7 +3,7 @@
  "lema": "Un programa que resuelve solo cualquier aventura gráfica de ScummVM a partir de sus guías, aprendiendo cada juego sobre la marcha.",
  "estado": "activo",
  "inicio": "2026-11-20",
- "ultima_actividad": "2026-12-04",
+ "ultima_actividad": "2026-12-07",
  "avance": 70,
  "avance_nota": "Estimación. Etapas 1 y 2 terminadas: el programa ha llegado al final del juego de prueba, pero no de un tirón ni desde cero.",
  "etapa_actual": "Etapa 3: terminar el juego de prueba de un tirón",
@@ -24,7 +24,7 @@
   "Tiene dos modos. Aprender es el de siempre: sigue la guía y descubre cómo se hace cada paso. Reproducir quiere jugar la partida desde el principio hasta donde llega lo aprendido; está escrito pero todavía no sirve, porque hasta el 25 de noviembre no se guardaba la historia real de la partida. Desde ese día se guarda.",
   "Desde la versión 1.1 se trabaja por atascos. Cuando el programa no sale de un paso deja escrito un expediente con todo lo que sabe; con él se busca el caso general que no estaba contemplado, se programa, se prueba en el juego y sale una versión nueva que cuenta el porqué. Lo aprendido queda en una biblioteca de mecánicas."
  ],
- "siguiente_paso": "En Larry 2, la isla: coger las flores en la selva y, en el restaurante, sentarse, esperar mesa y coger el cuchillo. También falta probar la app del compañero en un teléfono y la partida entera de Larry 3 desde cero.",
+ "siguiente_paso": "En Larry 2, el resto de la isla: el bikini, la habitación del hotel y la barbería, hasta los agentes del aeropuerto. Después, volver a probar la partida entera desde el principio, que ya llega al barco. También falta probar la app del compañero en un teléfono.",
  "etapas": [
   {
    "nombre": "Etapa 1: mapa, movimiento y no atascarse",
@@ -70,12 +70,13 @@
   "Biblioteca de mecánicas y primeras pruebas automáticas.",
   "Primer final del juego de prueba: 3828 puntos de 4000, el 1 de diciembre de 2026, a tramos y con diez versiones de mecánicas.",
   "Segundo juego en marcha: Larry 2 preparado por el programa solo y jugando, con partida nueva y lista de juegos en la ventana.",
-  "Primera versión del compañero de juego: el programa atiende a un jugador que le habla desde una app Android. Sin probar aún en un teléfono."
+  "Primera versión del compañero de juego: el programa atiende a un jugador que le habla desde una app Android. Sin probar aún en un teléfono.",
+  "Órdenes que se teclean al pasar por una sala sin mando, esperas que duran lo que tarda el juego y protección contra el modo de trucos del juego (versión 1.17)."
  ],
  "pendiente": [
+  "Modo reproducir de Larry 2: desde el principio ya llega al barco; falta verlo cruzar el reloj del barco y seguir hasta el final de lo aprendido.",
   "Una partida entera desde cero, de un tirón, hasta el final del juego de prueba.",
   "Larry 2: el plan sale con pasos en salas equivocadas porque solo hay una guía corta; el programa ya corrige algunas por su cuenta.",
-  "Modo reproducir: probado tres veces sobre copia, en veinte minutos no pasa del paso 5. Falta la reproducción que lee la bitácora, y una partida aprendida desde cero con ella.",
   "Cuando el juego pide acercarse, la IA que mira la pantalla busca la etiqueta de lugar del plan y no la cosa que nombra la orden.",
   "Al llegar a una sala nueva, la repesca de pasos viejos puede sacar al personaje de donde tiene que estar.",
   "Paso 79 (salir del hotel) y pasos 66 a 68 (estudio de aeróbic, 99 puntos): no aparece el personaje que la guía espera.",
@@ -128,6 +129,10 @@
   {
    "fecha": "2026-12-04",
    "texto": "Atasco del puente en Larry 2. Tirar de una palanca a espaldas del capitán mataba al personaje en cuanto pasaba una raya invisible, y el programa solo sabía aprender suelos que matan. Ahora aprende también rayas dentro de un mismo suelo, y teclea pegadas las órdenes que solo valen un momento dentro de una escena. Versión 1.16: sobrevive al bote salvavidas y llega a la isla, de 144 a 189 puntos."
+  },
+  {
+   "fecha": "2026-12-07",
+   "texto": "Larry 2 pasa la isla sin trampas: coge la flor mientras el juego lo lleva por la selva y el cuchillo del bufé tras esperar mesa. Van 201 puntos, paso 80 de 152. Se descubre que el modo de trucos del juego daba objetos fuera de su sala: ahora el programa no lo usa y borra lo aprendido así. Versión 1.17."
   }
  ],
  "lecciones": [
@@ -628,6 +633,12 @@
    "fecha": "2026-12-04",
    "titulo": "Rayas que matan y órdenes pegadas en una escena",
    "texto": "**El atasco.** Larry 2, en el barco, con 144 puntos. El programa se rendía en el paso 80 de 152, en una habitación de hotel de una isla a la que no sabía llegar. El fallo estaba en el paso 68: tirar de una palanca en el puente, a espaldas del capitán. Sin esa palanca no empieza el simulacro de botes salvavidas y el bote no baja al mar. El programa lo había intentado nueve veces y el personaje murió las nueve: si el personaje sube demasiado, le disparan un dardo; si va demasiado a la izquierda, el capitán lo ve. Todo es el mismo suelo, y el programa solo sabía aprender suelos que matan.\n\n**Mecánicas generales que se añaden** (fichas en MECANICAS.md):\n\n- Rayas que matan sin cambiar de suelo. Si el juego quita el mando y mata sin que se haya pisado un suelo nuevo, se apunta el punto donde lo quitó y la dirección en que se iba. Lo que queda más allá se prohíbe en esa sala. En una sala así ya no se coloca al personaje de golpe para ahorrar camino: se anda, para ver dónde está la raya.\n- Órdenes que solo valen en un momento corto de una escena. Si una orden lleva a una escena donde no se anda pero se puede teclear, y allí se muere sin llegar a lo que la guía pone detrás, la próxima vez esas órdenes se teclean pegadas, en cuanto el juego deja escribir.\n- Una partida guardada que mata al abrirla avisa de un plazo: en esa sala no se vuelve a guardar.\n- Arreglo: al cruzar una puerta ya no se le achacan muertes de antes de la última partida cargada.\n\n**Comprobado en el juego.** Sin IA, en tres pruebas. En la primera, el programa murió dos veces en el puente y aprendió las dos rayas. En la segunda tiró de la palanca desde el único hueco seguro, llegó al bote y murió de sol por no ponerse la peluca a tiempo. En la tercera aprendió a teclear pegadas la peluca y la salsa, sobrevivió a la travesía, llegó a la isla y entró en el restaurante, una habitación del hotel y la barbería: de 144 a 189 puntos. Para probar se volvió el plan al paso 68 antes de cada prueba y se movió a mano la marca del paso de la partida guardada. En la tercera se empezó desde la partida de antes de la palanca, porque la última se había guardado con la cuenta atrás corriendo. Ningún paso se dio por bueno a mano.\n\n**Pendiente y avisos.** Lo de no guardar donde una partida mataba al abrirla y el arreglo de las muertes viejas al cruzar una puerta no se han visto todavía en el juego. Ponerse crema en la cubierta salió, pero el programa no supo verlo y perdió tiempo buscando sitio. Quedan sin hacer en la isla coger las flores y, en el restaurante, sentarse, esperar mesa y coger el cuchillo. Va por el paso 80 de 152 con 45 pasos logrados."
+  },
+  {
+   "numero": "1.17",
+   "fecha": "2026-12-07",
+   "titulo": "Larry 2: la flor al pasar por la selva y el cuchillo tras esperar mesa",
+   "texto": "Atasco superado: Larry 2, la isla (pasos 74 a 78). Faltaban la flor y el cuchillo, y sin ellos no se pasaba de los agentes del aeropuerto.\n\nLa flor solo se puede coger durante una escena en la que el juego lleva a Larry por la selva sin darle el mando, y solo unos segundos, cuando pasa a su lado. Ahora el programa sabe que esa orden va «al pasar». Cruza las salidas ya conocidas de las salas de al lado, para que el juego lo lleve por la selva, y allí teclea la orden cada poco con el juego en marcha. Lo hace hasta que la flor entra, sin dar la escena por atasco mientras dure. Probado en el juego: la flor sale de verdad, con sus 3 puntos.\n\nEl cuchillo está en el bufé del restaurante, y una barrera invisible no deja llegar hasta que el maître acompaña a Larry a su mesa. Eso pasa tras hablar con él, sentarse y esperar unos minutos mientras sienta a otras parejas. Ahora una espera dura mientras el personaje no pueda andar o el juego siga hablando. Si el juego lo saca de la silla, era lo esperado, y no se va a otra cosa a mitad. Si el personaje no da un paso teniendo el mando, se le pone en pie. Probado: el cuchillo sale solo, con sus 3 puntos.\n\nTrampas: el juego tenía encendido su modo de trucos, y una vez dio la flor desde otra sala. Ahora el programa no teclea nunca «coger» un objeto fuera de su sala, entiende los plurales y borra lo aprendido con trampa. Para quitar esa trampa se volvió a mano a una partida guardada limpia y se rebobinó el plan al paso 74.\n\nPartida entera desde el principio (modo reproducir): ya llega al barco. Allí corre un reloj, y el programa vuelve a una partida de antes del reloj si la guardada lo tiene gastado. Tampoco pierde tiempo en esas salas, y empuja las puertas que no se abren solas. Pendiente de comprobar que cruza el barco entero.\n\nLa partida va por el paso 80 de 152, con 201 puntos. Lo siguiente: el resto de la isla (bikini, barbería) y volver a probar la partida entera desde el principio."
   }
  ]
 }
